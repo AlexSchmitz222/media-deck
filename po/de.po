@@ -10,23 +10,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension/gnome/indicator.js:434
+#: extension/gnome/indicator.js:438
 msgid "None"
 msgstr "Keiner"
 
-#: extension/gnome/indicator.js:436
+#: extension/gnome/indicator.js:440
 msgid "Automatic · %s"
 msgstr "Automatisch · %s"
 
-#: extension/gnome/indicator.js:436
+#: extension/gnome/indicator.js:440
 msgid "Player: %s"
 msgstr "Player: %s"
 
-#: extension/gnome/indicator.js:462
+#: extension/gnome/indicator.js:466
 msgid "Switch Automatically"
 msgstr "Automatisch wechseln"
 
-#: extension/gnome/indicator.js:473 extension/gnome/nowPlaying.js:152
+#: extension/gnome/indicator.js:477 extension/gnome/nowPlaying.js:152
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -190,7 +190,7 @@ msgstr "Leisten-Einstellungen zurücksetzen"
 msgid "Label"
 msgstr "Beschriftung"
 
-#: extension/prefs.js:50 extension/prefs.js:154
+#: extension/prefs.js:50 extension/prefs.js:161
 msgid "Behaviour"
 msgstr "Verhalten"
 
@@ -276,7 +276,7 @@ msgstr "Album"
 msgid "title"
 msgstr "Titel"
 
-#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:118 extension/prefs.js:147
+#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:118 extension/prefs.js:154
 msgid "none"
 msgstr "keins"
 
@@ -448,67 +448,75 @@ msgstr "lauter"
 msgid "volume down"
 msgstr "leiser"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:122
+msgid "Custom mouse and scroll actions"
+msgstr "Eigene Maus- und Scroll-Aktionen"
+
+#: extension/prefs.js:122
+msgid "Off: left and right click open the pop-up, scrolling does nothing"
+msgstr "Aus: Links- und Rechtsklick öffnen das Pop-up, Scrollen bewirkt nichts"
+
+#: extension/prefs.js:125
 msgid "Double Click"
 msgstr "Doppelklick"
 
-#: extension/prefs.js:122
+#: extension/prefs.js:127
 msgid "Enable double clicks"
 msgstr "Doppelklicks aktivieren"
 
-#: extension/prefs.js:123
+#: extension/prefs.js:128
 msgid "Double click time (milliseconds)"
 msgstr "Doppelklick-Zeit (Millisekunden)"
 
-#: extension/prefs.js:125
+#: extension/prefs.js:130
 msgid "Mouse bindings"
 msgstr "Maustasten"
 
-#: extension/prefs.js:129
+#: extension/prefs.js:135
 msgid "Single click"
 msgstr "Einfachklick"
 
-#: extension/prefs.js:134
+#: extension/prefs.js:140
 msgid "Double click"
 msgstr "Doppelklick"
 
-#: extension/prefs.js:140
+#: extension/prefs.js:146
 msgid "Left click"
 msgstr "Linksklick"
 
-#: extension/prefs.js:141
+#: extension/prefs.js:147
 msgid "Middle click"
 msgstr "Mittelklick"
 
-#: extension/prefs.js:142
+#: extension/prefs.js:148
 msgid "Right click"
 msgstr "Rechtsklick"
 
-#: extension/prefs.js:143
+#: extension/prefs.js:149
 msgid "Thumb-tip button"
 msgstr "Daumentaste vorne"
 
-#: extension/prefs.js:144
+#: extension/prefs.js:150
 msgid "Inner-thumb button"
 msgstr "Daumentaste hinten"
 
-#: extension/prefs.js:147
+#: extension/prefs.js:154
 msgid "Scroll up/down"
 msgstr "Scrollen"
 
-#: extension/prefs.js:147
+#: extension/prefs.js:154
 msgid "volume control"
 msgstr "Lautstärke"
 
-#: extension/prefs.js:147
+#: extension/prefs.js:154
 msgid "track change"
 msgstr "Titelwechsel"
 
-#: extension/prefs.js:148
+#: extension/prefs.js:155
 msgid "Scroll Delay (milliseconds)"
 msgstr "Scroll-Verzögerung (Millisekunden)"
 
-#: extension/prefs.js:148
+#: extension/prefs.js:155
 msgid ""
 "Defines the minimum time between consecutive track changes.\n"
 "\n"
@@ -520,22 +528,22 @@ msgstr ""
 "Erhöhen, wenn ein Scrollen mehrere Titel überspringt.\n"
 "Verringern, um schneller hintereinander wechseln zu können."
 
-#: extension/prefs.js:155
+#: extension/prefs.js:163
 msgid "Volume control scheme"
 msgstr "Lautstärkeregelung"
 
-#: extension/prefs.js:155
+#: extension/prefs.js:163
 msgid "application"
 msgstr "Anwendung"
 
-#: extension/prefs.js:155
+#: extension/prefs.js:163
 msgid "global"
 msgstr "global"
 
-#: extension/prefs.js:157
+#: extension/prefs.js:165
 msgid "Reset Controls settings"
 msgstr "Steuerungs-Einstellungen zurücksetzen"
 
-#: extension/prefs.js:353 extension/prefs.js:451 extension/prefs.js:470 extension/prefs.js:507
+#: extension/prefs.js:362 extension/prefs.js:460 extension/prefs.js:479 extension/prefs.js:516
 msgid "Reset to Default"
 msgstr "Auf Standard zurücksetzen"

@@ -26,6 +26,17 @@ export function clickSettingKey(button, isDouble) {
 }
 
 /**
+ * Action for a click. Without custom controls, left and right click open the pop-up and
+ * other buttons do nothing; with them the action comes from the settings (readSetting(key)).
+ */
+export function clickAction(button, isDouble, {custom, readSetting}) {
+    if (!custom)
+        return button === BUTTON.PRIMARY || button === BUTTON.SECONDARY ? 'open-menu' : 'none';
+    const key = clickSettingKey(button, isDouble);
+    return key ? readSetting(key) : 'none';
+}
+
+/**
  * Distinguishes single from double clicks. Without double clicks enabled every
  * click fires immediately; otherwise a single click fires after `delayMs` unless a
  * second click of the same button arrives first.

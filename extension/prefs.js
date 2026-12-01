@@ -118,11 +118,17 @@ fillPreferencesWindow(window){
 	let buttonActions = {[_('open menu')]:'open-menu',[_('play/pause')]:'play-pause',[_('next track')]:'next-track',[_('previous track')]:'prev-track',[_('next player')]:'next-player',[_('open app')]:'activate-player',[_('volume mute')]:'volume-mute',[_('volume up')]:'volume-up',[_('volume down')]:'volume-down',[_('none')]:'none'
 	};
 
+	group = addGroup(page,'');
+	addSwitch(settings,group,'custom-controls',_('Custom mouse and scroll actions'),_('Off: left and right click open the pop-up, scrolling does nothing'));
+	const customGroups = [];
+
 	group = addGroup(page,_('Double Click'));
+	customGroups.push(group);
 	addSwitch(settings,group, 'enable-double-clicks', _('Enable double clicks'), undefined);
 	let doubleClickTime = addSpinButton(settings,group, 'double-click-time', _('Double click time (milliseconds)'), 1, 1000, undefined);
 
 	group = addGroup(page,_('Mouse bindings'));
+	customGroups.push(group);
 
 	let row = new Adw.ActionRow({ title: ''});
 	let singleClickLabel = new Gtk.Label({ //not sure how to underline or reduce height
@@ -144,6 +150,7 @@ fillPreferencesWindow(window){
 	let [thumbBackwardDropDown, thumbDoubleBackwardDropDown] = addDoubleDropDown(settings,group,'thumb-backward-action','thumb-double-backward-action',_('Inner-thumb button'),buttonActions,buttonActions,undefined);
 
 	group = addGroup(page,'');
+	customGroups.push(group);
 	let [scrollDropDown] = addDropDown(settings,group,'scroll-action',_('Scroll up/down'),{[_('volume control')]:'volume-controls',[_("track change")]:"track-change" ,[_('none')]:'none'},undefined,140);
 	let scrollSpin = addSpinButton(settings,group,'scroll-delay',_('Scroll Delay (milliseconds)'),30,3000,_('Defines the minimum time between consecutive track changes.\n\nIncrease the value if scrolls are found to generate multiple skips.\nDecrease value to allow faster consecutive skips.'));
 	
@@ -152,10 +159,11 @@ fillPreferencesWindow(window){
 	bindSensitive();
 	
 	group = addGroup(page,_('Behaviour'));
+	customGroups.push(group);
 	let [volumeControlDropDown] = addDropDown(settings,group,'volume-control-scheme',_('Volume control scheme'),{[_('application')]:'application',[_('global')]:'global'},undefined,140);
 
 	addResetButton(settings,group,_('Reset Controls settings'),[
-		'enable-double-clicks','double-click-time','left-click-action','left-double-click-action','middle-click-action','middle-double-click-action',
+		'custom-controls','enable-double-clicks','double-click-time','left-click-action','left-double-click-action','middle-click-action','middle-double-click-action',
 		'right-click-action','right-double-click-action','scroll-action','thumb-forward-action','thumb-double-forward-action','thumb-backward-action',
 		'thumb-double-backward-action','scroll-delay','volume-control-scheme'],[leftClickDropDown, leftDoubleClickDropDown,middleClickDropDown, middleDoubleClickDropDown,
 		rightClickDropDown, rightDoubleClickDropDown,thumbForwardDropDown, thumbDoubleForwardDropDown,thumbBackwardDropDown, thumbDoubleBackwardDropDown,
@@ -164,6 +172,7 @@ fillPreferencesWindow(window){
 
 	[doubleClickTime, doubleClickLabel, leftDoubleClickDropDown, middleDoubleClickDropDown, rightDoubleClickDropDown, thumbDoubleForwardDropDown, thumbDoubleBackwardDropDown]
 		.forEach(el => bindEnabled(settings, 'enable-double-clicks', el));
+	customGroups.forEach(g => bindEnabled(settings, 'custom-controls', g));
 }
 }
 

@@ -6,7 +6,7 @@ import {albumIsRedundant, fieldText, subtitle, trackInfo, NO_TRACK} from '../ext
 import {buildLabel, filterSegments, sanitizeFilterList, truncate} from '../extension/core/label.js';
 import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
-import {BUTTON, ClickResolver, Throttle, clickSettingKey, scrollStep} from '../extension/core/input.js';
+import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
 import {OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, playbackOutput, playerVolume} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
@@ -300,4 +300,22 @@ test('nameInList ignores case and spaces', () => {
     assert.equal(nameInList('spotify', 'VLC'), false);
     assert.equal(nameInList('', 'Spotify'), false);
     assert.equal(nameInList('spotify', ''), false);
+});
+
+// ---- click actions with and without custom controls ----
+
+test('clickAction without custom controls: left/right open the pop-up, others do nothing', () => {
+    const readSetting = () => 'play-pause';
+    assert.equal(clickAction(BUTTON.PRIMARY, false, {custom: false, readSetting}), 'open-menu');
+    assert.equal(clickAction(BUTTON.SECONDARY, false, {custom: false, readSetting}), 'open-menu');
+    assert.equal(clickAction(BUTTON.MIDDLE, false, {custom: false, readSetting}), 'none');
+    assert.equal(clickAction(BUTTON.FORWARD, false, {custom: false, readSetting}), 'none');
+});
+
+test('clickAction with custom controls reads the bound setting', () => {
+    const settings = {'middle-click-action': 'play-pause', 'left-double-click-action': 'next-track'};
+    const readSetting = key => settings[key];
+    assert.equal(clickAction(BUTTON.MIDDLE, false, {custom: true, readSetting}), 'play-pause');
+    assert.equal(clickAction(BUTTON.PRIMARY, true, {custom: true, readSetting}), 'next-track');
+    assert.equal(clickAction(42, false, {custom: true, readSetting}), 'none');
 });

@@ -8,23 +8,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/gnome/indicator.js:434
+#: extension/gnome/indicator.js:438
 msgid "None"
 msgstr ""
 
-#: extension/gnome/indicator.js:436
+#: extension/gnome/indicator.js:440
 msgid "Automatic · %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:436
+#: extension/gnome/indicator.js:440
 msgid "Player: %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:462
+#: extension/gnome/indicator.js:466
 msgid "Switch Automatically"
 msgstr ""
 
-#: extension/gnome/indicator.js:473 extension/gnome/nowPlaying.js:152
+#: extension/gnome/indicator.js:477 extension/gnome/nowPlaying.js:152
 msgid "Settings"
 msgstr ""
 
@@ -188,7 +188,7 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: extension/prefs.js:50 extension/prefs.js:154
+#: extension/prefs.js:50 extension/prefs.js:161
 msgid "Behaviour"
 msgstr ""
 
@@ -267,7 +267,7 @@ msgstr ""
 msgid "title"
 msgstr ""
 
-#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:118 extension/prefs.js:147
+#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:118 extension/prefs.js:154
 msgid "none"
 msgstr ""
 
@@ -433,67 +433,75 @@ msgstr ""
 msgid "volume down"
 msgstr ""
 
-#: extension/prefs.js:121
-msgid "Double Click"
+#: extension/prefs.js:122
+msgid "Custom mouse and scroll actions"
 msgstr ""
 
 #: extension/prefs.js:122
-msgid "Enable double clicks"
-msgstr ""
-
-#: extension/prefs.js:123
-msgid "Double click time (milliseconds)"
+msgid "Off: left and right click open the pop-up, scrolling does nothing"
 msgstr ""
 
 #: extension/prefs.js:125
+msgid "Double Click"
+msgstr ""
+
+#: extension/prefs.js:127
+msgid "Enable double clicks"
+msgstr ""
+
+#: extension/prefs.js:128
+msgid "Double click time (milliseconds)"
+msgstr ""
+
+#: extension/prefs.js:130
 msgid "Mouse bindings"
 msgstr ""
 
-#: extension/prefs.js:129
+#: extension/prefs.js:135
 msgid "Single click"
 msgstr ""
 
-#: extension/prefs.js:134
+#: extension/prefs.js:140
 msgid "Double click"
 msgstr ""
 
-#: extension/prefs.js:140
+#: extension/prefs.js:146
 msgid "Left click"
 msgstr ""
 
-#: extension/prefs.js:141
+#: extension/prefs.js:147
 msgid "Middle click"
 msgstr ""
 
-#: extension/prefs.js:142
+#: extension/prefs.js:148
 msgid "Right click"
 msgstr ""
 
-#: extension/prefs.js:143
+#: extension/prefs.js:149
 msgid "Thumb-tip button"
 msgstr ""
 
-#: extension/prefs.js:144
+#: extension/prefs.js:150
 msgid "Inner-thumb button"
 msgstr ""
 
-#: extension/prefs.js:147
+#: extension/prefs.js:154
 msgid "Scroll up/down"
 msgstr ""
 
-#: extension/prefs.js:147
+#: extension/prefs.js:154
 msgid "volume control"
 msgstr ""
 
-#: extension/prefs.js:147
+#: extension/prefs.js:154
 msgid "track change"
 msgstr ""
 
-#: extension/prefs.js:148
+#: extension/prefs.js:155
 msgid "Scroll Delay (milliseconds)"
 msgstr ""
 
-#: extension/prefs.js:148
+#: extension/prefs.js:155
 msgid ""
 "Defines the minimum time between consecutive track changes.\n"
 "\n"
@@ -501,22 +509,22 @@ msgid ""
 "Decrease value to allow faster consecutive skips."
 msgstr ""
 
-#: extension/prefs.js:155
+#: extension/prefs.js:163
 msgid "Volume control scheme"
 msgstr ""
 
-#: extension/prefs.js:155
+#: extension/prefs.js:163
 msgid "application"
 msgstr ""
 
-#: extension/prefs.js:155
+#: extension/prefs.js:163
 msgid "global"
 msgstr ""
 
-#: extension/prefs.js:157
+#: extension/prefs.js:165
 msgid "Reset Controls settings"
 msgstr ""
 
-#: extension/prefs.js:353 extension/prefs.js:451 extension/prefs.js:470 extension/prefs.js:507
+#: extension/prefs.js:362 extension/prefs.js:460 extension/prefs.js:479 extension/prefs.js:516
 msgid "Reset to Default"
 msgstr ""

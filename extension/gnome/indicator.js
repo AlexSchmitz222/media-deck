@@ -16,7 +16,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import {buildLabel, sanitizeFilterList} from '../core/label.js';
 import {filterPlayers, isPlaying, nameInList, nextPlayer, pickPlayer} from '../core/selection.js';
 import {OUTPUT_REMOTE, OUTPUT_UNKNOWN, playbackOutput} from '../core/output.js';
-import {ClickResolver, Throttle, clickSettingKey, scrollStep} from '../core/input.js';
+import {ClickResolver, Throttle, clickAction, scrollStep} from '../core/input.js';
 import {activatePlayer, playerIcon} from './app.js';
 import {changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';
@@ -317,18 +317,22 @@ class MediaDeckIndicator extends PanelMenu.Button {
         if (this._settings.get_boolean('reposition-on-button-press'))
             this._reposition();
 
+        const custom = this._settings.get_boolean('custom-controls');
         this._clicks.click(event.get_button(), {
-            doubleClicks: this._settings.get_boolean('enable-double-clicks'),
+            doubleClicks: custom && this._settings.get_boolean('enable-double-clicks'),
             delayMs: this._settings.get_int('double-click-time'),
         }, (button, isDouble) => {
-            const key = clickSettingKey(button, isDouble);
-            if (key)
-                this._runAction(this._settings.get_string(key));
+            this._runAction(clickAction(button, isDouble, {
+                custom,
+                readSetting: key => this._settings.get_string(key),
+            }));
         });
         return Clutter.EVENT_STOP;
     }
 
     _onScroll(event) {
+        if (!this._settings.get_boolean('custom-controls'))
+            return Clutter.EVENT_PROPAGATE;
         const action = this._settings.get_string('scroll-action');
         if (action === 'none')
             return Clutter.EVENT_STOP;

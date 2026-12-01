@@ -203,6 +203,12 @@
       <summary>Only show the player selector when more than one player is available</summary>
     </key>
 
+    <key name="custom-controls" type="b">
+      <default>false</default>
+      <summary>Use the custom mouse and scroll actions</summary>
+      <description>Off: left and right click open the pop-up, other buttons and scrolling do nothing.</description>
+    </key>
+
     <key name="remote-detection-players" type="s">
       <default>'spotify'</default>
       <summary>Players that can play on other devices (comma separated)</summary>
