@@ -77,6 +77,7 @@ fillPreferencesWindow(window){
 	group = addGroup(page,_('Now Playing card'));
 	addSpinButton(settings,group,'card-width',_('Card width (pixels)'),360,700,undefined);
 	addSwitch(settings,group,'card-show-art',_('Show album art'),undefined);
+	let [cardVolumeDropDown] = addDropDown(settings,group,'card-volume',_('Volume slider'),{[_('always')]:'always',[_('other devices only')]:'remote'},_('Controls the volume where the music comes out: the output of this computer or the other device'),170);
 	addSwitch(settings,group,'card-show-progress',_('Show progress bar'),_("Hidden automatically for live streams and players that don't report a position"));
 	addSwitch(settings,group,'hide-album-if-artist',_('Hide album when identical to artist or title'),_("Applies to the panel label and the Now Playing card.\n\nUseful for YouTube and similar sources, which often report the channel name as the album, and for singles, where the album is named after the track"));
 
@@ -87,7 +88,8 @@ fillPreferencesWindow(window){
 	addEntry(settings,group,'remote-detection-players',_('Detect playback on other devices for'),_("Players that can play on a phone, speaker or TV, e.g. with Spotify Connect. Media Deck then shows a hint and scrolling changes the volume of that device.\n\nSeparate entries with commas, leave empty to turn off."));
 
 	addResetButton(settings,group,_('Reset Pop-up settings'),[
-		'card-width','card-show-art','card-show-progress','hide-album-if-artist','player-selector-only-multiple','remote-detection-players']
+		'card-width','card-show-art','card-show-progress','card-volume','hide-album-if-artist','player-selector-only-multiple','remote-detection-players'],
+		[cardVolumeDropDown]
 	);
 
 //filters page:

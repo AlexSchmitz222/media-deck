@@ -24,83 +24,87 @@ msgstr ""
 msgid "Switch Automatically"
 msgstr ""
 
-#: extension/gnome/indicator.js:495 extension/gnome/nowPlaying.js:197
+#: extension/gnome/indicator.js:495 extension/gnome/nowPlaying.js:201
 msgid "Settings"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:45
+#: extension/gnome/nowPlaying.js:46
 msgid "Playing on another device"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:47
+#: extension/gnome/nowPlaying.js:48
 msgid "Playing on the speakers"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:49
+#: extension/gnome/nowPlaying.js:50
 msgid "Playing on headphones"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:51
+#: extension/gnome/nowPlaying.js:52
 msgid "Playing on %s (Bluetooth)"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:51
+#: extension/gnome/nowPlaying.js:52
 msgid "Playing via Bluetooth"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:53
+#: extension/gnome/nowPlaying.js:54
 msgid "Playing on %s"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:53
+#: extension/gnome/nowPlaying.js:54
 msgid "Playing on this computer"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:95 extension/gnome/nowPlaying.js:115
+#: extension/gnome/nowPlaying.js:96 extension/gnome/nowPlaying.js:116
 msgid "Open player"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:140
+#: extension/gnome/nowPlaying.js:141
 msgid "Playback position"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:152
-msgid "Volume of the other device"
-msgstr ""
-
-#: extension/gnome/nowPlaying.js:188
+#: extension/gnome/nowPlaying.js:192
 msgid "Previous track"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:190
+#: extension/gnome/nowPlaying.js:194
 msgid "Play or pause"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:192
+#: extension/gnome/nowPlaying.js:196
 msgid "Next track"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:221
+#: extension/gnome/nowPlaying.js:225
 msgid "Pause"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:221
+#: extension/gnome/nowPlaying.js:225
 msgid "Play"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:230
+#: extension/gnome/nowPlaying.js:234
 msgid "Nothing playing"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:238
+#: extension/gnome/nowPlaying.js:242
 msgid "Unknown track"
 msgstr ""
 
-#: extension/gnome/volume.js:53
+#: extension/gnome/nowPlaying.js:262
+msgid "Volume of the other device"
+msgstr ""
+
+#: extension/gnome/nowPlaying.js:262
+msgid "Volume"
+msgstr ""
+
+#: extension/gnome/volume.js:86
 msgid "%s (other device)"
 msgstr ""
 
-#: extension/gnome/volume.js:70
+#: extension/gnome/volume.js:103
 msgid "System Volume (Global)"
 msgstr ""
 
@@ -224,7 +228,7 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: extension/prefs.js:51 extension/prefs.js:162
+#: extension/prefs.js:51 extension/prefs.js:164
 msgid "Behaviour"
 msgstr ""
 
@@ -303,7 +307,7 @@ msgstr ""
 msgid "title"
 msgstr ""
 
-#: extension/prefs.js:65 extension/prefs.js:66 extension/prefs.js:119 extension/prefs.js:155
+#: extension/prefs.js:65 extension/prefs.js:66 extension/prefs.js:121 extension/prefs.js:157
 msgid "none"
 msgstr ""
 
@@ -332,212 +336,228 @@ msgid "Show album art"
 msgstr ""
 
 #: extension/prefs.js:80
-msgid "Show progress bar"
+msgid "Volume slider"
 msgstr ""
 
 #: extension/prefs.js:80
+msgid "always"
+msgstr ""
+
+#: extension/prefs.js:80
+msgid "other devices only"
+msgstr ""
+
+#: extension/prefs.js:80
+msgid "Controls the volume where the music comes out: the output of this computer or the other device"
+msgstr ""
+
+#: extension/prefs.js:81
+msgid "Show progress bar"
+msgstr ""
+
+#: extension/prefs.js:81
 msgid "Hidden automatically for live streams and players that don't report a position"
 msgstr ""
 
-#: extension/prefs.js:81
+#: extension/prefs.js:82
 msgid "Hide album when identical to artist or title"
 msgstr ""
 
-#: extension/prefs.js:81
+#: extension/prefs.js:82
 msgid ""
 "Applies to the panel label and the Now Playing card.\n"
 "\n"
 "Useful for YouTube and similar sources, which often report the channel name as the album, and for singles, where the album is named after the track"
 msgstr ""
 
-#: extension/prefs.js:83
+#: extension/prefs.js:84
 msgid "Player selection"
 msgstr ""
 
-#: extension/prefs.js:84
+#: extension/prefs.js:85
 msgid "Only show player selection with multiple players"
 msgstr ""
 
-#: extension/prefs.js:84
+#: extension/prefs.js:85
 msgid "Hides the player dropdown when only one player is running"
 msgstr ""
 
-#: extension/prefs.js:86
+#: extension/prefs.js:87
 msgid "Other devices"
 msgstr ""
 
-#: extension/prefs.js:87
+#: extension/prefs.js:88
 msgid "Detect playback on other devices for"
 msgstr ""
 
-#: extension/prefs.js:87
+#: extension/prefs.js:88
 msgid ""
 "Players that can play on a phone, speaker or TV, e.g. with Spotify Connect. Media Deck then shows a hint and scrolling changes the volume of that device.\n"
 "\n"
 "Separate entries with commas, leave empty to turn off."
 msgstr ""
 
-#: extension/prefs.js:89
+#: extension/prefs.js:90
 msgid "Reset Pop-up settings"
 msgstr ""
 
-#: extension/prefs.js:94
+#: extension/prefs.js:96
 msgid "Filters"
 msgstr ""
 
-#: extension/prefs.js:96
+#: extension/prefs.js:98
 msgid "List of available MPRIS Sources"
 msgstr ""
 
-#: extension/prefs.js:97
+#: extension/prefs.js:99
 msgid "Press the button below to update"
 msgstr ""
 
-#: extension/prefs.js:101
+#: extension/prefs.js:103
 msgid "Update list of available MPRIS sources"
 msgstr ""
 
-#: extension/prefs.js:106
+#: extension/prefs.js:108
 msgid "Filters for MPRIS sources"
 msgstr ""
 
-#: extension/prefs.js:107
+#: extension/prefs.js:109
 msgid "Ignore list"
 msgstr ""
 
-#: extension/prefs.js:107 extension/prefs.js:108 extension/prefs.js:110
+#: extension/prefs.js:109 extension/prefs.js:110 extension/prefs.js:112
 msgid "Separate entries with commas"
 msgstr ""
 
-#: extension/prefs.js:108
+#: extension/prefs.js:110
 msgid "Allow list"
 msgstr ""
 
-#: extension/prefs.js:109
+#: extension/prefs.js:111
 msgid "Ignore all sources except allowed ones"
 msgstr ""
 
-#: extension/prefs.js:109
+#: extension/prefs.js:111
 msgid "This option is ignored if the allow list is empty"
 msgstr ""
 
-#: extension/prefs.js:110
+#: extension/prefs.js:112
 msgid "Players excluded from using album art"
 msgstr ""
 
-#: extension/prefs.js:112
+#: extension/prefs.js:114
 msgid "Reset Filters settings"
 msgstr ""
 
-#: extension/prefs.js:117
+#: extension/prefs.js:119
 msgid "Controls"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "open menu"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "play/pause"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "next track"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "previous track"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "next player"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "open app"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "volume mute"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "volume up"
 msgstr ""
 
-#: extension/prefs.js:119
+#: extension/prefs.js:121
 msgid "volume down"
 msgstr ""
 
-#: extension/prefs.js:123
+#: extension/prefs.js:125
 msgid "Custom mouse and scroll actions"
 msgstr ""
 
-#: extension/prefs.js:123
+#: extension/prefs.js:125
 msgid "Off: left and right click open the pop-up, scrolling does nothing"
 msgstr ""
 
-#: extension/prefs.js:126
+#: extension/prefs.js:128
 msgid "Double Click"
 msgstr ""
 
-#: extension/prefs.js:128
+#: extension/prefs.js:130
 msgid "Enable double clicks"
 msgstr ""
 
-#: extension/prefs.js:129
+#: extension/prefs.js:131
 msgid "Double click time (milliseconds)"
 msgstr ""
 
-#: extension/prefs.js:131
+#: extension/prefs.js:133
 msgid "Mouse bindings"
 msgstr ""
 
-#: extension/prefs.js:136
+#: extension/prefs.js:138
 msgid "Single click"
 msgstr ""
 
-#: extension/prefs.js:141
+#: extension/prefs.js:143
 msgid "Double click"
 msgstr ""
 
-#: extension/prefs.js:147
+#: extension/prefs.js:149
 msgid "Left click"
 msgstr ""
 
-#: extension/prefs.js:148
+#: extension/prefs.js:150
 msgid "Middle click"
 msgstr ""
 
-#: extension/prefs.js:149
+#: extension/prefs.js:151
 msgid "Right click"
 msgstr ""
 
-#: extension/prefs.js:150
+#: extension/prefs.js:152
 msgid "Thumb-tip button"
 msgstr ""
 
-#: extension/prefs.js:151
+#: extension/prefs.js:153
 msgid "Inner-thumb button"
 msgstr ""
 
-#: extension/prefs.js:155
+#: extension/prefs.js:157
 msgid "Scroll up/down"
 msgstr ""
 
-#: extension/prefs.js:155
+#: extension/prefs.js:157
 msgid "volume control"
 msgstr ""
 
-#: extension/prefs.js:155
+#: extension/prefs.js:157
 msgid "track change"
 msgstr ""
 
-#: extension/prefs.js:156
+#: extension/prefs.js:158
 msgid "Scroll Delay (milliseconds)"
 msgstr ""
 
-#: extension/prefs.js:156
+#: extension/prefs.js:158
 msgid ""
 "Defines the minimum time between consecutive track changes.\n"
 "\n"
@@ -545,22 +565,22 @@ msgid ""
 "Decrease value to allow faster consecutive skips."
 msgstr ""
 
-#: extension/prefs.js:164
+#: extension/prefs.js:166
 msgid "Volume control scheme"
 msgstr ""
 
-#: extension/prefs.js:164
+#: extension/prefs.js:166
 msgid "application"
 msgstr ""
 
-#: extension/prefs.js:164
+#: extension/prefs.js:166
 msgid "global"
 msgstr ""
 
-#: extension/prefs.js:166
+#: extension/prefs.js:168
 msgid "Reset Controls settings"
 msgstr ""
 
-#: extension/prefs.js:363 extension/prefs.js:461 extension/prefs.js:480 extension/prefs.js:517
+#: extension/prefs.js:365 extension/prefs.js:463 extension/prefs.js:482 extension/prefs.js:519
 msgid "Reset to Default"
 msgstr ""

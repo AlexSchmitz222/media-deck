@@ -105,8 +105,21 @@ export const VOLUME_SETTLE_MS = 1500;
 
 export const acceptReportedVolume = (now, lastSetAt) => !(now - lastSetAt < VOLUME_SETTLE_MS);
 
-/** The card shows a volume slider for players on another device that report a volume. */
-export const showDeviceVolume = (output, volume) => output?.kind === KIND.REMOTE && typeof volume === 'number';
+// What the card's volume slider controls
+export const VOLUME_PLAYER = 'player';   // the player's own (MPRIS) volume – the other device
+export const VOLUME_OUTPUT = 'output';   // the local output device, like the system volume slider
+
+/**
+ * Target of the card's volume slider, or null to hide it.
+ * Always the volume where the music comes out: on another device the player's volume
+ * (when it reports one), otherwise the local output device unless mode is 'remote'.
+ * @param {string} mode  'always' | 'remote' (setting card-volume)
+ */
+export function volumeSliderTarget(output, reportedVolume, mode) {
+    if (output?.kind === KIND.REMOTE)
+        return typeof reportedVolume === 'number' ? VOLUME_PLAYER : null;
+    return mode === 'always' ? VOLUME_OUTPUT : null;
+}
 
 /**
  * Volume (0..1) for players that set it themselves (MPRIS Volume), e.g. a remote device.

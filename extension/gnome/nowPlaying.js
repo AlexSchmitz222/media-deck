@@ -12,8 +12,9 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {subtitle} from '../core/metadata.js';
-import {KIND, outputIcon, showDeviceVolume} from '../core/output.js';
+import {KIND, VOLUME_OUTPUT, VOLUME_PLAYER, outputIcon, volumeSliderTarget} from '../core/output.js';
 import {volumeIconName} from '../core/volume.js';
+import {outputVolume, setOutputVolume} from './volume.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
 
 const TICK_MS = 250;            // redraw interval while the pop-up is open
@@ -143,13 +144,13 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._progressBox.add_child(this._remaining);
         middle.add_child(this._progressBox);
 
-        // volume of the other device (e.g. Spotify Connect speaker), through the player's MPRIS volume
+        // volume where the music comes out: the other device (player's MPRIS volume) or the local output
         this._volumeBox = new St.BoxLayout({style_class: 'media-deck-volume', x_expand: true, visible: false});
         this._volumeIcon = new St.Icon({style_class: 'media-deck-volume-icon', y_align: Clutter.ActorAlign.CENTER});
         this._volumeSlider = new Slider(0);
         this._volumeSlider.x_expand = true;
         this._volumeSlider.y_align = Clutter.ActorAlign.CENTER;
-        this._volumeSlider.accessible_name = _('Volume of the other device');
+        this._volumeTarget = null;
         this._volumeBox.add_child(this._volumeIcon);
         this._volumeBox.add_child(this._volumeSlider);
         middle.add_child(this._volumeBox);
@@ -165,7 +166,10 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
             if (this._settingVolume)
                 return;
             const value = this._volumeSlider.value;
-            this._getPlayer()?.setVolume(value);
+            if (this._volumeTarget === VOLUME_PLAYER)
+                this._getPlayer()?.setVolume(value);
+            else if (this._volumeTarget === VOLUME_OUTPUT)
+                setOutputVolume(value);
             this._volumeIcon.icon_name = volumeIconName(value);
         });
 
@@ -249,9 +253,14 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
     }
 
     _renderVolume(player) {
-        const volume = player?.volume ?? null;
-        this._volumeBox.visible = showDeviceVolume(player?.outputDevice, volume);
-        if (!this._volumeBox.visible || this._volumeDragging)
+        const target = volumeSliderTarget(player?.outputDevice, player?.volume ?? null, this._settings.get_string('card-volume'));
+        const volume = target === VOLUME_PLAYER ? player.volume : target === VOLUME_OUTPUT ? outputVolume() : null;
+        this._volumeTarget = volume === null ? null : target;
+        this._volumeBox.visible = this._volumeTarget !== null;
+        if (!this._volumeBox.visible)
+            return;
+        this._volumeSlider.accessible_name = target === VOLUME_PLAYER ? _('Volume of the other device') : _('Volume');
+        if (this._volumeDragging)
             return;
         this._settingVolume = true;
         this._volumeSlider.value = volume;

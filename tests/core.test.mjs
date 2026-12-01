@@ -8,7 +8,7 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
-import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_SETTLE_MS, acceptReportedVolume, describeOutput, showDeviceVolume, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
+import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, describeOutput, volumeSliderTarget, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 
 const RAW = {
@@ -359,12 +359,14 @@ test('showOutputInPanel hides the usual built-in speakers', () => {
 
 // ---- volume of the other device ----
 
-test('showDeviceVolume only for remote players that report a volume', () => {
-    assert.equal(showDeviceVolume({kind: KIND.REMOTE}, 0.4), true);
-    assert.equal(showDeviceVolume({kind: KIND.REMOTE}, 0), true);
-    assert.equal(showDeviceVolume({kind: KIND.REMOTE}, null), false);
-    assert.equal(showDeviceVolume({kind: KIND.BLUETOOTH}, 0.4), false);
-    assert.equal(showDeviceVolume(null, 0.4), false);
+test('volumeSliderTarget: other device uses the player volume, otherwise the local output', () => {
+    const remote = {kind: KIND.REMOTE};
+    assert.equal(volumeSliderTarget(remote, 0.4, 'always'), VOLUME_PLAYER);
+    assert.equal(volumeSliderTarget(remote, 0, 'remote'), VOLUME_PLAYER);
+    assert.equal(volumeSliderTarget(remote, null, 'always'), null);   // player reports no volume
+    assert.equal(volumeSliderTarget({kind: KIND.BLUETOOTH}, 0.4, 'always'), VOLUME_OUTPUT);
+    assert.equal(volumeSliderTarget(null, null, 'always'), VOLUME_OUTPUT);
+    assert.equal(volumeSliderTarget({kind: KIND.SPEAKERS}, null, 'remote'), null);
 });
 
 test('acceptReportedVolume ignores reported values right after a change', () => {

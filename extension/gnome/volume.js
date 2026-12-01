@@ -18,13 +18,25 @@ import {OUTPUT_REMOTE, playerVolume} from '../core/output.js';
  * and the output device ({name, port, formFactor, description}). Gvc does not tell which device
  * a stream goes to, so it is the only running device, otherwise the default one.
  */
-export function localAudio(player) {
+function readyControl() {
     const control = Volume.getMixerControl();
-    if (control.get_state() !== Gvc.MixerControlState.READY)
+    return control.get_state() === Gvc.MixerControlState.READY ? control : null;
+}
+
+const runningSinks = control => control.get_sinks().filter(s => s.get_state() === Gvc.MixerStreamState.RUNNING);
+
+/** The output device the music most likely goes to: the only running one, otherwise the default. */
+function outputSink(control, running = runningSinks(control)) {
+    return running.length === 1 ? running[0] : control.get_default_sink();
+}
+
+export function localAudio(player) {
+    const control = readyControl();
+    if (!control)
         return null;
     const inputs = control.get_sink_inputs();
-    const running = control.get_sinks().filter(s => s.get_state() === Gvc.MixerStreamState.RUNNING);
-    const sink = running.length === 1 ? running[0] : control.get_default_sink();
+    const running = runningSinks(control);
+    const sink = outputSink(control, running);
     return {
         streams: matchStreams(inputs.map(s => s.get_name()), player.identity).length,
         outputActive: running.length > 0,
@@ -35,6 +47,27 @@ export function localAudio(player) {
             description: control.lookup_device_from_stream(sink)?.get_description() || sink.get_description(),
         } : null,
     };
+}
+
+/** Volume (0..1) of the output device, 0 when muted; null when unavailable. */
+export function outputVolume() {
+    const control = readyControl();
+    const sink = control && outputSink(control);
+    if (!sink)
+        return null;
+    return sink.is_muted ? 0 : Math.min(sink.volume / control.get_vol_max_norm(), 1);
+}
+
+/** Sets the output device volume (0..1), unmuting it, like the system volume slider. */
+export function setOutputVolume(ratio) {
+    const control = readyControl();
+    const sink = control && outputSink(control);
+    if (!sink)
+        return;
+    sink.volume = Math.round(ratio * control.get_vol_max_norm());
+    sink.push_volume();
+    if (sink.is_muted && ratio > 0)
+        sink.change_is_muted(false);
 }
 
 function showOsd(ratio, name) {

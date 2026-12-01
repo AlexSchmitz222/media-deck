@@ -198,6 +198,16 @@
       <summary>Show the progress bar in the Now Playing card</summary>
     </key>
 
+    <key name="card-volume" type="s">
+      <choices>
+        <choice value="always"/>
+        <choice value="remote"/>
+      </choices>
+      <default>'always'</default>
+      <summary>When the Now Playing card shows a volume slider</summary>
+      <description>always: volume where the music comes out (local output or other device); remote: only when playing on another device.</description>
+    </key>
+
     <key name="player-selector-only-multiple" type="b">
       <default>true</default>
       <summary>Only show the player selector when more than one player is available</summary>
