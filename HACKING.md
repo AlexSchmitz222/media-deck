@@ -16,7 +16,7 @@ Platform services (timers, clocks) are injected into core classes, see `ClickRes
 ## Workflow
 
 ```bash
-tools/install.sh     # once: symlink extension/ into the extensions directory
+tools/install.sh     # development: symlink extension/ into the extensions directory (see Releases)
 npm test             # core tests
 ```
 
@@ -27,6 +27,21 @@ npm test             # core tests
 - **Preferences** (`prefs.js`) are reloaded every time the window opens.
 
 Logs: `journalctl --user -b -o cat | grep -iA5 "media deck\|media-deck"`
+
+## Releases
+
+1. Raise `version-name` in `extension/metadata.json` and add a `CHANGELOG.md` entry.
+2. `tools/build.sh release` writes `releases/<uuid>-v<version>.shell-extension.zip`
+   (it refuses to overwrite an existing release).
+3. Install it instead of the development symlink and commit the ZIP:
+
+```bash
+rm ~/.local/share/gnome-shell/extensions/media-deck@alexschmitz222.github.io   # only if it is the dev symlink
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v<version>.shell-extension.zip
+```
+
+Remove the symlink with `rm` first – never let `install --force` work through it, it
+would delete `extension/` in the repository. Then log out and back in (Wayland).
 
 ## Translations
 

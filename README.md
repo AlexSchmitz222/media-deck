@@ -32,18 +32,17 @@ by Moon-0xff and contributors.
 
 ## Installation
 
-Requires GNOME Shell 49 or 50, plus `node` and `glib-compile-schemas` to build.
-Media Deck is not published on extensions.gnome.org; install it from this repository:
+Requires GNOME Shell 49 or 50. Media Deck is not published on extensions.gnome.org;
+install it from the release ZIP in [`releases/`](releases/):
 
 ```bash
 git clone https://github.com/Alexschmitz222/media-deck.git
 cd media-deck
-tools/build.sh pack
-gnome-extensions install --force build/media-deck@alexschmitz222.github.io.shell-extension.zip
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.1.0.shell-extension.zip
 ```
 
-For development, `tools/install.sh` symlinks `extension/` instead, so edits in the
-repository take effect after the next login.
+Or download the ZIP from [`releases/`](releases/) on GitHub and run the same
+`gnome-extensions install --force <zip>` on it.
 
 Log out and back in (on Wayland GNOME Shell cannot be restarted in place), then:
 
@@ -84,6 +83,8 @@ tools/       build, install, translations, settings migration
 npm test               # node --test tests/
 npm run lint           # needs `npm install` once
 tools/build.sh pack    # build/<uuid>.shell-extension.zip
+tools/build.sh release # releases/<uuid>-v<version>.shell-extension.zip (bump version-name first)
+tools/install.sh       # development only: symlink extension/ instead of installing the ZIP
 ```
 
 The core only works with plain data (unpacked MPRIS metadata, player objects with

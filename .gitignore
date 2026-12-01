@@ -2,3 +2,5 @@ node_modules/
 build/
 extension/schemas/gschemas.compiled
 extension/locale/
+# release zips are committed (tools/build.sh release)
+!releases/*.zip
