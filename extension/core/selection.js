@@ -13,6 +13,12 @@ export function parseNameList(text) {
     return (text || '').split(',').map(normalizeName).filter(name => name);
 }
 
+/** True when the player's name is in a comma separated list (case and spaces ignored). */
+export function nameInList(list, identity) {
+    const name = normalizeName(identity);
+    return name !== '' && parseNameList(list).includes(name);
+}
+
 /**
  * Applies the allow / ignore lists. The allow list only applies when
  * useAllowList is set and the list is not empty.

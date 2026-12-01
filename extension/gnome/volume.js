@@ -5,17 +5,53 @@
 // Based on extension.js of gnome-mpris-label by Moon-0xff and contributors (GPL-3.0).
 
 import Gio from 'gi://Gio';
+import Gvc from 'gi://Gvc';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
+import {OUTPUT_REMOTE, playerVolume} from '../core/output.js';
+
+/** Local audio facts for core/output.js: the player's streams and whether any output device runs. */
+export function localAudio(player) {
+    const control = Volume.getMixerControl();
+    if (control.get_state() !== Gvc.MixerControlState.READY)
+        return null;
+    const inputs = control.get_sink_inputs();
+    return {
+        streams: matchStreams(inputs.map(s => s.get_name()), player.identity).length,
+        outputActive: control.get_sinks().some(s => s.get_state() === Gvc.MixerStreamState.RUNNING),
+    };
+}
+
+function showOsd(ratio, name) {
+    const icon = Gio.Icon.new_for_string(volumeIconName(ratio));
+    Main.osdWindowManager.showOne(global.display.get_current_monitor(), icon, name, ratio);
+}
+
+/** Volume of a player that plays elsewhere, through MPRIS. False when the player has none. */
+function changeRemoteVolume(player, step) {
+    const current = player.volume;
+    if (current === null)
+        return false;
+    const {volume, restore} = playerVolume(current, step, player.volumeRestore);
+    player.volumeRestore = restore;
+    player.setVolume(volume);
+    showOsd(volume, _('%s (other device)').replace('%s', () => player.identity));
+    return true;
+}
 
 /**
  * Changes the volume of the player's own audio streams (scheme 'application')
- * or of the default output (scheme 'global'). step: +1 louder, -1 quieter, 0 toggles mute.
+ * or of the default output (scheme 'global'); for a player that plays on another device its
+ * own MPRIS volume. step: +1 louder, -1 quieter, 0 toggles mute.
  */
 export function changeVolume(player, step, scheme) {
+    // changing the local volume would not reach a remote device
+    if (player?.output === OUTPUT_REMOTE && changeRemoteVolume(player, step))
+        return;
+
     const control = Volume.getMixerControl();
     const sink = control.get_default_sink();
     let streams = sink ? [sink] : [];
@@ -49,6 +85,5 @@ export function changeVolume(player, step, scheme) {
         ratio = volume / max;
     }
 
-    const icon = Gio.Icon.new_for_string(volumeIconName(ratio));
-    Main.osdWindowManager.showOne(global.display.get_current_monitor(), icon, name, ratio);
+    showOsd(ratio, name);
 }

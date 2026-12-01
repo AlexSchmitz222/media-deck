@@ -34,6 +34,7 @@ const PlayerProxy = Gio.DBusProxy.makeProxyWrapper(`
         <property name="CanGoPrevious" type="b" access="read"/>
         <property name="CanSeek" type="b" access="read"/>
         <property name="Rate" type="d" access="read"/>
+        <property name="Volume" type="d" access="readwrite"/>
         <property name="Metadata" type="a{sv}" access="read"/>
         <property name="PlaybackStatus" type="s" access="read"/>
     </interface>
@@ -76,6 +77,8 @@ export class MprisPlayer {
         this.desktopEntry = '';
         this.canRaise = false;
         this.windowState = {};   // used by gnome/app.js to toggle the player window
+        this.output = 'unknown'; // where the sound comes out, see core/output.js (set by the indicator)
+        this.volumeRestore = null;
         this._onChanged = onChanged;
         this._cancellable = new Gio.Cancellable();
 
@@ -112,6 +115,17 @@ export class MprisPlayer {
     get canGoPrevious() { return !!this._proxy?.CanGoPrevious; }
     get canSeek() { return !!this._proxy?.CanSeek; }
     get rate() { return this._proxy?.Rate || 1; }
+
+    /** MPRIS volume 0..1, or null when the player does not report one. */
+    get volume() {
+        const volume = this._proxy?.Volume;
+        return typeof volume === 'number' && Number.isFinite(volume) ? volume : null;
+    }
+
+    setVolume(volume) {
+        if (this._proxy)
+            this._proxy.Volume = volume;
+    }
 
     playPause() {
         const p = this._proxy;

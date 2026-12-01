@@ -8,6 +8,8 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
+import {OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, playbackOutput, playerVolume} from '../extension/core/output.js';
+import {nameInList} from '../extension/core/selection.js';
 
 const RAW = {
     'xesam:title': 'Map of the Problematique',
@@ -251,4 +253,51 @@ test('matchStreams prefers exact names and escapes regex characters', () => {
     assert.deepEqual(matchStreams(['Mozilla Firefox', 'VLC'], 'Firefox'), [0]);
     assert.deepEqual(matchStreams(['C++ Player (beta)'], 'C++ Player (beta) 2'), [0]);
     assert.deepEqual(matchStreams(['VLC'], ''), []);
+});
+
+// ---- output (playing on another device) ----
+
+const playingFor = (ms, extra) => ({playing: true, playingForMs: ms, streams: 0, outputActive: false, ...extra});
+
+test('playbackOutput: own stream on a running output is local', () => {
+    assert.equal(playbackOutput(OUTPUT_REMOTE, playingFor(100, {streams: 1, outputActive: true})), OUTPUT_LOCAL);
+});
+
+test('playbackOutput: no local audio counts only after the grace period', () => {
+    assert.equal(playbackOutput(undefined, playingFor(1000)), OUTPUT_UNKNOWN);
+    assert.equal(playbackOutput(OUTPUT_LOCAL, playingFor(1000)), OUTPUT_LOCAL);
+    assert.equal(playbackOutput(OUTPUT_LOCAL, playingFor(5000)), OUTPUT_REMOTE);
+});
+
+test('playbackOutput: a corked stream while nothing is audible is remote (switched to Connect)', () => {
+    assert.equal(playbackOutput(OUTPUT_LOCAL, playingFor(5000, {streams: 1, outputActive: false})), OUTPUT_REMOTE);
+});
+
+test('playbackOutput: other apps playing do not make a player without stream local', () => {
+    assert.equal(playbackOutput(OUTPUT_UNKNOWN, playingFor(5000, {outputActive: true})), OUTPUT_REMOTE);
+});
+
+test('playbackOutput: paused keeps the last verdict', () => {
+    const paused = {playing: false, playingForMs: 60000, streams: 0, outputActive: false};
+    assert.equal(playbackOutput(OUTPUT_REMOTE, paused), OUTPUT_REMOTE);
+    assert.equal(playbackOutput(OUTPUT_LOCAL, paused), OUTPUT_LOCAL);
+    assert.equal(playbackOutput(undefined, paused), OUTPUT_UNKNOWN);
+});
+
+test('playerVolume steps, clamps and toggles mute with restore', () => {
+    assert.deepEqual(playerVolume(0.5, 3), {volume: 0.6, restore: null});
+    assert.deepEqual(playerVolume(0.99, 1), {volume: 1, restore: null});
+    assert.deepEqual(playerVolume(0.01, -1), {volume: 0, restore: null});
+    const muted = playerVolume(0.4, 0);
+    assert.deepEqual(muted, {volume: 0, restore: 0.4});
+    assert.deepEqual(playerVolume(0, 0, muted.restore), {volume: 0.4, restore: null});
+    assert.deepEqual(playerVolume(0, 0, null), {volume: 0.5, restore: null});
+});
+
+test('nameInList ignores case and spaces', () => {
+    assert.equal(nameInList('spotify, Google Chrome', 'Spotify'), true);
+    assert.equal(nameInList('spotify, Google Chrome', 'googlechrome'), true);
+    assert.equal(nameInList('spotify', 'VLC'), false);
+    assert.equal(nameInList('', 'Spotify'), false);
+    assert.equal(nameInList('spotify', ''), false);
 });

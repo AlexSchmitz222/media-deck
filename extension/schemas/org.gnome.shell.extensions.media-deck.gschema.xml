@@ -203,5 +203,11 @@
       <summary>Only show the player selector when more than one player is available</summary>
     </key>
 
+    <key name="remote-detection-players" type="s">
+      <default>'spotify'</default>
+      <summary>Players that can play on other devices (comma separated)</summary>
+      <description>For these players Media Deck detects playback on another device, e.g. with Spotify Connect, by checking local audio output.</description>
+    </key>
+
   </schema>
 </schemalist>

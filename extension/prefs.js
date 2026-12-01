@@ -82,8 +82,11 @@ fillPreferencesWindow(window){
 	group = addGroup(page,_('Player selection'));
 	addSwitch(settings,group,'player-selector-only-multiple',_('Only show player selection with multiple players'),_("Hides the player dropdown when only one player is running"));
 
+	group = addGroup(page,_('Other devices'));
+	addEntry(settings,group,'remote-detection-players',_('Detect playback on other devices for'),_("Players that can play on a phone, speaker or TV, e.g. with Spotify Connect. Media Deck then shows a hint and scrolling changes the volume of that device.\n\nSeparate entries with commas, leave empty to turn off."));
+
 	addResetButton(settings,group,_('Reset Pop-up settings'),[
-		'card-width','card-show-art','card-show-progress','hide-album-if-artist','player-selector-only-multiple']
+		'card-width','card-show-art','card-show-progress','hide-album-if-artist','player-selector-only-multiple','remote-detection-players']
 	);
 
 //filters page:

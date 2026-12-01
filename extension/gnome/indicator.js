@@ -14,10 +14,11 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {buildLabel, sanitizeFilterList} from '../core/label.js';
-import {filterPlayers, isPlaying, nextPlayer, parseNameList, pickPlayer} from '../core/selection.js';
+import {filterPlayers, isPlaying, nameInList, nextPlayer, pickPlayer} from '../core/selection.js';
+import {OUTPUT_REMOTE, OUTPUT_UNKNOWN, playbackOutput} from '../core/output.js';
 import {ClickResolver, Throttle, clickSettingKey, scrollStep} from '../core/input.js';
 import {activatePlayer, playerIcon} from './app.js';
-import {changeVolume} from './volume.js';
+import {changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';
 
 export const STATUS_AREA_ROLE = 'media-deck';
@@ -74,6 +75,14 @@ class MediaDeckIndicator extends PanelMenu.Button {
         this.add_child(this._box);
         this._label = new St.Label({text: '', y_align: Clutter.ActorAlign.CENTER});
         this._box.add_child(this._label);
+        // shown while the player plays on another device (e.g. Spotify Connect)
+        this._remoteIcon = new St.Icon({
+            icon_name: 'audio-speakers-symbolic',
+            style_class: 'system-status-icon media-deck-remote-icon',
+            y_align: Clutter.ActorAlign.CENTER,
+            visible: false,
+        });
+        this._box.add_child(this._remoteIcon);
 
         this._box.connect('button-press-event', (_actor, event) => this._onClick(event));
         this.connect('scroll-event', (_actor, event) => this._onScroll(event));
@@ -89,6 +98,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
             'changed::extension-index', () => this._reposition(),
             'changed::refresh-rate', () => this._startRefreshTimer(),
             'changed::label-filtered-list', () => this._sanitizeFilterList(),
+            'changed::remote-detection-players', () => this.queueRefresh(),
             ...ICON_KEYS.flatMap(key => [`changed::${key}`, () => {
                 this._iconVersion++;
                 this._applyPadding();
@@ -187,12 +197,34 @@ class MediaDeckIndicator extends PanelMenu.Button {
         }
         this.show();
 
+        this._updateOutputs();
         this._player = this._selected = pickPlayer(this._players, this._selected, {autoSwitch});
         this._label.text = this._labelText();
+        this._remoteIcon.visible = this._player.output === OUTPUT_REMOTE && this._label.text !== '';
         this._updateIcon();
 
         if (this.menu.isOpen)
             this._nowPlaying?.update();
+    }
+
+    /** Where each player's sound comes out, for players listed in remote-detection-players. */
+    _updateOutputs() {
+        const list = this._settings.get_string('remote-detection-players');
+        const now = Date.now();
+        for (const player of this._players) {
+            if (!nameInList(list, player.identity)) {
+                player.output = OUTPUT_UNKNOWN;
+                continue;
+            }
+            const audio = localAudio(player);
+            if (audio) {
+                player.output = playbackOutput(player.output, {
+                    playing: isPlaying(player),
+                    playingForMs: now - player.statusTimestamp,
+                    ...audio,
+                });
+            }
+        }
     }
 
     _labelText() {
@@ -228,8 +260,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
         const place = s.get_string('show-icon');
         const text = this._label.text;
         const visible = place && this._player && text !== '' && text !== s.get_string('button-placeholder');
-        const useArt = s.get_boolean('use-album') &&
-            !parseNameList(s.get_string('album-blacklist')).includes((this._player?.identity ?? '').toLowerCase().replaceAll(' ', ''));
+        const useArt = s.get_boolean('use-album') && !nameInList(s.get_string('album-blacklist'), this._player?.identity);
         const artUrl = useArt ? this._player?.track.artUrl : '';
 
         const key = visible

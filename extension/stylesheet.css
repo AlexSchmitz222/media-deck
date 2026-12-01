@@ -114,3 +114,19 @@
 	icon-size: 14px;
 	color: rgba(127, 127, 127, 1);
 }
+
+/* playing on another device (e.g. Spotify Connect) */
+.media-deck-remote {
+	spacing: 4px;
+	font-size: 0.85em;
+	color: -st-accent-color;
+}
+
+.media-deck-remote .media-deck-remote-icon {
+	icon-size: 12px;
+}
+
+.panel-button .media-deck-remote-icon {
+	icon-size: 12px;
+	padding: 0 2px;
+}

@@ -12,6 +12,7 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {subtitle} from '../core/metadata.js';
+import {OUTPUT_REMOTE} from '../core/output.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
 
 const TICK_MS = 250;            // redraw interval while the pop-up is open
@@ -104,6 +105,12 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         textBox.add_child(this._title);
         textBox.add_child(this._subtitle);
 
+        // "Playing on another device" (e.g. Spotify Connect)
+        this._remote = new St.BoxLayout({style_class: 'media-deck-remote', visible: false});
+        this._remote.add_child(new St.Icon({icon_name: 'audio-speakers-symbolic', style_class: 'media-deck-remote-icon'}));
+        this._remote.add_child(new St.Label({text: _('Playing on another device'), y_align: Clutter.ActorAlign.CENTER}));
+        textBox.add_child(this._remote);
+
         // progress: elapsed | slider | remaining
         this._progressBox = new St.BoxLayout({style_class: 'media-deck-progress', x_expand: true});
         this._elapsed = new St.Label({style_class: 'media-deck-time', y_align: Clutter.ActorAlign.CENTER});
@@ -170,6 +177,8 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         setEnabled(this._prev, !!player?.canGoPrevious);
         setEnabled(this._next, !!player?.canGoNext);
         setEnabled(this._playPause, !!player);
+
+        this._remote.visible = player?.output === OUTPUT_REMOTE;
 
         if (!player) {
             this._setText(this._title, _('Nothing playing'));
