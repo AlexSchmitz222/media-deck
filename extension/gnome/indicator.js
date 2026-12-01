@@ -27,6 +27,8 @@ export const STATUS_AREA_ROLE = 'media-deck';
 const ICON_KEYS = ['show-icon', 'use-album', 'symbolic-source-icon', 'album-size', 'album-radius',
     'album-blacklist', 'icon-padding', 'icon-desaturation'];
 
+const STATUS_POLL_MS = 2000;
+
 const glibTimer = {
     set: (callback, ms) => GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
         callback();
@@ -70,6 +72,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
         this._repositionId = 0;
         this._clicks = new ClickResolver({timer: glibTimer});
         this._trackScroll = new Throttle();
+        this._statusPoll = new Throttle();
 
         this._box = new St.BoxLayout({x_align: Clutter.ActorAlign.FILL, reactive: true});
         this.add_child(this._box);
@@ -197,6 +200,9 @@ class MediaDeckIndicator extends PanelMenu.Button {
         }
         this.show();
 
+        // some players (Spotify) do not announce every status change
+        if (this._statusPoll.pass(STATUS_POLL_MS))
+            this._players.forEach(p => p.refreshStatus());
         this._updateOutputs();
         this._player = this._selected = pickPlayer(this._players, this._selected, {autoSwitch});
         this._label.text = this._labelText();

@@ -180,6 +180,31 @@ export class MprisPlayer {
             });
     }
 
+    /**
+     * Re-reads PlaybackStatus from the player. Spotify does not always announce changes
+     * (e.g. it reports the wrong status right after start while playing on another device),
+     * so the proxy's cached value can be stale until the next track.
+     */
+    refreshStatus() {
+        Gio.DBus.session.call(
+            this.address, MPRIS_PATH, 'org.freedesktop.DBus.Properties', 'Get',
+            new GLib.Variant('(ss)', [PLAYER_IFACE, 'PlaybackStatus']),
+            new GLib.VariantType('(v)'), Gio.DBusCallFlags.NONE, 1000, this._cancellable,
+            (connection, result) => {
+                let status = null;
+                try {
+                    status = connection.call_finish(result).recursiveUnpack()[0];
+                } catch {
+                    // cancelled, or the player went away
+                }
+                if (this._cancellable.is_cancelled() || typeof status !== 'string' || status === this._proxy.PlaybackStatus)
+                    return;
+                // keep the proxy cache in sync, playPause() reads it as well
+                this._proxy.set_cached_property('PlaybackStatus', new GLib.Variant('s', status));
+                this._update();
+            });
+    }
+
     destroy() {
         this._cancellable.cancel();
         if (this._propsId) {
