@@ -28,6 +28,27 @@ npm test             # core tests
 
 Logs: `journalctl --user -b -o cat | grep -iA5 "media deck\|media-deck"`
 
+## Other sources (e.g. Home Bar)
+
+Decided 2026-12-01: **MPRIS stays the only interface.** Other sources do not plug into
+Media Deck directly; they appear as MPRIS players on the session bus. Home Bar will export
+its Music Assistant players itself, from the shell process. No direct JavaScript coupling
+between extensions (load order, joint updates). This way GNOME's own media controls, the lock
+screen and media keys see these players as well.
+
+What MPRIS lacks is added as an optional extra interface on the same object path
+(`/org/mpris/MediaPlayer2`) – *planned, not read by Media Deck yet*:
+
+| Interface `io.github.alexschmitz222.MediaDeck1` | Type | Meaning |
+|---|---|---|
+| `DeviceName` | `s` | Where it plays, e.g. "Wohnzimmer" – shown instead of "another device" |
+| `Remote` | `b` | `true`: does not play on this computer; skips the audio-based guess |
+
+When implementing it: read it in `gnome/mpris.js` (optional proxy, missing interface = no
+values), feed `Remote` into the player's `output` (`core/output.js`, a declared value wins
+over the guess) and show `DeviceName` in the card. `Raise` on such a player opens the source's
+own UI (Home Bar: its menu); `Volume` is the device volume, already used for remote players.
+
 ## Releases
 
 1. Raise `version-name` in `extension/metadata.json` and add a `CHANGELOG.md` entry.
