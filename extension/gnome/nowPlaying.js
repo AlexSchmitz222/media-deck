@@ -15,6 +15,7 @@ import {subtitle} from '../core/metadata.js';
 import {KIND, VOLUME_OUTPUT, VOLUME_PLAYER, outputIcon, volumeSliderTarget} from '../core/output.js';
 import {volumeIconName} from '../core/volume.js';
 import {outputVolume, setOutputVolume} from './volume.js';
+import {icon as namedIcon} from './icons.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
 
 const TICK_MS = 250;            // redraw interval while the pop-up is open
@@ -79,7 +80,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._tickId = 0;
         this._ticks = 0;
 
-        // one wide row: art | text + progress | controls | settings
+        // one wide row: art | text + output + progress | controls + volume | settings
         const card = new St.BoxLayout({style_class: 'media-deck-card', x_expand: true});
         const width = settings.get_int('card-width');
         if (width > 0)
@@ -145,7 +146,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         middle.add_child(this._progressBox);
 
         // volume where the music comes out: the other device (player's MPRIS volume) or the local output
-        this._volumeBox = new St.BoxLayout({style_class: 'media-deck-volume', x_expand: true, visible: false});
+        this._volumeBox = new St.BoxLayout({style_class: 'media-deck-volume', visible: false});
         this._volumeIcon = new St.Icon({style_class: 'media-deck-volume-icon', y_align: Clutter.ActorAlign.CENTER});
         this._volumeSlider = new Slider(0);
         this._volumeSlider.x_expand = true;
@@ -153,7 +154,6 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._volumeTarget = null;
         this._volumeBox.add_child(this._volumeIcon);
         this._volumeBox.add_child(this._volumeSlider);
-        middle.add_child(this._volumeBox);
         this._settingVolume = false;
         this._volumeDragging = false;
         this._volumeSlider.connect('drag-begin', () => {
@@ -188,7 +188,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         });
 
         // transport buttons
-        const controls = new St.BoxLayout({style_class: 'media-deck-controls', y_align: Clutter.ActorAlign.CENTER});
+        const controls = new St.BoxLayout({style_class: 'media-deck-controls', x_align: Clutter.ActorAlign.CENTER});
         [this._prev] = iconButton('media-skip-backward-symbolic', 'media-deck-button', _('Previous track'),
             () => this._getPlayer()?.previous());
         [this._playPause, this._playPauseIcon] = iconButton('media-playback-start-symbolic', 'media-deck-button media-deck-play', _('Play or pause'),
@@ -196,7 +196,15 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         [this._next] = iconButton('media-skip-forward-symbolic', 'media-deck-button', _('Next track'),
             () => this._getPlayer()?.next());
         [this._prev, this._playPause, this._next].forEach(b => controls.add_child(b));
-        card.add_child(controls);
+
+        const right = new St.BoxLayout({
+            orientation: Clutter.Orientation.VERTICAL,
+            style_class: 'media-deck-right',
+            y_align: Clutter.ActorAlign.END,   // volume slider on one line with the progress bar
+        });
+        right.add_child(controls);
+        right.add_child(this._volumeBox);
+        card.add_child(right);
 
         const [settingsButton] = iconButton('emblem-system-symbolic', 'media-deck-settings', _('Settings'), onOpenSettings);
         settingsButton.y_align = Clutter.ActorAlign.START;
@@ -272,7 +280,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._output.visible = !!output;
         if (!output)
             return;
-        this._outputIcon.icon_name = outputIcon(output.kind);
+        this._outputIcon.gicon = namedIcon(outputIcon(output.kind));
         this._output.remove_style_class_name('media-deck-output-remote');
         if (output.kind === KIND.REMOTE)
             this._output.add_style_class_name('media-deck-output-remote');

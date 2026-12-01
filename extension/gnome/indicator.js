@@ -20,6 +20,7 @@ import {ClickResolver, Throttle, clickAction, scrollStep} from '../core/input.js
 import {activatePlayer, playerIcon} from './app.js';
 import {changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';
+import {icon as namedIcon} from './icons.js';
 
 export const STATUS_AREA_ROLE = 'media-deck';
 
@@ -241,7 +242,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
         const output = this._player?.outputDevice;
         const show = this._settings.get_boolean('show-output-icon') && showOutputInPanel(output) && this._label.text !== '';
         if (show)
-            this._outputIcon.icon_name = outputIcon(output.kind);
+            this._outputIcon.gicon = namedIcon(outputIcon(output.kind));
         this._outputIcon.visible = show;
     }
 
@@ -420,6 +421,14 @@ class MediaDeckIndicator extends PanelMenu.Button {
     }
 
     // ---- pop-up ----
+
+    /** Opens the pop-up (used by the development hook in extension.js). */
+    openPopup() {
+        if (this.menu.isOpen || !this._player)
+            return;
+        this._buildMenu();
+        this.menu.open();
+    }
 
     _openPreferences() {
         this.menu.close();

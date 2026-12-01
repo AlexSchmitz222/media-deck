@@ -55,7 +55,7 @@ const KIND_ICONS = {
     [KIND.HDMI]: 'video-display-symbolic',
     [KIND.USB]: 'audio-card-symbolic',
     [KIND.OTHER]: 'audio-card-symbolic',
-    [KIND.REMOTE]: 'send-to-symbolic',
+    [KIND.REMOTE]: 'media-deck-cast-symbolic',   // bundled with the frontend (themes differ a lot)
 };
 
 export const outputIcon = kind => KIND_ICONS[kind] ?? null;

@@ -2,12 +2,12 @@
 
 /* ---- Now Playing card: one wide row ---- */
 .media-deck-item {
-	padding: 6px 10px;
+	padding: 8px 10px;
 }
 
 .media-deck-card {
 	width: 520px;
-	spacing: 12px;
+	spacing: 14px;
 }
 
 /* album art */
@@ -16,21 +16,21 @@
 }
 
 .media-deck-art {
-	width: 64px;
-	height: 64px;
-	border-radius: 8px;
+	width: 80px;
+	height: 80px;
+	border-radius: 10px;
 	background-size: cover;
 	background-position: center;
 	background-color: rgba(127, 127, 127, 0.2);
 }
 
 .media-deck-art-fallback {
-	icon-size: 32px;
+	icon-size: 36px;
 }
 
 /* title / artist + progress */
 .media-deck-middle {
-	spacing: 2px;
+	spacing: 6px;
 }
 
 .media-deck-header-button {
@@ -44,7 +44,7 @@
 }
 
 .media-deck-text {
-	spacing: 1px;
+	spacing: 2px;
 }
 
 .media-deck-title {
@@ -117,7 +117,8 @@
 
 /* where the sound comes out (speakers, Bluetooth, another device, …) */
 .media-deck-output {
-	spacing: 4px;
+	spacing: 6px;
+	margin-top: 3px;
 	font-size: 0.85em;
 	color: rgba(127, 127, 127, 1);
 }
@@ -127,22 +128,25 @@
 }
 
 .media-deck-output .media-deck-output-icon {
-	icon-size: 12px;
+	icon-size: 14px;
 }
 
 .panel-button .media-deck-output-icon {
-	icon-size: 12px;
+	icon-size: 14px;
 	padding: 0 2px;
 }
 
-/* volume of the other device */
+/* right column: transport buttons with the volume slider below */
+.media-deck-right {
+	spacing: 6px;
+}
+
 .media-deck-volume {
-	spacing: 8px;
-	padding: 0 4px;
+	spacing: 6px;
+	width: 132px;
 }
 
 .media-deck-volume-icon {
 	icon-size: 14px;
-	min-width: 36px;
 	color: rgba(127, 127, 127, 1);
 }

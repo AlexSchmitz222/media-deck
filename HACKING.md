@@ -28,6 +28,24 @@ npm test             # core tests
 
 Logs: `journalctl --user -b -o cat | grep -iA5 "media deck\|media-deck"`
 
+## Test shell and screenshots
+
+`tools/devshell.sh` runs Media Deck in a nested, isolated GNOME Shell (own session bus,
+`XDG_RUNTIME_DIR`, dconf and data under `~/.cache/media-deck-devshell`; only the PipeWire and
+PulseAudio sockets are shared). It starts `tools/fake-player.js`, an MPRIS player without audio
+– as "Spotify" it counts as playing on another device. Needs `mutter-dev-bin`.
+
+```bash
+MEDIA_DECK_DEBUG=open tools/devshell.sh            # pop-up opens after ~7 s
+FAKE_PLAYER=Rhythmbox MEDIA_DECK_DEBUG=open tools/devshell.sh   # local playback layout
+source ~/.cache/media-deck-devshell/env && gjs -m tools/screenshot.js /tmp/card.png
+tools/devshell.sh --reset                          # delete the test state
+```
+
+Stop it by closing its window. When scripting, only match the test processes
+(`pkill -f '^gnome-shell --devkit'`), never plain `gnome-shell`.
+`MEDIA_DECK_DEBUG=open` is the only development hook in the extension (`extension.js`).
+
 ## Other sources (e.g. Home Bar)
 
 Decided 2026-12-01: **MPRIS stays the only interface.** Other sources do not plug into

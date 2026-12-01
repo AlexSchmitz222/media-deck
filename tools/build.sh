@@ -30,7 +30,7 @@ pack|release)
     mkdir -p "$REPO/build"
     # GNOME 45+ compiles schemas itself; the package must not contain gschemas.compiled
     gnome-extensions pack "$EXT" --force --out-dir="$REPO/build" \
-        --schema="schemas/${SCHEMA#./}" --extra-source=core --extra-source=gnome --extra-source=locale
+        --schema="schemas/${SCHEMA#./}" --extra-source=core --extra-source=gnome --extra-source=locale --extra-source=icons
     echo "build/$(basename "$ZIP")"
     if [ "$1" = "release" ]; then
         mkdir -p "$REPO/releases"
