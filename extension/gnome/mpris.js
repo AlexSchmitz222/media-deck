@@ -10,6 +10,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 import {trackInfo} from '../core/metadata.js';
+import {acceptReportedVolume} from '../core/output.js';
 
 const MPRIS_PREFIX = 'org.mpris.MediaPlayer2';
 const MPRIS_PATH = '/org/mpris/MediaPlayer2';
@@ -80,6 +81,7 @@ export class MprisPlayer {
         this.output = 'unknown'; // local / remote / unknown, see core/output.js (set by the indicator)
         this.outputDevice = null;  // {kind, name} for display, see describeOutput()
         this.volumeRestore = null;
+        this._volumeSetAt = -Infinity;
         this._onChanged = onChanged;
         this._cancellable = new Gio.Cancellable();
 
@@ -124,8 +126,11 @@ export class MprisPlayer {
     }
 
     setVolume(volume) {
-        if (this._proxy)
-            this._proxy.Volume = volume;
+        if (!this._proxy)
+            return;
+        this._volumeSetAt = Date.now();
+        this._proxy.Volume = volume;
+        this._proxy.set_cached_property('Volume', new GLib.Variant('d', volume));
     }
 
     playPause() {
@@ -181,27 +186,39 @@ export class MprisPlayer {
     }
 
     /**
-     * Re-reads PlaybackStatus from the player. Spotify does not always announce changes
-     * (e.g. it reports the wrong status right after start while playing on another device),
-     * so the proxy's cached value can be stale until the next track.
+     * Re-reads PlaybackStatus and Volume from the player. Spotify does not always announce
+     * changes (e.g. it reports the wrong status right after start while playing on another
+     * device, or a volume changed on that device), so the proxy cache can be stale.
      */
     refreshStatus() {
         Gio.DBus.session.call(
-            this.address, MPRIS_PATH, 'org.freedesktop.DBus.Properties', 'Get',
-            new GLib.Variant('(ss)', [PLAYER_IFACE, 'PlaybackStatus']),
-            new GLib.VariantType('(v)'), Gio.DBusCallFlags.NONE, 1000, this._cancellable,
+            this.address, MPRIS_PATH, 'org.freedesktop.DBus.Properties', 'GetAll',
+            new GLib.Variant('(s)', [PLAYER_IFACE]),
+            new GLib.VariantType('(a{sv})'), Gio.DBusCallFlags.NONE, 1000, this._cancellable,
             (connection, result) => {
-                let status = null;
+                let props = null;
                 try {
-                    status = connection.call_finish(result).recursiveUnpack()[0];
+                    [props] = connection.call_finish(result).deepUnpack();
                 } catch {
                     // cancelled, or the player went away
                 }
-                if (this._cancellable.is_cancelled() || typeof status !== 'string' || status === this._proxy.PlaybackStatus)
+                if (this._cancellable.is_cancelled() || !props)
                     return;
-                // keep the proxy cache in sync, playPause() reads it as well
-                this._proxy.set_cached_property('PlaybackStatus', new GLib.Variant('s', status));
-                this._update();
+                let changed = false;
+                const status = props.PlaybackStatus?.deepUnpack();
+                if (typeof status === 'string' && status !== this._proxy.PlaybackStatus) {
+                    // keep the proxy cache in sync, playPause() reads it as well
+                    this._proxy.set_cached_property('PlaybackStatus', props.PlaybackStatus);
+                    changed = true;
+                }
+                const volume = props.Volume?.deepUnpack();
+                if (typeof volume === 'number' && volume !== this._proxy.Volume &&
+                    acceptReportedVolume(Date.now(), this._volumeSetAt)) {
+                    this._proxy.set_cached_property('Volume', props.Volume);
+                    changed = true;
+                }
+                if (changed)
+                    this._update();
             });
     }
 

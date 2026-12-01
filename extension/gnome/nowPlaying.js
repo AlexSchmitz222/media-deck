@@ -12,7 +12,8 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {subtitle} from '../core/metadata.js';
-import {KIND, outputIcon} from '../core/output.js';
+import {KIND, outputIcon, showDeviceVolume} from '../core/output.js';
+import {volumeIconName} from '../core/volume.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
 
 const TICK_MS = 250;            // redraw interval while the pop-up is open
@@ -142,6 +143,32 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._progressBox.add_child(this._remaining);
         middle.add_child(this._progressBox);
 
+        // volume of the other device (e.g. Spotify Connect speaker), through the player's MPRIS volume
+        this._volumeBox = new St.BoxLayout({style_class: 'media-deck-volume', x_expand: true, visible: false});
+        this._volumeIcon = new St.Icon({style_class: 'media-deck-volume-icon', y_align: Clutter.ActorAlign.CENTER});
+        this._volumeSlider = new Slider(0);
+        this._volumeSlider.x_expand = true;
+        this._volumeSlider.y_align = Clutter.ActorAlign.CENTER;
+        this._volumeSlider.accessible_name = _('Volume of the other device');
+        this._volumeBox.add_child(this._volumeIcon);
+        this._volumeBox.add_child(this._volumeSlider);
+        middle.add_child(this._volumeBox);
+        this._settingVolume = false;
+        this._volumeDragging = false;
+        this._volumeSlider.connect('drag-begin', () => {
+            this._volumeDragging = true;
+        });
+        this._volumeSlider.connect('drag-end', () => {
+            this._volumeDragging = false;
+        });
+        this._volumeSlider.connect('notify::value', () => {
+            if (this._settingVolume)
+                return;
+            const value = this._volumeSlider.value;
+            this._getPlayer()?.setVolume(value);
+            this._volumeIcon.icon_name = volumeIconName(value);
+        });
+
         this._slider.connect('drag-begin', () => {
             this._dragging = true;
         });
@@ -197,6 +224,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         setEnabled(this._playPause, !!player);
 
         this._showOutput(player?.outputDevice);
+        this._renderVolume(player);
 
         if (!player) {
             this._setText(this._title, _('Nothing playing'));
@@ -218,6 +246,17 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         }
         this._trackKey = key;
         this._renderProgress();
+    }
+
+    _renderVolume(player) {
+        const volume = player?.volume ?? null;
+        this._volumeBox.visible = showDeviceVolume(player?.outputDevice, volume);
+        if (!this._volumeBox.visible || this._volumeDragging)
+            return;
+        this._settingVolume = true;
+        this._volumeSlider.value = volume;
+        this._settingVolume = false;
+        this._volumeIcon.icon_name = volumeIconName(volume);
     }
 
     _showOutput(output) {

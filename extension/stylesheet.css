@@ -134,3 +134,15 @@
 	icon-size: 12px;
 	padding: 0 2px;
 }
+
+/* volume of the other device */
+.media-deck-volume {
+	spacing: 8px;
+	padding: 0 4px;
+}
+
+.media-deck-volume-icon {
+	icon-size: 14px;
+	min-width: 36px;
+	color: rgba(127, 127, 127, 1);
+}

@@ -100,6 +100,14 @@ export function describeOutput(where, {streams = 0, sink = null} = {}, previous 
 /** The panel shows the output only when it is not the usual built-in speakers. */
 export const showOutputInPanel = output => !!output && output.kind !== KIND.SPEAKERS;
 
+/** After changing a player's volume, values it reports are ignored this long (they may be stale). */
+export const VOLUME_SETTLE_MS = 1500;
+
+export const acceptReportedVolume = (now, lastSetAt) => !(now - lastSetAt < VOLUME_SETTLE_MS);
+
+/** The card shows a volume slider for players on another device that report a volume. */
+export const showDeviceVolume = (output, volume) => output?.kind === KIND.REMOTE && typeof volume === 'number';
+
 /**
  * Volume (0..1) for players that set it themselves (MPRIS Volume), e.g. a remote device.
  * step: +1 louder, -1 quieter (may be fractional), 0 toggles mute.

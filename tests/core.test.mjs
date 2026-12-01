@@ -8,7 +8,7 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
-import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, describeOutput, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
+import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_SETTLE_MS, acceptReportedVolume, describeOutput, showDeviceVolume, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 
 const RAW = {
@@ -355,4 +355,20 @@ test('showOutputInPanel hides the usual built-in speakers', () => {
     assert.equal(showOutputInPanel({kind: KIND.BLUETOOTH}), true);
     assert.equal(showOutputInPanel({kind: KIND.REMOTE}), true);
     assert.equal(showOutputInPanel(null), false);
+});
+
+// ---- volume of the other device ----
+
+test('showDeviceVolume only for remote players that report a volume', () => {
+    assert.equal(showDeviceVolume({kind: KIND.REMOTE}, 0.4), true);
+    assert.equal(showDeviceVolume({kind: KIND.REMOTE}, 0), true);
+    assert.equal(showDeviceVolume({kind: KIND.REMOTE}, null), false);
+    assert.equal(showDeviceVolume({kind: KIND.BLUETOOTH}, 0.4), false);
+    assert.equal(showDeviceVolume(null, 0.4), false);
+});
+
+test('acceptReportedVolume ignores reported values right after a change', () => {
+    assert.equal(acceptReportedVolume(10000, 10000 - 200), false);
+    assert.equal(acceptReportedVolume(10000, 10000 - VOLUME_SETTLE_MS), true);
+    assert.equal(acceptReportedVolume(10000, -Infinity), true);
 });
