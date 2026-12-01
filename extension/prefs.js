@@ -9,7 +9,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import Gdk from 'gi://Gdk';
 
-import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 export default class MediaDeckPreferences extends ExtensionPreferences {
 fillPreferencesWindow(window){
@@ -17,143 +17,141 @@ fillPreferencesWindow(window){
 	window.default_height = 1050;
 
 //panel page:
-	let page = addPreferencesPage(window,'Panel','computer-symbolic');
+	let page = addPreferencesPage(window,_('Panel'),'computer-symbolic');
 
-	let group = addGroup(page,'Icon');
-	let [showIconDropDown] = addDropDown(settings,group,'show-icon','Show source icon',{'off':'','left':'left','right':'right'},undefined);
-	addSpinButton(settings,group,'icon-padding', 'Icon padding', 0, 50, undefined);
-	addSwitch(settings,group,'symbolic-source-icon', 'Use symbolic source icon', "Uses an icon that follows the shell's color scheme");
-	addSwitch(settings,group,'use-album','Use album art as icon when available',undefined);
-	addSpinButton(settings,group,'icon-desaturation','Icon desaturation (in %)',0,100,"0% full color, 100%  greyscale");
-	addSpinButton(settings,group,'album-size','Album art scaling (in %)',20,250,undefined);
-	addSpinButton(settings,group,'album-radius','Album art corner radius (in %)',0,100,"0% for square, ~25% for rounded corners, 100% for circle");
+	let group = addGroup(page,_('Icon'));
+	let [showIconDropDown] = addDropDown(settings,group,'show-icon',_('Show source icon'),{[_('off')]:'',[_('left')]:'left',[_('right')]:'right'},undefined);
+	addSpinButton(settings,group,'icon-padding', _('Icon padding'), 0, 50, undefined);
+	addSwitch(settings,group,'symbolic-source-icon', _('Use symbolic source icon'), _("Uses an icon that follows the shell's color scheme"));
+	addSwitch(settings,group,'use-album',_('Use album art as icon when available'),undefined);
+	addSpinButton(settings,group,'icon-desaturation',_('Icon desaturation (in %)'),0,100,_("0% full color, 100% greyscale"));
+	addSpinButton(settings,group,'album-size',_('Album art scaling (in %)'),20,250,undefined);
+	addSpinButton(settings,group,'album-radius',_('Album art corner radius (in %)'),0,100,_("0% for square, ~25% for rounded corners, 100% for circle"));
 
-	group = addGroup(page,'Position');
-	let [extensionPlaceDropDown] = addDropDown(settings,group,'extension-place','Extension place',{'left':'left','center':'center','right':'right'},undefined);
-	addSpinButton(settings,group,'extension-index','Extension index',0,20,"Set widget location with respect to other adjacent widgets");
-	addSpinButton(settings,group,'left-padding','Left padding',0,500,undefined);
-	addSpinButton(settings,group,'right-padding','Right padding',0,500,undefined);
+	group = addGroup(page,_('Position'));
+	let [extensionPlaceDropDown] = addDropDown(settings,group,'extension-place',_('Extension place'),{[_('left')]:'left',[_('center')]:'center',[_('right')]:'right'},undefined);
+	addSpinButton(settings,group,'extension-index',_('Extension index'),0,20,_("Set widget location with respect to other adjacent widgets"));
+	addSpinButton(settings,group,'left-padding',_('Left padding'),0,500,undefined);
+	addSpinButton(settings,group,'right-padding',_('Right padding'),0,500,undefined);
 
-	group = addGroup(page,'Wrong index at loadup mitigations');
-	addSpinButton(settings,group,'reposition-delay','Panel reposition at startup (delay in seconds)',0,300,"Increase this value if extension index isn't respected at startup");
-	addSwitch(settings,group,'reposition-on-button-press','Update panel position on every button press',undefined);
+	group = addGroup(page,_('Wrong index at loadup mitigations'));
+	addSpinButton(settings,group,'reposition-delay',_('Panel reposition at startup (delay in seconds)'),0,300,_("Increase this value if extension index isn't respected at startup"));
+	addSwitch(settings,group,'reposition-on-button-press',_('Update panel position on every button press'),undefined);
 
-	addResetButton(settings,group,'Reset Panel settings',[
+	addResetButton(settings,group,_('Reset Panel settings'),[
 		'show-icon','left-padding','right-padding','extension-index','extension-place','reposition-delay','reposition-on-button-press','use-album',
 		'icon-desaturation','album-size','album-radius','symbolic-source-icon','icon-padding'],
 		[showIconDropDown,extensionPlaceDropDown]
 	);
 
 //label page:
-	page = addPreferencesPage(window,'Label','document-edit-symbolic');
+	page = addPreferencesPage(window,_('Label'),'document-edit-symbolic');
 
-	group = addGroup(page,'Behaviour');
-	addSwitch(settings,group,'auto-switch-to-most-recent','Switch to the most recent source automatically',"This option can be annoying without the use of filter lists");
-	addSwitch(settings,group,'remove-text-when-paused','Hide when paused',undefined);
-	addSpinButton(settings,group,'remove-text-paused-delay','Hide when paused delay (seconds)',0,9999,undefined);
-	addSpinButton(settings,group,'refresh-rate','Refresh rate (milliseconds)',30,3000,undefined);
-	addEntry(settings,group,'label-filtered-list','Filter segments containing',"Separate entries with commas, special characters will be removed\n\nThe targeted segments are defined in code as:\n\t\A substring enclosed by parentheses, square brackets,\n\t or between the end of the string and a hyphen");
+	group = addGroup(page,_('Behaviour'));
+	addSwitch(settings,group,'auto-switch-to-most-recent',_('Switch to the most recent source automatically'),_("This option can be annoying without the use of filter lists"));
+	addSwitch(settings,group,'remove-text-when-paused',_('Hide when paused'),undefined);
+	addSpinButton(settings,group,'remove-text-paused-delay',_('Hide when paused delay (seconds)'),0,9999,undefined);
+	addSpinButton(settings,group,'refresh-rate',_('Refresh rate (milliseconds)'),30,3000,undefined);
+	addEntry(settings,group,'label-filtered-list',_('Filter segments containing'),_("Separate entries with commas, special characters will be removed.\n\nFiltered segments are text in parentheses or square brackets,\nor everything after a hyphen at the end of the field."));
 
-	group = addGroup(page,'Appearance');
-	addSpinButton(settings,group,'max-string-length','Max string length (each field)',1,150,undefined);
-	addColorPicker(settings, group, 'font-color', 'Label Font color', "Default falls back to color defined by user theme");
-	addEntry(settings,group,'button-placeholder','Button placeholder',"The button placeholder is a hint for the user and can be left empty.\n\nIt appears when the label is empty and another available source is active");
-	addEntry(settings,group,'divider-string','Divider string (you can use spaces)',undefined);
+	group = addGroup(page,_('Appearance'));
+	addSpinButton(settings,group,'max-string-length',_('Max string length (each field)'),1,150,undefined);
+	addColorPicker(settings, group, 'font-color', _('Label Font color'), _("Default falls back to color defined by user theme"));
+	addEntry(settings,group,'button-placeholder',_('Button placeholder'),_("The button placeholder is a hint for the user and can be left empty.\n\nIt appears when the label is empty and another available source is active"));
+	addEntry(settings,group,'divider-string',_('Divider string (you can use spaces)'),undefined);
 
-	let fieldOptions1 = {'artist':'xesam:artist','album':'xesam:album','title':'xesam:title'};
-	let fieldOptions2 = {'artist':'xesam:artist','album':'xesam:album','title':'xesam:title','none':''};
-	let fieldOptions3 = {'artist':'xesam:artist','album':'xesam:album','title':'xesam:title','none':''};
-	let [firstFieldDropDown, secondFieldDropDown, lastFieldDropDown] = addTripleDropDown(settings,group,'first-field','second-field','last-field','Visible fields and order',fieldOptions1,fieldOptions2,fieldOptions3,undefined);
+	let fieldOptions1 = {[_('artist')]:'xesam:artist',[_('album')]:'xesam:album',[_('title')]:'xesam:title'};
+	let fieldOptions2 = {[_('artist')]:'xesam:artist',[_('album')]:'xesam:album',[_('title')]:'xesam:title',[_('none')]:''};
+	let fieldOptions3 = {[_('artist')]:'xesam:artist',[_('album')]:'xesam:album',[_('title')]:'xesam:title',[_('none')]:''};
+	let [firstFieldDropDown, secondFieldDropDown, lastFieldDropDown] = addTripleDropDown(settings,group,'first-field','second-field','last-field',_('Visible fields and order'),fieldOptions1,fieldOptions2,fieldOptions3,undefined);
 
-	addResetButton(settings,group,'Reset Label settings',[
+	addResetButton(settings,group,_('Reset Label settings'),[
 		'max-string-length','refresh-rate','font-color','button-placeholder','label-filtered-list','divider-string','first-field','second-field',
 		'last-field','remove-text-when-paused','remove-text-paused-delay','auto-switch-to-most-recent'],[firstFieldDropDown, secondFieldDropDown, lastFieldDropDown]
 	);
 
 //pop-up page:
-	page = addPreferencesPage(window,'Pop-up','media-playback-start-symbolic');
+	page = addPreferencesPage(window,_('Pop-up'),'media-playback-start-symbolic');
 
-	group = addGroup(page,'Now Playing card');
-	addSpinButton(settings,group,'card-width','Card width (pixels)',360,700,undefined);
-	addSwitch(settings,group,'card-show-art','Show album art',undefined);
-	addSwitch(settings,group,'card-show-progress','Show progress bar',"Hidden automatically for live streams and players that don't report a position");
-	addSwitch(settings,group,'hide-album-if-artist','Hide album when identical to artist or title',"Applies to the panel label and the Now Playing card.\n\nUseful for YouTube and similar sources, which often report the channel name as the album, and for singles, where the album is named after the track");
+	group = addGroup(page,_('Now Playing card'));
+	addSpinButton(settings,group,'card-width',_('Card width (pixels)'),360,700,undefined);
+	addSwitch(settings,group,'card-show-art',_('Show album art'),undefined);
+	addSwitch(settings,group,'card-show-progress',_('Show progress bar'),_("Hidden automatically for live streams and players that don't report a position"));
+	addSwitch(settings,group,'hide-album-if-artist',_('Hide album when identical to artist or title'),_("Applies to the panel label and the Now Playing card.\n\nUseful for YouTube and similar sources, which often report the channel name as the album, and for singles, where the album is named after the track"));
 
-	group = addGroup(page,'Player selection');
-	addSwitch(settings,group,'player-selector-only-multiple','Only show player selection with multiple players',"Hides the player dropdown when only one player is running");
+	group = addGroup(page,_('Player selection'));
+	addSwitch(settings,group,'player-selector-only-multiple',_('Only show player selection with multiple players'),_("Hides the player dropdown when only one player is running"));
 
-	addResetButton(settings,group,'Reset Pop-up settings',[
+	addResetButton(settings,group,_('Reset Pop-up settings'),[
 		'card-width','card-show-art','card-show-progress','hide-album-if-artist','player-selector-only-multiple']
 	);
 
 //filters page:
-	page = addPreferencesPage(window,'Filters','dialog-error-symbolic');
+	page = addPreferencesPage(window,_('Filters'),'dialog-error-symbolic');
 
-	group = addGroup(page,'List of available MPRIS Sources');
-	let sourcesListEntry = addWideEntry(settings,group,undefined,'',"Press the button below to update");
+	group = addGroup(page,_('List of available MPRIS Sources'));
+	let sourcesListEntry = addWideEntry(settings,group,undefined,'',_("Press the button below to update"));
 	sourcesListEntry.set_text(playersToString());
 	sourcesListEntry.set_editable(false);
 
-	let updateButton = addButton(group,'Update list of available MPRIS sources', () => {
+	let updateButton = addButton(group,_('Update list of available MPRIS sources'), () => {
 		sourcesListEntry.set_text(playersToString());
 	});
 	updateButton.set_margin_top(10);
 
-	group = addGroup(page,'Filters for MPRIS sources');
-	addEntry(settings,group,'mpris-sources-blacklist','Ignore list','Separate entries with commas');
-	addEntry(settings,group,'mpris-sources-whitelist','Allow list','Separate entries with commas');
-	addSwitch(settings,group,'use-whitelisted-sources-only','Ignore all sources except allowed ones',"This option is ignored if the allow list is empty");
-	addEntry(settings,group,'album-blacklist','Players excluded from using album art','Separate entries with commas');
+	group = addGroup(page,_('Filters for MPRIS sources'));
+	addEntry(settings,group,'mpris-sources-blacklist',_('Ignore list'),_('Separate entries with commas'));
+	addEntry(settings,group,'mpris-sources-whitelist',_('Allow list'),_('Separate entries with commas'));
+	addSwitch(settings,group,'use-whitelisted-sources-only',_('Ignore all sources except allowed ones'),_("This option is ignored if the allow list is empty"));
+	addEntry(settings,group,'album-blacklist',_('Players excluded from using album art'),_('Separate entries with commas'));
 
-	addResetButton(settings,group,'Reset Filters settings',[
+	addResetButton(settings,group,_('Reset Filters settings'),[
 		'mpris-sources-blacklist','mpris-sources-whitelist','use-whitelisted-sources-only','album-blacklist']
 	);
 
 //controls page:
-	page = addPreferencesPage(window,'Controls','input-mouse-symbolic');
+	page = addPreferencesPage(window,_('Controls'),'input-mouse-symbolic');
 
-	let buttonActions = {
-		'open menu':'open-menu','play/pause':'play-pause','next track':'next-track','previous track':'prev-track','next player':'next-player',
-		'open app':'activate-player','volume mute':'volume-mute','volume up':'volume-up','volume down':'volume-down','none':'none'
+	let buttonActions = {[_('open menu')]:'open-menu',[_('play/pause')]:'play-pause',[_('next track')]:'next-track',[_('previous track')]:'prev-track',[_('next player')]:'next-player',[_('open app')]:'activate-player',[_('volume mute')]:'volume-mute',[_('volume up')]:'volume-up',[_('volume down')]:'volume-down',[_('none')]:'none'
 	};
 
-	group = addGroup(page,'Double Click');
-	addSwitch(settings,group, 'enable-double-clicks', 'Enable double clicks', undefined);
-	let doubleClickTime = addSpinButton(settings,group, 'double-click-time', 'Double click time (milliseconds)', 1, 1000, undefined);
+	group = addGroup(page,_('Double Click'));
+	addSwitch(settings,group, 'enable-double-clicks', _('Enable double clicks'), undefined);
+	let doubleClickTime = addSpinButton(settings,group, 'double-click-time', _('Double click time (milliseconds)'), 1, 1000, undefined);
 
-	group = addGroup(page,'Mouse bindings');
+	group = addGroup(page,_('Mouse bindings'));
 
 	let row = new Adw.ActionRow({ title: ''});
 	let singleClickLabel = new Gtk.Label({ //not sure how to underline or reduce height
-		label: 'Single click',
+		label: _('Single click'),
 		width_chars: 17
 	});
 	row.add_suffix(singleClickLabel);
 	let doubleClickLabel = new Gtk.Label({
-		label: 'Double click',
+		label: _('Double click'),
 		width_chars: 17
 	});
 	row.add_suffix(doubleClickLabel);
 	group.add(row);
 
-	let [leftClickDropDown, leftDoubleClickDropDown] = addDoubleDropDown(settings,group,'left-click-action','left-double-click-action','Left click',buttonActions,buttonActions,undefined);
-	let [middleClickDropDown, middleDoubleClickDropDown] = addDoubleDropDown(settings,group,'middle-click-action','middle-double-click-action','Middle click',buttonActions,buttonActions,undefined);
-	let [rightClickDropDown, rightDoubleClickDropDown] = addDoubleDropDown(settings,group,'right-click-action','right-double-click-action','Right click',buttonActions,buttonActions,undefined);
-	let [thumbForwardDropDown, thumbDoubleForwardDropDown] = addDoubleDropDown(settings,group,'thumb-forward-action','thumb-double-forward-action','Thumb-tip button',buttonActions,buttonActions,undefined);
-	let [thumbBackwardDropDown, thumbDoubleBackwardDropDown] = addDoubleDropDown(settings,group,'thumb-backward-action','thumb-double-backward-action','Inner-thumb button',buttonActions,buttonActions,undefined);
+	let [leftClickDropDown, leftDoubleClickDropDown] = addDoubleDropDown(settings,group,'left-click-action','left-double-click-action',_('Left click'),buttonActions,buttonActions,undefined);
+	let [middleClickDropDown, middleDoubleClickDropDown] = addDoubleDropDown(settings,group,'middle-click-action','middle-double-click-action',_('Middle click'),buttonActions,buttonActions,undefined);
+	let [rightClickDropDown, rightDoubleClickDropDown] = addDoubleDropDown(settings,group,'right-click-action','right-double-click-action',_('Right click'),buttonActions,buttonActions,undefined);
+	let [thumbForwardDropDown, thumbDoubleForwardDropDown] = addDoubleDropDown(settings,group,'thumb-forward-action','thumb-double-forward-action',_('Thumb-tip button'),buttonActions,buttonActions,undefined);
+	let [thumbBackwardDropDown, thumbDoubleBackwardDropDown] = addDoubleDropDown(settings,group,'thumb-backward-action','thumb-double-backward-action',_('Inner-thumb button'),buttonActions,buttonActions,undefined);
 
 	group = addGroup(page,'');
-	let [scrollDropDown] = addDropDown(settings,group,'scroll-action','Scroll up/down',{'volume control':'volume-controls',"track change":"track-change" ,'none':'none'},undefined,140);
-	let scrollSpin = addSpinButton(settings,group,'scroll-delay','Scroll Delay (milliseconds)',30,3000,'Defines the minimum time between consecutive track changes.\n\nIncrease the value if scrolls are found to generate multiple skips.\nDecrease value to allow faster consecutive skips.');
+	let [scrollDropDown] = addDropDown(settings,group,'scroll-action',_('Scroll up/down'),{[_('volume control')]:'volume-controls',[_("track change")]:"track-change" ,[_('none')]:'none'},undefined,140);
+	let scrollSpin = addSpinButton(settings,group,'scroll-delay',_('Scroll Delay (milliseconds)'),30,3000,_('Defines the minimum time between consecutive track changes.\n\nIncrease the value if scrolls are found to generate multiple skips.\nDecrease value to allow faster consecutive skips.'));
 	
 	let bindSensitive = () => { scrollSpin.set_sensitive((scrollDropDown.get_selected() == 1)); };
 	scrollDropDown.connect('notify::selected-item', bindSensitive);
 	bindSensitive();
 	
-	group = addGroup(page,'Behaviour');
-	let [volumeControlDropDown] = addDropDown(settings,group,'volume-control-scheme','Volume control scheme',{'application':'application','global':'global'},undefined,140);
+	group = addGroup(page,_('Behaviour'));
+	let [volumeControlDropDown] = addDropDown(settings,group,'volume-control-scheme',_('Volume control scheme'),{[_('application')]:'application',[_('global')]:'global'},undefined,140);
 
-	addResetButton(settings,group,'Reset Controls settings',[
+	addResetButton(settings,group,_('Reset Controls settings'),[
 		'enable-double-clicks','double-click-time','left-click-action','left-double-click-action','middle-click-action','middle-double-click-action',
 		'right-click-action','right-double-click-action','scroll-action','thumb-forward-action','thumb-double-forward-action','thumb-backward-action',
 		'thumb-double-backward-action','scroll-delay','volume-control-scheme'],[leftClickDropDown, leftDoubleClickDropDown,middleClickDropDown, middleDoubleClickDropDown,
@@ -349,7 +347,7 @@ function addWideEntry(settings,group,setting,placeholder,labeltooltip){
 	let thisEntry = new Gtk.Entry({
 		visible: true,
 		secondary_icon_name: '',
-		secondary_icon_tooltip_text: "Reset to Default"
+		secondary_icon_tooltip_text: _('Reset to Default')
 	});
 	if ( labeltooltip )
 		thisEntry.set_tooltip_text(labeltooltip)
@@ -447,7 +445,7 @@ function buildResetButton(settings,setting){
 			thisResetButton.set_visible(true);
 
 	thisResetButton.add_css_class('flat');
-	thisResetButton.set_tooltip_text('Reset to Default');
+	thisResetButton.set_tooltip_text(_('Reset to Default'));
 
 	thisResetButton.connect('clicked',() => {settings.reset(setting)});
 
@@ -466,7 +464,7 @@ function buildColorResetButton(settings,setting) {
 		thisResetButton.set_visible(true);
 
 	thisResetButton.add_css_class('flat');
-	thisResetButton.set_tooltip_text('Reset to Default');
+	thisResetButton.set_tooltip_text(_('Reset to Default'));
 
 	thisResetButton.connect('clicked', () => {settings.reset(setting);});
 
@@ -503,7 +501,7 @@ function buildDropDownResetButton(settings,setting,dropDown,options){
 	})
 
 	thisResetButton.add_css_class('flat');
-	thisResetButton.set_tooltip_text('Reset to Default');
+	thisResetButton.set_tooltip_text(_('Reset to Default'));
 
 	thisResetButton.connect('clicked',() => {
 		 for (let i = 0; i < setting.length; i++) {

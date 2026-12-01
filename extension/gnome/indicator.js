@@ -11,6 +11,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {buildLabel, sanitizeFilterList} from '../core/label.js';
 import {filterPlayers, isPlaying, nextPlayer, parseNameList, pickPlayer} from '../core/selection.js';
@@ -399,8 +400,9 @@ class MediaDeckIndicator extends PanelMenu.Button {
         }
 
         if (this._players.length > 0) {
-            const current = this._player?.identity || 'None';
-            const submenu = new PopupMenu.PopupSubMenuMenuItem(`${autoSwitch ? 'Automatic · ' : 'Player: '}${current}`, true);
+            const current = this._player?.identity || _('None');
+            const submenu = new PopupMenu.PopupSubMenuMenuItem(
+                (autoSwitch ? _('Automatic · %s') : _('Player: %s')).replace('%s', () => current), true);
             submenu.icon.icon_name = 'multimedia-player-symbolic';
             this.menu.addMenuItem(submenu);
 
@@ -426,7 +428,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
             }
 
             submenu.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-            const auto = new PopupMenu.PopupMenuItem('Switch Automatically');
+            const auto = new PopupMenu.PopupMenuItem(_('Switch Automatically'));
             auto.setOrnament(autoSwitch ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
             if (autoSwitch)
                 auto.label.set_style('font-weight: bold;');
@@ -437,7 +439,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
         // without a card there is no gear button
         if (!this._nowPlaying) {
             this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-            const item = new PopupMenu.PopupMenuItem('Settings');
+            const item = new PopupMenu.PopupMenuItem(_('Settings'));
             item.connect('activate', () => this._openPreferences());
             this.menu.addMenuItem(item);
         }

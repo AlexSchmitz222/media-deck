@@ -7,5 +7,7 @@
         "50"
     ],
     "version-name": "0.1.0",
-    "settings-schema": "org.gnome.shell.extensions.media-deck"
+    "url": "https://github.com/Alexschmitz222/media-deck",
+    "settings-schema": "org.gnome.shell.extensions.media-deck",
+    "gettext-domain": "media-deck"
 }

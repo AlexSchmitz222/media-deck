@@ -28,6 +28,21 @@ npm test             # core tests
 
 Logs: `journalctl --user -b -o cat | grep -iA5 "media deck\|media-deck"`
 
+## Translations
+
+User-visible text is wrapped in `_('…')`, imported as `gettext` from
+`resource:///org/gnome/shell/extensions/extension.js` (shell) or
+`…/extensions/prefs.js` (preferences). `core/` contains no user-visible text.
+
+```bash
+node tools/i18n.mjs extract   # after changing texts: update po/media-deck.pot and merge into po/*.po
+node tools/i18n.mjs compile   # po/*.po -> extension/locale/ (also done by tools/build.sh)
+```
+
+The tool needs no GNU gettext; the files are standard PO/MO. `npm test` fails when the
+template is out of date or a translation is incomplete. `extension/locale/` is generated
+and not committed.
+
 ## Rules
 
 - Everything connected or scheduled in `enable()` is disconnected / removed in `disable()`

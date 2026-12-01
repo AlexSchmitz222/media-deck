@@ -32,13 +32,18 @@ by Moon-0xff and contributors.
 
 ## Installation
 
-Requires GNOME Shell 49 or 50.
+Requires GNOME Shell 49 or 50, plus `node` and `glib-compile-schemas` to build.
+Media Deck is not published on extensions.gnome.org; install it from this repository:
 
 ```bash
-git clone <repository> media-deck
+git clone https://github.com/Alexschmitz222/media-deck.git
 cd media-deck
-tools/install.sh        # symlinks extension/ into ~/.local/share/gnome-shell/extensions
+tools/build.sh pack
+gnome-extensions install --force build/media-deck@alexschmitz222.github.io.shell-extension.zip
 ```
+
+For development, `tools/install.sh` symlinks `extension/` instead, so edits in the
+repository take effect after the next login.
 
 Log out and back in (on Wayland GNOME Shell cannot be restarted in place), then:
 
@@ -55,6 +60,14 @@ tools/migrate-settings.sh
 gnome-extensions disable mprisLabel@moon-0xff.github.com
 ```
 
+## Translations
+
+Media Deck is available in English and German. The interface follows the system language.
+
+To add a language, copy `po/media-deck.pot` to `po/<language>.po` (e.g. `po/fr.po`),
+translate it with Poedit or a text editor and run `tools/build.sh`. `npm test` checks that
+every translation is complete.
+
 ## Development
 
 ```
@@ -63,13 +76,14 @@ extension/
   gnome/     GNOME adapters: MPRIS over Gio D-Bus, panel button, pop-up, volume
   extension.js, prefs.js, schemas/, stylesheet.css
 tests/       node tests for core/
-tools/       build, install, settings migration
+po/          translations (gettext)
+tools/       build, install, translations, settings migration
 ```
 
 ```bash
 npm test               # node --test tests/
 npm run lint           # needs `npm install` once
-tools/build.sh pack    # build/<uuid>.shell-extension.zip for extensions.gnome.org
+tools/build.sh pack    # build/<uuid>.shell-extension.zip
 ```
 
 The core only works with plain data (unpacked MPRIS metadata, player objects with

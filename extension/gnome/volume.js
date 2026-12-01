@@ -7,6 +7,7 @@
 import Gio from 'gi://Gio';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
 
@@ -18,7 +19,7 @@ export function changeVolume(player, step, scheme) {
     const control = Volume.getMixerControl();
     const sink = control.get_default_sink();
     let streams = sink ? [sink] : [];
-    let name = 'System Volume (Global)';
+    let name = _('System Volume (Global)');
 
     if (scheme === 'application' && player?.identity) {
         const all = control.get_streams();

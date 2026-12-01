@@ -9,6 +9,7 @@ import Pango from 'gi://Pango';
 import St from 'gi://St';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {subtitle} from '../core/metadata.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
@@ -73,7 +74,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
             style_class: 'media-deck-art-button',
             child: this._art,
             y_align: Clutter.ActorAlign.CENTER,
-            accessible_name: 'Open player',
+            accessible_name: _('Open player'),
             visible: settings.get_boolean('card-show-art'),
         });
         artButton.connect('clicked', onActivatePlayer);
@@ -93,7 +94,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
             can_focus: true,
             x_expand: true,
             child: textBox,
-            accessible_name: 'Open player',
+            accessible_name: _('Open player'),
         });
         header.connect('clicked', onActivatePlayer);
         middle.add_child(header);
@@ -110,7 +111,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._slider = new Slider(0);
         this._slider.x_expand = true;
         this._slider.y_align = Clutter.ActorAlign.CENTER;
-        this._slider.accessible_name = 'Playback position';
+        this._slider.accessible_name = _('Playback position');
         this._progressBox.add_child(this._elapsed);
         this._progressBox.add_child(this._slider);
         this._progressBox.add_child(this._remaining);
@@ -132,16 +133,16 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
 
         // transport buttons
         const controls = new St.BoxLayout({style_class: 'media-deck-controls', y_align: Clutter.ActorAlign.CENTER});
-        [this._prev] = iconButton('media-skip-backward-symbolic', 'media-deck-button', 'Previous track',
+        [this._prev] = iconButton('media-skip-backward-symbolic', 'media-deck-button', _('Previous track'),
             () => this._getPlayer()?.previous());
-        [this._playPause, this._playPauseIcon] = iconButton('media-playback-start-symbolic', 'media-deck-button media-deck-play', 'Play or pause',
+        [this._playPause, this._playPauseIcon] = iconButton('media-playback-start-symbolic', 'media-deck-button media-deck-play', _('Play or pause'),
             () => this._getPlayer()?.playPause());
-        [this._next] = iconButton('media-skip-forward-symbolic', 'media-deck-button', 'Next track',
+        [this._next] = iconButton('media-skip-forward-symbolic', 'media-deck-button', _('Next track'),
             () => this._getPlayer()?.next());
         [this._prev, this._playPause, this._next].forEach(b => controls.add_child(b));
         card.add_child(controls);
 
-        const [settingsButton] = iconButton('emblem-system-symbolic', 'media-deck-settings', 'Settings', onOpenSettings);
+        const [settingsButton] = iconButton('emblem-system-symbolic', 'media-deck-settings', _('Settings'), onOpenSettings);
         settingsButton.y_align = Clutter.ActorAlign.START;
         card.add_child(settingsButton);
 
@@ -165,13 +166,13 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         const player = this._getPlayer();
         const playing = player?.playbackStatus === 'Playing';
         this._playPauseIcon.icon_name = playing ? 'media-playback-pause-symbolic' : 'media-playback-start-symbolic';
-        this._playPause.accessible_name = playing ? 'Pause' : 'Play';
+        this._playPause.accessible_name = playing ? _('Pause') : _('Play');
         setEnabled(this._prev, !!player?.canGoPrevious);
         setEnabled(this._next, !!player?.canGoNext);
         setEnabled(this._playPause, !!player);
 
         if (!player) {
-            this._setText(this._title, 'Nothing playing');
+            this._setText(this._title, _('Nothing playing'));
             this._setText(this._subtitle, '');
             this._setArt(null);
             this._renderProgress();
@@ -179,7 +180,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         }
 
         const track = player.track;
-        this._setText(this._title, track.title || player.identity || 'Unknown track');
+        this._setText(this._title, track.title || player.identity || _('Unknown track'));
         this._setText(this._subtitle, subtitle(track, {hideRedundantAlbum: this._settings.get_boolean('hide-album-if-artist')}));
         this._setArt(track.artUrl);
 

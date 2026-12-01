@@ -61,7 +61,7 @@ export default [
         },
     },
     {
-        files: ['tests/**/*.mjs', 'eslint.config.js'],
+        files: ['tests/**/*.mjs', 'tools/**/*.mjs', 'eslint.config.js'],
         languageOptions: {globals: globals.node},
     },
 ];

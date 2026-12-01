@@ -18,6 +18,7 @@ First release as **Media Deck**, a fork of
 - Fixes: label filter used only the first two filter words; regex characters in
   player names broke per-application volume; a third quick click counted as a
   second double click
+- Translations: German, plus `po/` and `tools/i18n.mjs` for further languages
 - New UUID `media-deck@alexschmitz222.github.io` and settings schema
   `org.gnome.shell.extensions.media-deck`; `tools/migrate-settings.sh` imports
   settings from Mpris Label

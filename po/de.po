@@ -1,0 +1,515 @@
+# German translation of Media Deck.
+# This file is distributed under the same license as Media Deck (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: media-deck\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: extension/gnome/indicator.js:403
+msgid "None"
+msgstr "Keiner"
+
+#: extension/gnome/indicator.js:405
+msgid "Automatic · %s"
+msgstr "Automatisch · %s"
+
+#: extension/gnome/indicator.js:405
+msgid "Player: %s"
+msgstr "Player: %s"
+
+#: extension/gnome/indicator.js:431
+msgid "Switch Automatically"
+msgstr "Automatisch wechseln"
+
+#: extension/gnome/indicator.js:442 extension/gnome/nowPlaying.js:145
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: extension/gnome/nowPlaying.js:77 extension/gnome/nowPlaying.js:97
+msgid "Open player"
+msgstr "Player öffnen"
+
+#: extension/gnome/nowPlaying.js:114
+msgid "Playback position"
+msgstr "Wiedergabeposition"
+
+#: extension/gnome/nowPlaying.js:136
+msgid "Previous track"
+msgstr "Vorheriger Titel"
+
+#: extension/gnome/nowPlaying.js:138
+msgid "Play or pause"
+msgstr "Abspielen oder pausieren"
+
+#: extension/gnome/nowPlaying.js:140
+msgid "Next track"
+msgstr "Nächster Titel"
+
+#: extension/gnome/nowPlaying.js:169
+msgid "Pause"
+msgstr "Pausieren"
+
+#: extension/gnome/nowPlaying.js:169
+msgid "Play"
+msgstr "Abspielen"
+
+#: extension/gnome/nowPlaying.js:175
+msgid "Nothing playing"
+msgstr "Keine Wiedergabe"
+
+#: extension/gnome/nowPlaying.js:183
+msgid "Unknown track"
+msgstr "Unbekannter Titel"
+
+#: extension/gnome/volume.js:22
+msgid "System Volume (Global)"
+msgstr "Systemlautstärke (global)"
+
+#: extension/prefs.js:20
+msgid "Panel"
+msgstr "Leiste"
+
+#: extension/prefs.js:22
+msgid "Icon"
+msgstr "Symbol"
+
+#: extension/prefs.js:23
+msgid "Show source icon"
+msgstr "Quellsymbol anzeigen"
+
+#: extension/prefs.js:23
+msgid "off"
+msgstr "aus"
+
+#: extension/prefs.js:23 extension/prefs.js:32
+msgid "left"
+msgstr "links"
+
+#: extension/prefs.js:23 extension/prefs.js:32
+msgid "right"
+msgstr "rechts"
+
+#: extension/prefs.js:24
+msgid "Icon padding"
+msgstr "Symbolabstand"
+
+#: extension/prefs.js:25
+msgid "Use symbolic source icon"
+msgstr "Symbolisches Quellsymbol verwenden"
+
+#: extension/prefs.js:25
+msgid "Uses an icon that follows the shell's color scheme"
+msgstr "Verwendet ein Symbol, das dem Farbschema der Shell folgt"
+
+#: extension/prefs.js:26
+msgid "Use album art as icon when available"
+msgstr "Albumcover als Symbol verwenden, falls vorhanden"
+
+#: extension/prefs.js:27
+msgid "Icon desaturation (in %)"
+msgstr "Symbol-Entsättigung (in %)"
+
+#: extension/prefs.js:27
+msgid "0% full color, 100% greyscale"
+msgstr "0 % volle Farbe, 100 % Graustufen"
+
+#: extension/prefs.js:28
+msgid "Album art scaling (in %)"
+msgstr "Albumcover-Größe (in %)"
+
+#: extension/prefs.js:29
+msgid "Album art corner radius (in %)"
+msgstr "Eckenradius des Albumcovers (in %)"
+
+#: extension/prefs.js:29
+msgid "0% for square, ~25% for rounded corners, 100% for circle"
+msgstr "0 % eckig, ~25 % abgerundet, 100 % Kreis"
+
+#: extension/prefs.js:31
+msgid "Position"
+msgstr "Position"
+
+#: extension/prefs.js:32
+msgid "Extension place"
+msgstr "Bereich in der Leiste"
+
+#: extension/prefs.js:32
+msgid "center"
+msgstr "Mitte"
+
+#: extension/prefs.js:33
+msgid "Extension index"
+msgstr "Position im Bereich"
+
+#: extension/prefs.js:33
+msgid "Set widget location with respect to other adjacent widgets"
+msgstr "Position relativ zu benachbarten Elementen"
+
+#: extension/prefs.js:34
+msgid "Left padding"
+msgstr "Abstand links"
+
+#: extension/prefs.js:35
+msgid "Right padding"
+msgstr "Abstand rechts"
+
+#: extension/prefs.js:37
+msgid "Wrong index at loadup mitigations"
+msgstr "Falsche Position beim Start beheben"
+
+#: extension/prefs.js:38
+msgid "Panel reposition at startup (delay in seconds)"
+msgstr "Neu positionieren nach dem Start (Verzögerung in Sekunden)"
+
+#: extension/prefs.js:38
+msgid "Increase this value if extension index isn't respected at startup"
+msgstr "Erhöhen, falls die Position beim Start nicht eingehalten wird"
+
+#: extension/prefs.js:39
+msgid "Update panel position on every button press"
+msgstr "Position bei jedem Klick aktualisieren"
+
+#: extension/prefs.js:41
+msgid "Reset Panel settings"
+msgstr "Leisten-Einstellungen zurücksetzen"
+
+#: extension/prefs.js:48
+msgid "Label"
+msgstr "Beschriftung"
+
+#: extension/prefs.js:50 extension/prefs.js:151
+msgid "Behaviour"
+msgstr "Verhalten"
+
+#: extension/prefs.js:51
+msgid "Switch to the most recent source automatically"
+msgstr "Automatisch zur zuletzt aktiven Quelle wechseln"
+
+#: extension/prefs.js:51
+msgid "This option can be annoying without the use of filter lists"
+msgstr "Ohne Filterlisten kann diese Option störend sein"
+
+#: extension/prefs.js:52
+msgid "Hide when paused"
+msgstr "Bei Pause ausblenden"
+
+#: extension/prefs.js:53
+msgid "Hide when paused delay (seconds)"
+msgstr "Verzögerung für das Ausblenden bei Pause (Sekunden)"
+
+#: extension/prefs.js:54
+msgid "Refresh rate (milliseconds)"
+msgstr "Aktualisierungsintervall (Millisekunden)"
+
+#: extension/prefs.js:55
+msgid "Filter segments containing"
+msgstr "Abschnitte ausfiltern, die Folgendes enthalten"
+
+#: extension/prefs.js:55
+msgid ""
+"Separate entries with commas, special characters will be removed.\n"
+"\n"
+"Filtered segments are text in parentheses or square brackets,\n"
+"or everything after a hyphen at the end of the field."
+msgstr ""
+"Einträge mit Kommas trennen, Sonderzeichen werden entfernt.\n"
+"\n"
+"Gefiltert werden Texte in runden oder eckigen Klammern\n"
+"sowie alles nach einem Bindestrich am Ende des Feldes."
+
+#: extension/prefs.js:57
+msgid "Appearance"
+msgstr "Darstellung"
+
+#: extension/prefs.js:58
+msgid "Max string length (each field)"
+msgstr "Maximale Länge (je Feld)"
+
+#: extension/prefs.js:59
+msgid "Label Font color"
+msgstr "Schriftfarbe"
+
+#: extension/prefs.js:59
+msgid "Default falls back to color defined by user theme"
+msgstr "Standard ist die Farbe des Themas"
+
+#: extension/prefs.js:60
+msgid "Button placeholder"
+msgstr "Platzhalter"
+
+#: extension/prefs.js:60
+msgid ""
+"The button placeholder is a hint for the user and can be left empty.\n"
+"\n"
+"It appears when the label is empty and another available source is active"
+msgstr ""
+"Der Platzhalter ist ein Hinweis und darf leer bleiben.\n"
+"\n"
+"Er erscheint, wenn die Beschriftung leer ist und eine andere Quelle aktiv ist"
+
+#: extension/prefs.js:61
+msgid "Divider string (you can use spaces)"
+msgstr "Trennzeichen (Leerzeichen erlaubt)"
+
+#: extension/prefs.js:63 extension/prefs.js:64 extension/prefs.js:65
+msgid "artist"
+msgstr "Interpret"
+
+#: extension/prefs.js:63 extension/prefs.js:64 extension/prefs.js:65
+msgid "album"
+msgstr "Album"
+
+#: extension/prefs.js:63 extension/prefs.js:64 extension/prefs.js:65
+msgid "title"
+msgstr "Titel"
+
+#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:115 extension/prefs.js:144
+msgid "none"
+msgstr "keins"
+
+#: extension/prefs.js:66
+msgid "Visible fields and order"
+msgstr "Angezeigte Felder und Reihenfolge"
+
+#: extension/prefs.js:68
+msgid "Reset Label settings"
+msgstr "Beschriftungs-Einstellungen zurücksetzen"
+
+#: extension/prefs.js:74
+msgid "Pop-up"
+msgstr "Pop-up"
+
+#: extension/prefs.js:76
+msgid "Now Playing card"
+msgstr "Karte „Aktuelle Wiedergabe“"
+
+#: extension/prefs.js:77
+msgid "Card width (pixels)"
+msgstr "Kartenbreite (Pixel)"
+
+#: extension/prefs.js:78
+msgid "Show album art"
+msgstr "Albumcover anzeigen"
+
+#: extension/prefs.js:79
+msgid "Show progress bar"
+msgstr "Fortschrittsbalken anzeigen"
+
+#: extension/prefs.js:79
+msgid "Hidden automatically for live streams and players that don't report a position"
+msgstr "Wird bei Livestreams und Playern ohne Positionsangabe automatisch ausgeblendet"
+
+#: extension/prefs.js:80
+msgid "Hide album when identical to artist or title"
+msgstr "Album ausblenden, wenn es dem Interpreten oder Titel entspricht"
+
+#: extension/prefs.js:80
+msgid ""
+"Applies to the panel label and the Now Playing card.\n"
+"\n"
+"Useful for YouTube and similar sources, which often report the channel name as the album, and for singles, where the album is named after the track"
+msgstr ""
+"Gilt für die Beschriftung in der Leiste und für die Wiedergabe-Karte.\n"
+"\n"
+"Nützlich für YouTube und ähnliche Quellen, die oft den Kanalnamen als Album melden, und für Singles, bei denen das Album wie der Titel heißt"
+
+#: extension/prefs.js:82
+msgid "Player selection"
+msgstr "Player-Auswahl"
+
+#: extension/prefs.js:83
+msgid "Only show player selection with multiple players"
+msgstr "Player-Auswahl nur bei mehreren Playern anzeigen"
+
+#: extension/prefs.js:83
+msgid "Hides the player dropdown when only one player is running"
+msgstr "Blendet die Auswahl aus, wenn nur ein Player läuft"
+
+#: extension/prefs.js:85
+msgid "Reset Pop-up settings"
+msgstr "Pop-up-Einstellungen zurücksetzen"
+
+#: extension/prefs.js:90
+msgid "Filters"
+msgstr "Filter"
+
+#: extension/prefs.js:92
+msgid "List of available MPRIS Sources"
+msgstr "Verfügbare MPRIS-Quellen"
+
+#: extension/prefs.js:93
+msgid "Press the button below to update"
+msgstr "Zum Aktualisieren die Schaltfläche unten drücken"
+
+#: extension/prefs.js:97
+msgid "Update list of available MPRIS sources"
+msgstr "Liste der MPRIS-Quellen aktualisieren"
+
+#: extension/prefs.js:102
+msgid "Filters for MPRIS sources"
+msgstr "Filter für MPRIS-Quellen"
+
+#: extension/prefs.js:103
+msgid "Ignore list"
+msgstr "Ignorierliste"
+
+#: extension/prefs.js:103 extension/prefs.js:104 extension/prefs.js:106
+msgid "Separate entries with commas"
+msgstr "Einträge mit Kommas trennen"
+
+#: extension/prefs.js:104
+msgid "Allow list"
+msgstr "Erlaubnisliste"
+
+#: extension/prefs.js:105
+msgid "Ignore all sources except allowed ones"
+msgstr "Nur erlaubte Quellen verwenden"
+
+#: extension/prefs.js:105
+msgid "This option is ignored if the allow list is empty"
+msgstr "Wird ignoriert, wenn die Erlaubnisliste leer ist"
+
+#: extension/prefs.js:106
+msgid "Players excluded from using album art"
+msgstr "Player ohne Albumcover als Symbol"
+
+#: extension/prefs.js:108
+msgid "Reset Filters settings"
+msgstr "Filter-Einstellungen zurücksetzen"
+
+#: extension/prefs.js:113
+msgid "Controls"
+msgstr "Steuerung"
+
+#: extension/prefs.js:115
+msgid "open menu"
+msgstr "Pop-up öffnen"
+
+#: extension/prefs.js:115
+msgid "play/pause"
+msgstr "Abspielen/Pause"
+
+#: extension/prefs.js:115
+msgid "next track"
+msgstr "nächster Titel"
+
+#: extension/prefs.js:115
+msgid "previous track"
+msgstr "vorheriger Titel"
+
+#: extension/prefs.js:115
+msgid "next player"
+msgstr "nächster Player"
+
+#: extension/prefs.js:115
+msgid "open app"
+msgstr "App öffnen"
+
+#: extension/prefs.js:115
+msgid "volume mute"
+msgstr "stummschalten"
+
+#: extension/prefs.js:115
+msgid "volume up"
+msgstr "lauter"
+
+#: extension/prefs.js:115
+msgid "volume down"
+msgstr "leiser"
+
+#: extension/prefs.js:118
+msgid "Double Click"
+msgstr "Doppelklick"
+
+#: extension/prefs.js:119
+msgid "Enable double clicks"
+msgstr "Doppelklicks aktivieren"
+
+#: extension/prefs.js:120
+msgid "Double click time (milliseconds)"
+msgstr "Doppelklick-Zeit (Millisekunden)"
+
+#: extension/prefs.js:122
+msgid "Mouse bindings"
+msgstr "Maustasten"
+
+#: extension/prefs.js:126
+msgid "Single click"
+msgstr "Einfachklick"
+
+#: extension/prefs.js:131
+msgid "Double click"
+msgstr "Doppelklick"
+
+#: extension/prefs.js:137
+msgid "Left click"
+msgstr "Linksklick"
+
+#: extension/prefs.js:138
+msgid "Middle click"
+msgstr "Mittelklick"
+
+#: extension/prefs.js:139
+msgid "Right click"
+msgstr "Rechtsklick"
+
+#: extension/prefs.js:140
+msgid "Thumb-tip button"
+msgstr "Daumentaste vorne"
+
+#: extension/prefs.js:141
+msgid "Inner-thumb button"
+msgstr "Daumentaste hinten"
+
+#: extension/prefs.js:144
+msgid "Scroll up/down"
+msgstr "Scrollen"
+
+#: extension/prefs.js:144
+msgid "volume control"
+msgstr "Lautstärke"
+
+#: extension/prefs.js:144
+msgid "track change"
+msgstr "Titelwechsel"
+
+#: extension/prefs.js:145
+msgid "Scroll Delay (milliseconds)"
+msgstr "Scroll-Verzögerung (Millisekunden)"
+
+#: extension/prefs.js:145
+msgid ""
+"Defines the minimum time between consecutive track changes.\n"
+"\n"
+"Increase the value if scrolls are found to generate multiple skips.\n"
+"Decrease value to allow faster consecutive skips."
+msgstr ""
+"Mindestzeit zwischen zwei Titelwechseln.\n"
+"\n"
+"Erhöhen, wenn ein Scrollen mehrere Titel überspringt.\n"
+"Verringern, um schneller hintereinander wechseln zu können."
+
+#: extension/prefs.js:152
+msgid "Volume control scheme"
+msgstr "Lautstärkeregelung"
+
+#: extension/prefs.js:152
+msgid "application"
+msgstr "Anwendung"
+
+#: extension/prefs.js:152
+msgid "global"
+msgstr "global"
+
+#: extension/prefs.js:154
+msgid "Reset Controls settings"
+msgstr "Steuerungs-Einstellungen zurücksetzen"
+
+#: extension/prefs.js:350 extension/prefs.js:448 extension/prefs.js:467 extension/prefs.js:504
+msgid "Reset to Default"
+msgstr "Auf Standard zurücksetzen"
