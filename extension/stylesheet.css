@@ -115,18 +115,22 @@
 	color: rgba(127, 127, 127, 1);
 }
 
-/* playing on another device (e.g. Spotify Connect) */
-.media-deck-remote {
+/* where the sound comes out (speakers, Bluetooth, another device, …) */
+.media-deck-output {
 	spacing: 4px;
 	font-size: 0.85em;
+	color: rgba(127, 127, 127, 1);
+}
+
+.media-deck-output-remote {
 	color: -st-accent-color;
 }
 
-.media-deck-remote .media-deck-remote-icon {
+.media-deck-output .media-deck-output-icon {
 	icon-size: 12px;
 }
 
-.panel-button .media-deck-remote-icon {
+.panel-button .media-deck-output-icon {
 	icon-size: 12px;
 	padding: 0 2px;
 }

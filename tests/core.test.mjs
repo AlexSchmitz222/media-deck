@@ -8,7 +8,7 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
-import {OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, playbackOutput, playerVolume} from '../extension/core/output.js';
+import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, describeOutput, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 
 const RAW = {
@@ -318,4 +318,41 @@ test('clickAction with custom controls reads the bound setting', () => {
     assert.equal(clickAction(BUTTON.MIDDLE, false, {custom: true, readSetting}), 'play-pause');
     assert.equal(clickAction(BUTTON.PRIMARY, true, {custom: true, readSetting}), 'next-track');
     assert.equal(clickAction(42, false, {custom: true, readSetting}), 'none');
+});
+
+// ---- output kinds ----
+
+test('outputKind recognizes speakers, jack, Bluetooth, HDMI and USB', () => {
+    const analog = 'alsa_output.pci-0000_c1_00.6.analog-stereo';
+    assert.equal(outputKind({name: analog, port: 'analog-output-speaker'}), KIND.SPEAKERS);
+    assert.equal(outputKind({name: analog, port: 'analog-output-headphones'}), KIND.HEADPHONES);
+    assert.equal(outputKind({name: 'bluez_output.AC_80_0A_12_34_56.1', port: 'headphone-output', formFactor: 'headphone'}), KIND.BLUETOOTH);
+    assert.equal(outputKind({name: 'alsa_output.pci-0000_c1_00.1.hdmi-stereo', port: 'hdmi-output-0'}), KIND.HDMI);
+    assert.equal(outputKind({name: 'alsa_output.usb-Focusrite_Scarlett-00.analog-stereo', port: 'analog-output'}), KIND.USB);
+    assert.equal(outputKind({name: 'something', port: ''}), KIND.OTHER);
+    assert.equal(outputKind(), KIND.OTHER);
+});
+
+test('every kind has an icon, and remote is not a speaker icon', () => {
+    for (const kind of Object.values(KIND))
+        assert.ok(outputIcon(kind), kind);
+    assert.ok(!outputIcon(KIND.REMOTE).includes('speaker'));
+});
+
+test('describeOutput: remote, local with name only where useful, previous kept without stream', () => {
+    const bt = {name: 'bluez_output.x.1', port: 'headphone-output', formFactor: 'headphone', description: 'WH-1000XM4'};
+    const speakers = {name: 'alsa_output.pci.analog-stereo', port: 'analog-output-speaker', description: 'Speakers'};
+    assert.deepEqual(describeOutput(OUTPUT_REMOTE, {streams: 1, sink: speakers}), {kind: KIND.REMOTE, name: null});
+    assert.deepEqual(describeOutput(OUTPUT_LOCAL, {streams: 1, sink: bt}), {kind: KIND.BLUETOOTH, name: 'WH-1000XM4'});
+    assert.deepEqual(describeOutput(OUTPUT_LOCAL, {streams: 1, sink: speakers}), {kind: KIND.SPEAKERS, name: null});
+    const previous = {kind: KIND.BLUETOOTH, name: 'WH-1000XM4'};
+    assert.equal(describeOutput(OUTPUT_LOCAL, {streams: 0, sink: speakers}, previous), previous);
+    assert.equal(describeOutput(OUTPUT_UNKNOWN, {streams: 0}, {kind: KIND.REMOTE, name: null}), null);
+});
+
+test('showOutputInPanel hides the usual built-in speakers', () => {
+    assert.equal(showOutputInPanel({kind: KIND.SPEAKERS}), false);
+    assert.equal(showOutputInPanel({kind: KIND.BLUETOOTH}), true);
+    assert.equal(showOutputInPanel({kind: KIND.REMOTE}), true);
+    assert.equal(showOutputInPanel(null), false);
 });

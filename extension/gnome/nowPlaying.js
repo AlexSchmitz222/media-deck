@@ -12,7 +12,7 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {subtitle} from '../core/metadata.js';
-import {OUTPUT_REMOTE} from '../core/output.js';
+import {KIND, outputIcon} from '../core/output.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
 
 const TICK_MS = 250;            // redraw interval while the pop-up is open
@@ -35,6 +35,22 @@ function setEnabled(button, enabled) {
     button.reactive = enabled;
     button.can_focus = enabled;
     button.opacity = enabled ? 255 : 100;
+}
+
+/** "Playing on …" line of the card. */
+function outputText({kind, name}) {
+    switch (kind) {
+    case KIND.REMOTE:
+        return _('Playing on another device');
+    case KIND.SPEAKERS:
+        return _('Playing on the speakers');
+    case KIND.HEADPHONES:
+        return _('Playing on headphones');
+    case KIND.BLUETOOTH:
+        return name ? _('Playing on %s (Bluetooth)').replace('%s', () => name) : _('Playing via Bluetooth');
+    default:
+        return name ? _('Playing on %s').replace('%s', () => name) : _('Playing on this computer');
+    }
 }
 
 const cssUrl = url => url.replaceAll('\\', '\\\\').replaceAll("'", "\\'");
@@ -105,11 +121,13 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         textBox.add_child(this._title);
         textBox.add_child(this._subtitle);
 
-        // "Playing on another device" (e.g. Spotify Connect)
-        this._remote = new St.BoxLayout({style_class: 'media-deck-remote', visible: false});
-        this._remote.add_child(new St.Icon({icon_name: 'audio-speakers-symbolic', style_class: 'media-deck-remote-icon'}));
-        this._remote.add_child(new St.Label({text: _('Playing on another device'), y_align: Clutter.ActorAlign.CENTER}));
-        textBox.add_child(this._remote);
+        // where the sound comes out: speakers, headphones, Bluetooth, another device, …
+        this._output = new St.BoxLayout({style_class: 'media-deck-output', visible: false});
+        this._outputIcon = new St.Icon({style_class: 'media-deck-output-icon'});
+        this._outputLabel = new St.Label({y_align: Clutter.ActorAlign.CENTER});
+        this._output.add_child(this._outputIcon);
+        this._output.add_child(this._outputLabel);
+        textBox.add_child(this._output);
 
         // progress: elapsed | slider | remaining
         this._progressBox = new St.BoxLayout({style_class: 'media-deck-progress', x_expand: true});
@@ -178,7 +196,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         setEnabled(this._next, !!player?.canGoNext);
         setEnabled(this._playPause, !!player);
 
-        this._remote.visible = player?.output === OUTPUT_REMOTE;
+        this._showOutput(player?.outputDevice);
 
         if (!player) {
             this._setText(this._title, _('Nothing playing'));
@@ -200,6 +218,17 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         }
         this._trackKey = key;
         this._renderProgress();
+    }
+
+    _showOutput(output) {
+        this._output.visible = !!output;
+        if (!output)
+            return;
+        this._outputIcon.icon_name = outputIcon(output.kind);
+        this._output.remove_style_class_name('media-deck-output-remote');
+        if (output.kind === KIND.REMOTE)
+            this._output.add_style_class_name('media-deck-output-remote');
+        this._outputLabel.text = outputText(output);
     }
 
     _setArt(url) {

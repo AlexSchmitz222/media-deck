@@ -22,6 +22,7 @@ fillPreferencesWindow(window){
 	let group = addGroup(page,_('Icon'));
 	let [showIconDropDown] = addDropDown(settings,group,'show-icon',_('Show source icon'),{[_('off')]:'',[_('left')]:'left',[_('right')]:'right'},undefined);
 	addSpinButton(settings,group,'icon-padding', _('Icon padding'), 0, 50, undefined);
+	addSwitch(settings,group,'show-output-icon',_('Show audio output'),_('Icon for headphones, Bluetooth, HDMI or another device; nothing for the built-in speakers'));
 	addSwitch(settings,group,'symbolic-source-icon', _('Use symbolic source icon'), _("Uses an icon that follows the shell's color scheme"));
 	addSwitch(settings,group,'use-album',_('Use album art as icon when available'),undefined);
 	addSpinButton(settings,group,'icon-desaturation',_('Icon desaturation (in %)'),0,100,_("0% full color, 100% greyscale"));
@@ -40,7 +41,7 @@ fillPreferencesWindow(window){
 
 	addResetButton(settings,group,_('Reset Panel settings'),[
 		'show-icon','left-padding','right-padding','extension-index','extension-place','reposition-delay','reposition-on-button-press','use-album',
-		'icon-desaturation','album-size','album-radius','symbolic-source-icon','icon-padding'],
+		'icon-desaturation','album-size','album-radius','symbolic-source-icon','icon-padding','show-output-icon'],
 		[showIconDropDown,extensionPlaceDropDown]
 	);
 

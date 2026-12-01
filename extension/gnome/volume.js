@@ -13,15 +13,27 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
 import {OUTPUT_REMOTE, playerVolume} from '../core/output.js';
 
-/** Local audio facts for core/output.js: the player's streams and whether any output device runs. */
+/**
+ * Local audio facts for core/output.js: the player's streams, whether any output device runs,
+ * and the output device ({name, port, formFactor, description}). Gvc does not tell which device
+ * a stream goes to, so it is the only running device, otherwise the default one.
+ */
 export function localAudio(player) {
     const control = Volume.getMixerControl();
     if (control.get_state() !== Gvc.MixerControlState.READY)
         return null;
     const inputs = control.get_sink_inputs();
+    const running = control.get_sinks().filter(s => s.get_state() === Gvc.MixerStreamState.RUNNING);
+    const sink = running.length === 1 ? running[0] : control.get_default_sink();
     return {
         streams: matchStreams(inputs.map(s => s.get_name()), player.identity).length,
-        outputActive: control.get_sinks().some(s => s.get_state() === Gvc.MixerStreamState.RUNNING),
+        outputActive: running.length > 0,
+        sink: sink ? {
+            name: sink.get_name(),
+            port: sink.get_port()?.port ?? '',
+            formFactor: sink.get_form_factor() ?? '',
+            description: control.lookup_device_from_stream(sink)?.get_description() || sink.get_description(),
+        } : null,
     };
 }
 

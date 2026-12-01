@@ -36,6 +36,70 @@ export function playbackOutput(previous, {playing, playingForMs, streams, output
     return previous ?? OUTPUT_UNKNOWN;
 }
 
+// Kinds of output, from the user's point of view
+export const KIND = Object.freeze({
+    SPEAKERS: 'speakers',       // built-in speakers
+    HEADPHONES: 'headphones',   // headphone jack
+    BLUETOOTH: 'bluetooth',
+    HDMI: 'hdmi',               // HDMI / DisplayPort (monitor, TV)
+    USB: 'usb',                 // USB audio (headset, DAC)
+    OTHER: 'other',
+    REMOTE: 'remote',           // another device (e.g. Spotify Connect)
+});
+
+// freedesktop icon names, available in GNOME and KDE icon themes
+const KIND_ICONS = {
+    [KIND.SPEAKERS]: 'audio-speakers-symbolic',
+    [KIND.HEADPHONES]: 'audio-headphones-symbolic',
+    [KIND.BLUETOOTH]: 'bluetooth-active-symbolic',
+    [KIND.HDMI]: 'video-display-symbolic',
+    [KIND.USB]: 'audio-card-symbolic',
+    [KIND.OTHER]: 'audio-card-symbolic',
+    [KIND.REMOTE]: 'send-to-symbolic',
+};
+
+export const outputIcon = kind => KIND_ICONS[kind] ?? null;
+
+/**
+ * Kind of a local output device from what the audio system reports.
+ * @param {object} sink  {name, port, formFactor} – PulseAudio/PipeWire sink name
+ *                       (e.g. bluez_output.…, alsa_output.usb-…), active port name
+ *                       (e.g. analog-output-speaker, analog-output-headphones, hdmi-output-0)
+ */
+export function outputKind({name = '', port = '', formFactor = ''} = {}) {
+    const sink = (name ?? '').toLowerCase();
+    const activePort = (port ?? '').toLowerCase();
+    if (sink.startsWith('bluez_output'))
+        return KIND.BLUETOOTH;
+    if (/hdmi|displayport|iec958-stereo-hdmi/.test(`${activePort} ${sink}`))
+        return KIND.HDMI;
+    if (sink.startsWith('alsa_output.usb'))
+        return KIND.USB;
+    if (activePort.includes('headphone') || formFactor === 'headphone' || formFactor === 'headset')
+        return KIND.HEADPHONES;
+    if (activePort.includes('speaker') || formFactor === 'internal')
+        return KIND.SPEAKERS;
+    return KIND.OTHER;
+}
+
+/**
+ * Output shown for a player: {kind, name} or null when unknown.
+ * `name` is the device description where it says more than the kind (Bluetooth, USB, HDMI).
+ * Without new evidence (no own stream, e.g. paused) the previous output is kept.
+ */
+export function describeOutput(where, {streams = 0, sink = null} = {}, previous = null) {
+    if (where === OUTPUT_REMOTE)
+        return {kind: KIND.REMOTE, name: null};
+    if (streams === 0 || !sink)
+        return where === OUTPUT_UNKNOWN && previous?.kind === KIND.REMOTE ? null : previous;
+    const kind = outputKind(sink);
+    const named = [KIND.BLUETOOTH, KIND.USB, KIND.HDMI, KIND.OTHER].includes(kind);
+    return {kind, name: named ? sink.description || null : null};
+}
+
+/** The panel shows the output only when it is not the usual built-in speakers. */
+export const showOutputInPanel = output => !!output && output.kind !== KIND.SPEAKERS;
+
 /**
  * Volume (0..1) for players that set it themselves (MPRIS Volume), e.g. a remote device.
  * step: +1 louder, -1 quieter (may be fractional), 0 toggles mute.

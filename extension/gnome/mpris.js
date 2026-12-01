@@ -77,7 +77,8 @@ export class MprisPlayer {
         this.desktopEntry = '';
         this.canRaise = false;
         this.windowState = {};   // used by gnome/app.js to toggle the player window
-        this.output = 'unknown'; // where the sound comes out, see core/output.js (set by the indicator)
+        this.output = 'unknown'; // local / remote / unknown, see core/output.js (set by the indicator)
+        this.outputDevice = null;  // {kind, name} for display, see describeOutput()
         this.volumeRestore = null;
         this._onChanged = onChanged;
         this._cancellable = new Gio.Cancellable();

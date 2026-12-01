@@ -15,7 +15,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 
 import {buildLabel, sanitizeFilterList} from '../core/label.js';
 import {filterPlayers, isPlaying, nameInList, nextPlayer, pickPlayer} from '../core/selection.js';
-import {OUTPUT_REMOTE, OUTPUT_UNKNOWN, playbackOutput} from '../core/output.js';
+import {OUTPUT_LOCAL, OUTPUT_UNKNOWN, describeOutput, outputIcon, playbackOutput, showOutputInPanel} from '../core/output.js';
 import {ClickResolver, Throttle, clickAction, scrollStep} from '../core/input.js';
 import {activatePlayer, playerIcon} from './app.js';
 import {changeVolume, localAudio} from './volume.js';
@@ -75,14 +75,13 @@ class MediaDeckIndicator extends PanelMenu.Button {
         this.add_child(this._box);
         this._label = new St.Label({text: '', y_align: Clutter.ActorAlign.CENTER});
         this._box.add_child(this._label);
-        // shown while the player plays on another device (e.g. Spotify Connect)
-        this._remoteIcon = new St.Icon({
-            icon_name: 'audio-speakers-symbolic',
-            style_class: 'system-status-icon media-deck-remote-icon',
+        // where the sound comes out, unless it is the built-in speakers (Bluetooth, another device, …)
+        this._outputIcon = new St.Icon({
+            style_class: 'system-status-icon media-deck-output-icon',
             y_align: Clutter.ActorAlign.CENTER,
             visible: false,
         });
-        this._box.add_child(this._remoteIcon);
+        this._box.add_child(this._outputIcon);
 
         this._box.connect('button-press-event', (_actor, event) => this._onClick(event));
         this.connect('scroll-event', (_actor, event) => this._onScroll(event));
@@ -99,6 +98,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
             'changed::refresh-rate', () => this._startRefreshTimer(),
             'changed::label-filtered-list', () => this._sanitizeFilterList(),
             'changed::remote-detection-players', () => this.queueRefresh(),
+            'changed::show-output-icon', () => this.queueRefresh(),
             ...ICON_KEYS.flatMap(key => [`changed::${key}`, () => {
                 this._iconVersion++;
                 this._applyPadding();
@@ -200,31 +200,43 @@ class MediaDeckIndicator extends PanelMenu.Button {
         this._updateOutputs();
         this._player = this._selected = pickPlayer(this._players, this._selected, {autoSwitch});
         this._label.text = this._labelText();
-        this._remoteIcon.visible = this._player.output === OUTPUT_REMOTE && this._label.text !== '';
+        this._updateOutputIcon();
         this._updateIcon();
 
         if (this.menu.isOpen)
             this._nowPlaying?.update();
     }
 
-    /** Where each player's sound comes out, for players listed in remote-detection-players. */
+    /**
+     * Where each player's sound comes out. Playback on another device is only guessed for
+     * players listed in remote-detection-players.
+     */
     _updateOutputs() {
         const list = this._settings.get_string('remote-detection-players');
         const now = Date.now();
         for (const player of this._players) {
-            if (!nameInList(list, player.identity)) {
-                player.output = OUTPUT_UNKNOWN;
-                continue;
-            }
             const audio = localAudio(player);
-            if (audio) {
+            if (!audio)
+                continue;
+            if (nameInList(list, player.identity)) {
                 player.output = playbackOutput(player.output, {
                     playing: isPlaying(player),
                     playingForMs: now - player.statusTimestamp,
                     ...audio,
                 });
+            } else {
+                player.output = audio.streams > 0 ? OUTPUT_LOCAL : OUTPUT_UNKNOWN;
             }
+            player.outputDevice = describeOutput(player.output, audio, player.outputDevice);
         }
+    }
+
+    _updateOutputIcon() {
+        const output = this._player?.outputDevice;
+        const show = this._settings.get_boolean('show-output-icon') && showOutputInPanel(output) && this._label.text !== '';
+        if (show)
+            this._outputIcon.icon_name = outputIcon(output.kind);
+        this._outputIcon.visible = show;
     }
 
     _labelText() {

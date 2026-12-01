@@ -203,6 +203,12 @@
       <summary>Only show the player selector when more than one player is available</summary>
     </key>
 
+    <key name="show-output-icon" type="b">
+      <default>true</default>
+      <summary>Show in the panel where the sound comes out</summary>
+      <description>An icon next to the label for headphones, Bluetooth, HDMI, USB or another device; nothing for the built-in speakers.</description>
+    </key>
+
     <key name="custom-controls" type="b">
       <default>false</default>
       <summary>Use the custom mouse and scroll actions</summary>
