@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Media Deck – preferences window (GTK/Adwaita, GNOME only).
+//
+// Based on prefs.js of gnome-mpris-label by Moon-0xff and contributors (GPL-3.0).
+
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
@@ -5,9 +11,7 @@ import Gdk from 'gi://Gdk';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-function init(){}
-
-export default class MprisLabelPreferences extends ExtensionPreferences {
+export default class MediaDeckPreferences extends ExtensionPreferences {
 fillPreferencesWindow(window){
 	const settings = this.getSettings();
 	window.default_height = 1050;

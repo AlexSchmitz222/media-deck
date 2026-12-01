@@ -1,3 +1,31 @@
+# Changelog
+
+## Media Deck 0.1.0
+
+First release as **Media Deck**, a fork of
+[Mpris Label](https://github.com/Moon-0xff/gnome-mpris-label) (version 43).
+
+- Now Playing pop-up: album art, title, artist/album, previous / play-pause / next,
+  seekable progress bar with elapsed and remaining time, settings gear
+- Pop-up centered below the panel button; player selection as a dropdown that is
+  hidden while only one player runs
+- New "Pop-up" settings page: card width, album art, progress bar, player dropdown
+- Album is hidden when it repeats the artist or the title ("- Single" included)
+- Restructured into a desktop-independent core (`extension/core`, tested with node)
+  and thin GNOME adapters (`extension/gnome`), so the logic can be reused for e.g. KDE Plasma
+- Signals, D-Bus subscriptions and timers are cleaned up on disable; no compiled
+  schema in the package; no `lookupByUUID()` (extensions.gnome.org review requirements)
+- Fixes: label filter used only the first two filter words; regex characters in
+  player names broke per-application volume; a third quick click counted as a
+  second double click
+- New UUID `media-deck@alexschmitz222.github.io` and settings schema
+  `org.gnome.shell.extensions.media-deck`; `tools/migrate-settings.sh` imports
+  settings from Mpris Label
+
+---
+
+# Mpris Label history
+
 # Version 3
 - Adds support for GNOME 42 and 43
 

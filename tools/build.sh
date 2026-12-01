@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Builds the extension:
+#   tools/build.sh          compile the settings schema in place (for a symlinked install)
+#   tools/build.sh pack     additionally create build/<uuid>.shell-extension.zip for extensions.gnome.org
+set -euo pipefail
+
+REPO=$(cd "$(dirname "$0")/.." && pwd)
+EXT="$REPO/extension"
+UUID=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['uuid'])" "$EXT/metadata.json")
+SCHEMA=$(cd "$EXT/schemas" && ls ./*.gschema.xml | head -1)
+
+glib-compile-schemas --strict "$EXT/schemas"
+
+if [ "${1:-}" = "pack" ]; then
+    mkdir -p "$REPO/build"
+    # GNOME 45+ compiles schemas itself; the package must not contain gschemas.compiled
+    gnome-extensions pack "$EXT" --force --out-dir="$REPO/build" \
+        --schema="schemas/${SCHEMA#./}" --extra-source=core --extra-source=gnome
+    echo "build/$UUID.shell-extension.zip"
+fi

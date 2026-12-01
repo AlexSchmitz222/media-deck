@@ -1,0 +1,11 @@
+{
+    "uuid": "media-deck@alexschmitz222.github.io",
+    "name": "Media Deck",
+    "description": "Shows what is playing in the top bar and gives you a compact Now Playing pop-up with album art, playback controls and a seekable progress bar. Works with any MPRIS player: Spotify, browsers, VLC, Rhythmbox and more.\n\nThe label, mouse actions and scroll behaviour are fully configurable.\n\nFork of Mpris Label by Moon-0xff.",
+    "shell-version": [
+        "49",
+        "50"
+    ],
+    "version-name": "0.1.0",
+    "settings-schema": "org.gnome.shell.extensions.media-deck"
+}

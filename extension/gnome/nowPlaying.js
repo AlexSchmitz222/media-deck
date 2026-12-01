@@ -1,0 +1,293 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Media Deck – Now Playing card shown at the top of the pop-up (GNOME adapter).
+
+import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import Pango from 'gi://Pango';
+import St from 'gi://St';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
+
+import {subtitle} from '../core/metadata.js';
+import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
+
+const TICK_MS = 250;            // redraw interval while the pop-up is open
+const POLLS_EVERY_TICKS = 4;    // ask the player for its real position once per second
+
+function iconButton(iconName, styleClass, accessibleName, onClick) {
+    const icon = new St.Icon({icon_name: iconName});
+    const button = new St.Button({
+        style_class: styleClass,
+        can_focus: true,
+        child: icon,
+        accessible_name: accessibleName,
+        y_align: Clutter.ActorAlign.CENTER,
+    });
+    button.connect('clicked', onClick);
+    return [button, icon];
+}
+
+function setEnabled(button, enabled) {
+    button.reactive = enabled;
+    button.can_focus = enabled;
+    button.opacity = enabled ? 255 : 100;
+}
+
+const cssUrl = url => url.replaceAll('\\', '\\\\').replaceAll("'", "\\'");
+const monotonicUs = () => GLib.get_monotonic_time();
+
+export const NowPlayingItem = GObject.registerClass(
+class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
+    /**
+     * @param {object} params
+     * @param {Function} params.getPlayer       returns the current MprisPlayer (or null)
+     * @param {Function} params.onActivatePlayer
+     * @param {Function} params.onOpenSettings
+     * @param {Gio.Settings} params.settings
+     */
+    constructor({getPlayer, onActivatePlayer, onOpenSettings, settings}) {
+        super({reactive: false, can_focus: false, style_class: 'media-deck-item'});
+        this._getPlayer = getPlayer;
+        this._settings = settings;
+        this._artUrl = null;
+        this._trackKey = null;
+        this._tracker = new PositionTracker();
+        this._dragging = false;
+        this._settingSlider = false;
+        this._tickId = 0;
+        this._ticks = 0;
+
+        // one wide row: art | text + progress | controls | settings
+        const card = new St.BoxLayout({style_class: 'media-deck-card', x_expand: true});
+        const width = settings.get_int('card-width');
+        if (width > 0)
+            card.set_style(`width: ${width}px;`);
+        this.add_child(card);
+
+        this._art = new St.Bin({style_class: 'media-deck-art'});
+        this._artFallback = new St.Icon({icon_name: 'audio-x-generic-symbolic', style_class: 'media-deck-art-fallback'});
+        this._art.set_child(this._artFallback);
+        const artButton = new St.Button({
+            style_class: 'media-deck-art-button',
+            child: this._art,
+            y_align: Clutter.ActorAlign.CENTER,
+            accessible_name: 'Open player',
+            visible: settings.get_boolean('card-show-art'),
+        });
+        artButton.connect('clicked', onActivatePlayer);
+        card.add_child(artButton);
+
+        const middle = new St.BoxLayout({
+            orientation: Clutter.Orientation.VERTICAL,
+            style_class: 'media-deck-middle',
+            x_expand: true,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        card.add_child(middle);
+
+        const textBox = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'media-deck-text', x_expand: true});
+        const header = new St.Button({
+            style_class: 'media-deck-header-button',
+            can_focus: true,
+            x_expand: true,
+            child: textBox,
+            accessible_name: 'Open player',
+        });
+        header.connect('clicked', onActivatePlayer);
+        middle.add_child(header);
+
+        this._title = this._label('media-deck-title');
+        this._subtitle = this._label('media-deck-subtitle');
+        textBox.add_child(this._title);
+        textBox.add_child(this._subtitle);
+
+        // progress: elapsed | slider | remaining
+        this._progressBox = new St.BoxLayout({style_class: 'media-deck-progress', x_expand: true});
+        this._elapsed = new St.Label({style_class: 'media-deck-time', y_align: Clutter.ActorAlign.CENTER});
+        this._remaining = new St.Label({style_class: 'media-deck-time media-deck-time-remaining', y_align: Clutter.ActorAlign.CENTER});
+        this._slider = new Slider(0);
+        this._slider.x_expand = true;
+        this._slider.y_align = Clutter.ActorAlign.CENTER;
+        this._slider.accessible_name = 'Playback position';
+        this._progressBox.add_child(this._elapsed);
+        this._progressBox.add_child(this._slider);
+        this._progressBox.add_child(this._remaining);
+        middle.add_child(this._progressBox);
+
+        this._slider.connect('drag-begin', () => {
+            this._dragging = true;
+        });
+        this._slider.connect('drag-end', () => {
+            this._dragging = false;
+            this._seekToSlider();
+        });
+        this._slider.connect('notify::value', () => {
+            if (this._dragging)
+                this._showTimes(this._slider.value * this._length());
+            else if (!this._settingSlider)   // keyboard / scroll
+                this._seekToSlider();
+        });
+
+        // transport buttons
+        const controls = new St.BoxLayout({style_class: 'media-deck-controls', y_align: Clutter.ActorAlign.CENTER});
+        [this._prev] = iconButton('media-skip-backward-symbolic', 'media-deck-button', 'Previous track',
+            () => this._getPlayer()?.previous());
+        [this._playPause, this._playPauseIcon] = iconButton('media-playback-start-symbolic', 'media-deck-button media-deck-play', 'Play or pause',
+            () => this._getPlayer()?.playPause());
+        [this._next] = iconButton('media-skip-forward-symbolic', 'media-deck-button', 'Next track',
+            () => this._getPlayer()?.next());
+        [this._prev, this._playPause, this._next].forEach(b => controls.add_child(b));
+        card.add_child(controls);
+
+        const [settingsButton] = iconButton('emblem-system-symbolic', 'media-deck-settings', 'Settings', onOpenSettings);
+        settingsButton.y_align = Clutter.ActorAlign.START;
+        card.add_child(settingsButton);
+
+        this.connect('destroy', () => this._onDestroy());
+        this.update();
+    }
+
+    _label(styleClass) {
+        const label = new St.Label({style_class: styleClass, x_expand: true});
+        label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        return label;
+    }
+
+    _setText(label, text) {
+        label.text = text || '';
+        label.visible = !!text;
+    }
+
+    /** Refreshes text, art and buttons from the current player. */
+    update() {
+        const player = this._getPlayer();
+        const playing = player?.playbackStatus === 'Playing';
+        this._playPauseIcon.icon_name = playing ? 'media-playback-pause-symbolic' : 'media-playback-start-symbolic';
+        this._playPause.accessible_name = playing ? 'Pause' : 'Play';
+        setEnabled(this._prev, !!player?.canGoPrevious);
+        setEnabled(this._next, !!player?.canGoNext);
+        setEnabled(this._playPause, !!player);
+
+        if (!player) {
+            this._setText(this._title, 'Nothing playing');
+            this._setText(this._subtitle, '');
+            this._setArt(null);
+            this._renderProgress();
+            return;
+        }
+
+        const track = player.track;
+        this._setText(this._title, track.title || player.identity || 'Unknown track');
+        this._setText(this._subtitle, subtitle(track, {hideRedundantAlbum: this._settings.get_boolean('hide-album-if-artist')}));
+        this._setArt(track.artUrl);
+
+        const key = `${player.address}|${track.trackId}|${track.title}`;
+        if (this._trackKey !== null && key !== this._trackKey && this._tickId) {
+            this._tracker.reset();
+            this._pollPosition();
+        }
+        this._trackKey = key;
+        this._renderProgress();
+    }
+
+    _setArt(url) {
+        if (url === this._artUrl)
+            return;
+        this._artUrl = url;
+        if (url) {
+            this._art.set_child(null);
+            this._art.set_style(`background-image: url('${cssUrl(url)}');`);
+        } else {
+            this._art.set_style(null);
+            this._art.set_child(this._artFallback);
+        }
+    }
+
+    // ---- progress ----
+
+    /** Live position updates, only while the pop-up is open. */
+    setActive(active) {
+        if (active && !this._tickId) {
+            this._ticks = 0;
+            this._pollPosition();
+            this._tickId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, TICK_MS, () => {
+                if (++this._ticks % POLLS_EVERY_TICKS === 0)
+                    this._pollPosition();
+                this._renderProgress();
+                return GLib.SOURCE_CONTINUE;
+            });
+        } else if (!active && this._tickId) {
+            GLib.Source.remove(this._tickId);
+            this._tickId = 0;
+        }
+    }
+
+    _length() {
+        return this._getPlayer()?.track.length || 0;
+    }
+
+    _position() {
+        const player = this._getPlayer();
+        return this._tracker.current(monotonicUs(), {
+            playing: player?.playbackStatus === 'Playing',
+            length: this._length(),
+            rate: player?.rate ?? 1,
+        });
+    }
+
+    _pollPosition() {
+        const player = this._getPlayer();
+        player?.getPosition(position => {
+            if (!this._tickId || player !== this._getPlayer())   // closed or switched meanwhile
+                return;
+            if (position !== null)
+                this._tracker.set(position, monotonicUs());
+            this._renderProgress();
+        });
+    }
+
+    _renderProgress() {
+        const player = this._getPlayer();
+        const length = this._length();
+        const position = this._position();
+
+        this._progressBox.visible = this._settings.get_boolean('card-show-progress') &&
+            !!player && length > 0 && position !== null;
+        if (!this._progressBox.visible)
+            return;
+
+        this._slider.reactive = player.canSeek;
+        this._slider.can_focus = player.canSeek;
+        if (this._dragging)
+            return;
+
+        this._settingSlider = true;
+        this._slider.value = progressFraction(position, length);
+        this._settingSlider = false;
+        this._showTimes(position);
+    }
+
+    _showTimes(position) {
+        this._elapsed.text = formatTime(position);
+        this._remaining.text = formatRemaining(position, this._length());
+    }
+
+    _seekToSlider() {
+        const player = this._getPlayer();
+        const length = this._length();
+        if (!player?.canSeek || length <= 0)
+            return;
+        const target = this._slider.value * length;
+        player.setPosition(target, this._position());
+        this._tracker.set(target, monotonicUs());
+        this._renderProgress();
+    }
+
+    _onDestroy() {
+        this.setActive(false);
+        if (!this._artFallback.get_parent())   // detached while art is shown
+            this._artFallback.destroy();
+    }
+});

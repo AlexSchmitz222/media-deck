@@ -1,64 +1,82 @@
-![alt text](https://github.com/Moon-0xff/gnome-mpris-label/raw/main/screenshot.png "extension screenshot")
+# Media Deck
 
-## Now Playing pop-up
-
-Click the label to open a compact, macOS-style **Now Playing** card:
+A GNOME Shell extension that shows what is playing in the top bar and opens a compact
+**Now Playing** pop-up with album art, playback controls and a seekable progress bar.
+It works with every [MPRIS](https://specifications.freedesktop.org/mpris-spec/latest/) player:
+Spotify, Firefox and Chromium based browsers, VLC, Rhythmbox and many more.
 
 ![Now Playing pop-up](docs/screenshots/popup.png "Now Playing pop-up")
 
-- Album art, title and artist/album; click the art or title to bring the player to the front
+Media Deck is a fork of [Mpris Label](https://github.com/Moon-0xff/gnome-mpris-label)
+by Moon-0xff and contributors.
+
+## Features
+
+**Pop-up** (click the label)
+- Album art, title and artist/album – click the art or title to bring the player to the front
 - Previous / play-pause / next buttons
 - Seekable progress bar with elapsed and remaining time (hidden for live streams)
 - Player selection as a dropdown, shown only when more than one player is running
 - Settings shortcut (gear icon)
 
-The album is hidden automatically when it only repeats the artist (e.g. YouTube channels) or the title (e.g. singles).
+**Panel label**
+- Choose which fields are shown (artist, album, title) and in which order
+- Filter words like "remaster" or "live", maximum length, custom divider and font color
+- Source icon or album art next to the label
+- Album is hidden when it only repeats the artist (e.g. YouTube channels) or the title (singles)
 
-### Pop-up settings
-
-Everything above can be adjusted on the **Pop-up** page of the extension settings: card width, album art, progress bar, duplicate-album hiding and the player dropdown.
-
-# About
-This GNOME extension reads metadata information from an mpris compatible player and displays it on the top bar. It works with Spotify, Vlc, Rhythmbox, Chromium based browsers and (probably) any mpris compatible player.
-
-This extension was originally a fork for [mheine's gnome spotify label](https://github.com/mheine/gnome-shell-spotify-label). It quickly spiraled out of control and i ended up replacing or reverting all but a hint of the original code, so i decided to start this repository from scratch.
-
-The idea of supporting all mpris compatible players (and how to do it) comes from this [pull request](https://github.com/mheine/gnome-shell-spotify-label/pull/21) in mheine's extension.
+**Mouse actions**
+- Configurable single and double clicks for left, middle, right and thumb buttons:
+  open the pop-up, play/pause, next/previous track, next player, open the player app, volume
+- Scrolling changes the volume (per player or global) or the track
 
 ## Installation
 
-### Using extensions.gnome.org
-[Install this extension from extensions.gnome.org](https://extensions.gnome.org/extension/4928/mpris-label)
+Requires GNOME Shell 49 or 50.
 
-This is the recommended way of installing GNOME extensions, the browser plugin will install the extension in one click, and is just as easy to remove or manage.
+```bash
+git clone <repository> media-deck
+cd media-deck
+tools/install.sh        # symlinks extension/ into ~/.local/share/gnome-shell/extensions
+```
 
-It requires the installation of a browser plugin and a system package. Visit the page for further instructions.
+Log out and back in (on Wayland GNOME Shell cannot be restarted in place), then:
 
-### Using Git and the installation script
-1. Clone this repository: `$ git clone https://github.com/Moon-0xff/gnome-mpris-label.git`
-2. `cd` into the directory: `$ cd gnome-mpris-label`
-3. Checkout the stable branch: `$ git checkout stable`
-4. Run the installation script: `$ sh install.sh`
+```bash
+gnome-extensions enable media-deck@alexschmitz222.github.io
+```
 
-Skip the third step to install the development version.  
-**Warning:** the latest development version could be broken or buggy
+### Coming from Mpris Label
 
-### More info about the installation
+Media Deck has its own settings. To take over your Mpris Label settings once:
 
-The default installation path is: `~/.local/share/gnome-shell/extensions/mprisLabel@moon-0xff.github.com/`
+```bash
+tools/migrate-settings.sh
+gnome-extensions disable mprisLabel@moon-0xff.github.com
+```
 
-This extension (for GNOME 47/48) can be installed by simply copying the repository to the default installation path.
+## Development
 
-GNOME 49+ compatibility isn't provided directly, it needs to be patched.  
-The installation script will patch the extension if it detects a gnome-shell version above or equal to `49`.  
-You can patch it manually by running: `$ patch < patches/gnome49-compatibility.patch`
+```
+extension/
+  core/      desktop-independent logic, plain ES modules (no GNOME imports)
+  gnome/     GNOME adapters: MPRIS over Gio D-Bus, panel button, pop-up, volume
+  extension.js, prefs.js, schemas/, stylesheet.css
+tests/       node tests for core/
+tools/       build, install, settings migration
+```
 
-Recently installed extensions are only available after `gnome-shell` is reloaded. On Gnome-Wayland is necessary to log out and log back in. On Gnome-Xorg the shell can be reloaded by running `r` on the 'Run as a command' prompt (default shortcut: <kbd>Alt</kbd>+<kbd>F2</kbd>).
+```bash
+npm test               # node --test tests/
+npm run lint           # needs `npm install` once
+tools/build.sh pack    # build/<uuid>.shell-extension.zip for extensions.gnome.org
+```
 
-## Contribution
+The core only works with plain data (unpacked MPRIS metadata, player objects with
+`identity`, `playbackStatus`, `statusTimestamp`) and injected timers, so another
+frontend – for example a KDE Plasma widget – can reuse it and only needs its own
+MPRIS access and UI. See [HACKING.md](HACKING.md).
 
-Feel free to submit an issue if you have encountered a bug, want to ask something, want to share an idea for a feature, or something else entirely.
+## License
 
-Feel free to submit a pull request for a bug you squashed, a feature you added, or anything you want merged to this repo.
-
-Checkout [HACKING.md](https://github.com/Moon-0xff/gnome-mpris-label/blob/main/HACKING.md) for a quick guide on editing the source code.
+GPL-3.0-or-later, see [LICENSE](LICENSE). Based on Mpris Label, also licensed under the GPL-3.0.

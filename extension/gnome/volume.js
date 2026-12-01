@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Media Deck – volume control with on-screen display (GNOME adapter).
+//
+// Based on extension.js of gnome-mpris-label by Moon-0xff and contributors (GPL-3.0).
+
+import Gio from 'gi://Gio';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
+
+import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
+
+/**
+ * Changes the volume of the player's own audio streams (scheme 'application')
+ * or of the default output (scheme 'global'). step: +1 louder, -1 quieter, 0 toggles mute.
+ */
+export function changeVolume(player, step, scheme) {
+    const control = Volume.getMixerControl();
+    const sink = control.get_default_sink();
+    let streams = sink ? [sink] : [];
+    let name = 'System Volume (Global)';
+
+    if (scheme === 'application' && player?.identity) {
+        const all = control.get_streams();
+        const matched = matchStreams(all.map(s => s.get_name()), player.identity).map(i => all[i]);
+        if (matched.length > 0) {
+            streams = matched;
+            name = player.identity;
+        }
+    }
+    if (streams.length === 0)
+        return;
+
+    const max = control.get_vol_max_norm();
+    let ratio;
+
+    if (step === 0) {
+        const mute = !streams[0].is_muted;
+        streams.forEach(s => s.change_is_muted(mute));
+        ratio = mute ? 0 : Math.min(...streams.map(s => s.volume)) / max;
+    } else {
+        // several streams: use the quietest as reference
+        const volume = nextVolume(Math.min(...streams.map(s => s.volume)), max, step);
+        streams.forEach(s => {
+            s.volume = volume;
+            s.push_volume();
+        });
+        ratio = volume / max;
+    }
+
+    const icon = Gio.Icon.new_for_string(volumeIconName(ratio));
+    Main.osdWindowManager.showOne(global.display.get_current_monitor(), icon, name, ratio);
+}

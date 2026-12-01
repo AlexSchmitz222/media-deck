@@ -1,99 +1,36 @@
-# Scope
-This is a short guide about editing the source code of [this
-extension](https://github.com/Moon-0xff/gnome-mpris-label/)
+# Hacking on Media Deck
 
-This is not a guide about GJS or creating new GNOME extensions.
+## Layout
 
-# Prerequisites
-* General programming knowledge
-* Basic `git` usage knowledge
-* Basic terminal usage knowledge
+| Path | What lives there | May import GNOME (`gi://`, `resource://`)? |
+|---|---|---|
+| `extension/core/` | Label text, metadata helpers, player selection, progress/time, click & scroll handling, volume math | **No** – plain JavaScript, tested with node |
+| `extension/gnome/` | MPRIS over Gio D-Bus (`mpris.js`), panel button (`indicator.js`), pop-up card (`nowPlaying.js`), app icon & window activation (`app.js`), volume/OSD (`volume.js`) | Yes |
+| `extension/extension.js` | Wires watcher and indicator together in `enable()` / `disable()` | Yes |
+| `extension/prefs.js` | Preferences window (GTK/Adwaita) | Yes |
 
-# Preparing a working space
-* Clone the repository to any place outside the installation directory
+Rule of thumb: if a piece of code decides *what* to show or do, it belongs in `core/`.
+If it talks to D-Bus, GSettings, St/Clutter or the window manager, it belongs in `gnome/`.
+Platform services (timers, clocks) are injected into core classes, see `ClickResolver`.
 
-Extension updates will overwrite your changes if you write them directly to the
-installation directory
+## Workflow
 
-* Change your GNOME session from GNOME(Wayland) To GNOME Xorg
+```bash
+tools/install.sh     # once: symlink extension/ into the extensions directory
+npm test             # core tests
+```
 
-This gives you the ability of restarting your gnome session by running the `r`
-command through GNOME's command prompt (shortcut `Alt+F2, r`)
+- **CSS changes** (`stylesheet.css`) apply after turning the extension off and on:
+  `gnome-extensions disable media-deck@alexschmitz222.github.io && gnome-extensions enable media-deck@alexschmitz222.github.io`
+- **JavaScript changes** need a new GNOME Shell: log out and back in, or test in a
+  separate shell (`dbus-run-session gnome-shell --devkit --wayland`, package `mutter-dev-bin`).
+- **Preferences** (`prefs.js`) are reloaded every time the window opens.
 
-# Understanding the source code
-## The label.js file:
-Most people will probably want to edit this file, it stores all
-the code that builds the string displayed on the top panel.
+Logs: `journalctl --user -b -o cat | grep -iA5 "media deck\|media-deck"`
 
-If your changes to this file require information from the player (e.g know if
-the player is paused or not) you will need to read the `players.js` file, or at
-least the description coming up next.
+## Rules
 
-## The players.js file:
-This file declares two classes: `Players` and `Player` (don't confuse them!)
-
-The `Players` class manages the list of players (`players.list`), and the
-selected player (`players.selected`)
-
-The `Player` class is the interface between MPRIS and our code, reading
-the class definition should be enough to learn how to interface with it.  
-To learn how to expand or edit this class it might be
-necessary to read the MPRIS specification and the gjs guide about the D-Bus
-Proxy object.
-
-The main reference for the entire file is GNOME's `mpris.js`
-
-## The extension.js file:
-This file houses all the code that interfaces with gnome-shell, among other
-things.
-
-This file is better explained by gjs.guide, the PRs that introduced the various
-features, the commit log, and the source code itself. (Sorry about that).
-
-## The pref.js file:
-This file is part of the standard extension structure and houses all the code
-that relates to the Prefences dialog and links to Gsettings.  
-See [GJS guide](https://gjs.guide/extensions/development/preferences.html#creating-the-schema) for details.
-
-## Coding style
-We loosely follow [gnome's coding style](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/HACKING.md) except for two points:
-
-1. We use tabs for indentation
-2. Lines of code don't follow a strict length limit
-
-We also use `SCREAMING_SNAKE_CASE` for option variables, as they were originally
-constants (in some files they still are)
-
-## Documentation:
-* [Gnome's official GJS guides](https://gjs.guide/)
-* [GJS official documentation](https://gjs-docs.gnome.org/)
-* [Mozilla's JavaScript guides and documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-* [GNOME's mpris.js file](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/mpris.js)
-* [The MPRIS specification](https://specifications.freedesktop.org/mpris-spec/latest/Media_Player.html)
-* Our [commit log](https://github.com/Moon-0xff/gnome-mpris-label/commits/main), [PRs](https://github.com/Moon-0xff/gnome-mpris-label/pulls?q=is%3Apr+is%3Aclosed) and [answered issues](https://github.com/Moon-0xff/gnome-mpris-label/issues?q=is%3Aissue+is%3Aclosed)
-
-# Making changes to the source code
-With all the above information, and aided by the documentation you should be
-able to understand the source code and hopefully introduce your changes to it.
-
-After adding your changes to the source code test your changes by installing the
-modified version: `$ ./install.sh` 
-
-And restarting the shell for the changes to take effect:
-* If using Xorg, you can restart gnome-shell by typing `Alt+F2, r`
-* If using Wayland, you will need to log out and log back in
-
-Note that if you do a fork from an older version of the code and your revision
-has a lower revision number in `metadata.json` than the one in EGO, it will get
-overwritten in the background.
-
-If you are having problems understanding the code or adding your changes please
-raise an issue!
-
-# Sharing your changes
-After successfully making your changes, if you think they are worthy of being
-shared please submit a PR!
-
-As the readme states, you are free to request a merge for anything you want
-added to this repo, however deciding where to accept them or not is a
-matter of **cost vs benefit**.
+- Everything connected or scheduled in `enable()` is disconnected / removed in `disable()`
+  (`connectObject` / `disconnectObject`, `GLib.Source.remove`, `Gio.Cancellable`).
+- No `gschemas.compiled` in the repository or package; `tools/build.sh` compiles it locally.
+- No `Extension.lookupByUUID()`; pass the extension object where it is needed.
