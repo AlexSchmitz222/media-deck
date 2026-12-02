@@ -1,5 +1,23 @@
 # Changelog
 
+## Media Deck 0.2.0
+
+- Shows where the music comes out: built-in speakers, headphone jack, Bluetooth
+  (with device name), HDMI, USB – or another device, e.g. Spotify Connect to a phone,
+  Sonos speaker or TV. A line in the pop-up, and an icon in the panel unless it is the
+  built-in speakers (own cast icon for other devices)
+- Playback on another device is detected from local audio for players listed under
+  Pop-up → Other devices (default: Spotify)
+- Volume slider in the pop-up, always for where the music comes out: the output of this
+  computer, or the other device through the player's MPRIS volume (setting: always /
+  other devices only)
+- Roomier pop-up: volume below the playback buttons, larger album art
+- Custom mouse and scroll actions are now optional and off by default: left and right
+  click open the pop-up
+- Playback status is re-read every 2 s, because Spotify does not always announce it
+  (e.g. after opening it while it already plays on another device)
+- Development: isolated test shell with a fake player and screenshots (`tools/devshell.sh`)
+
 ## Media Deck 0.1.0
 
 First release as **Media Deck**, a fork of

@@ -16,6 +16,9 @@ by Moon-0xff and contributors.
 - Album art, title and artist/album – click the art or title to bring the player to the front
 - Previous / play-pause / next buttons
 - Seekable progress bar with elapsed and remaining time (hidden for live streams)
+- Where the music comes out: speakers, headphones, Bluetooth, HDMI, USB or another
+  device (e.g. Spotify Connect to a Sonos speaker) – also as an icon in the panel
+- Volume slider for exactly that output, including the other device
 - Player selection as a dropdown, shown only when more than one player is running
 - Settings shortcut (gear icon)
 
@@ -25,10 +28,10 @@ by Moon-0xff and contributors.
 - Source icon or album art next to the label
 - Album is hidden when it only repeats the artist (e.g. YouTube channels) or the title (singles)
 
-**Mouse actions**
+**Mouse actions** (optional, off by default – then left and right click open the pop-up)
 - Configurable single and double clicks for left, middle, right and thumb buttons:
   open the pop-up, play/pause, next/previous track, next player, open the player app, volume
-- Scrolling changes the volume (per player or global) or the track
+- Scrolling changes the volume (per player, global, or of the other device) or the track
 
 ## Installation
 
@@ -38,7 +41,7 @@ install it from the release ZIP in [`releases/`](releases/):
 ```bash
 git clone https://github.com/Alexschmitz222/media-deck.git
 cd media-deck
-gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.1.0.shell-extension.zip
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.2.0.shell-extension.zip
 ```
 
 Or download the ZIP from [`releases/`](releases/) on GitHub and run the same
