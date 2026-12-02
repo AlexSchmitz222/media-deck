@@ -10,59 +10,63 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension/gnome/indicator.js:456
+#: extension/gnome/indicator.js:469
 msgid "None"
 msgstr "Keiner"
 
-#: extension/gnome/indicator.js:458
+#: extension/gnome/indicator.js:471
 msgid "Automatic · %s"
 msgstr "Automatisch · %s"
 
-#: extension/gnome/indicator.js:458
+#: extension/gnome/indicator.js:471
 msgid "Player: %s"
 msgstr "Player: %s"
 
-#: extension/gnome/indicator.js:484
+#: extension/gnome/indicator.js:497
 msgid "Switch Automatically"
 msgstr "Automatisch wechseln"
 
-#: extension/gnome/indicator.js:495 extension/gnome/nowPlaying.js:201
+#: extension/gnome/indicator.js:508 extension/gnome/nowPlaying.js:209
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: extension/gnome/nowPlaying.js:46
+#: extension/gnome/nowPlaying.js:47
+msgid "Playing on: %s"
+msgstr "Wiedergabe auf: %s"
+
+#: extension/gnome/nowPlaying.js:47
 msgid "Playing on another device"
 msgstr "Wird auf einem anderen Gerät abgespielt"
 
-#: extension/gnome/nowPlaying.js:48
+#: extension/gnome/nowPlaying.js:49
 msgid "Playing on the speakers"
 msgstr "Über die Lautsprecher"
 
-#: extension/gnome/nowPlaying.js:50
+#: extension/gnome/nowPlaying.js:51
 msgid "Playing on headphones"
 msgstr "Über Kopfhörer"
 
-#: extension/gnome/nowPlaying.js:52
+#: extension/gnome/nowPlaying.js:53
 msgid "Playing on %s (Bluetooth)"
 msgstr "Über %s (Bluetooth)"
 
-#: extension/gnome/nowPlaying.js:52
+#: extension/gnome/nowPlaying.js:53
 msgid "Playing via Bluetooth"
 msgstr "Über Bluetooth"
 
-#: extension/gnome/nowPlaying.js:54
+#: extension/gnome/nowPlaying.js:55
 msgid "Playing on %s"
 msgstr "Über %s"
 
-#: extension/gnome/nowPlaying.js:54
+#: extension/gnome/nowPlaying.js:55
 msgid "Playing on this computer"
 msgstr "Auf diesem Computer"
 
-#: extension/gnome/nowPlaying.js:96 extension/gnome/nowPlaying.js:116
+#: extension/gnome/nowPlaying.js:97 extension/gnome/nowPlaying.js:117
 msgid "Open player"
 msgstr "Player öffnen"
 
-#: extension/gnome/nowPlaying.js:141
+#: extension/gnome/nowPlaying.js:142
 msgid "Playback position"
 msgstr "Wiedergabeposition"
 
@@ -78,27 +82,27 @@ msgstr "Abspielen oder pausieren"
 msgid "Next track"
 msgstr "Nächster Titel"
 
-#: extension/gnome/nowPlaying.js:225
+#: extension/gnome/nowPlaying.js:233
 msgid "Pause"
 msgstr "Pausieren"
 
-#: extension/gnome/nowPlaying.js:225
+#: extension/gnome/nowPlaying.js:233
 msgid "Play"
 msgstr "Abspielen"
 
-#: extension/gnome/nowPlaying.js:234
+#: extension/gnome/nowPlaying.js:242
 msgid "Nothing playing"
 msgstr "Keine Wiedergabe"
 
-#: extension/gnome/nowPlaying.js:242
+#: extension/gnome/nowPlaying.js:250
 msgid "Unknown track"
 msgstr "Unbekannter Titel"
 
-#: extension/gnome/nowPlaying.js:262
+#: extension/gnome/nowPlaying.js:270
 msgid "Volume of the other device"
 msgstr "Lautstärke des anderen Geräts"
 
-#: extension/gnome/nowPlaying.js:262
+#: extension/gnome/nowPlaying.js:270
 msgid "Volume"
 msgstr "Lautstärke"
 

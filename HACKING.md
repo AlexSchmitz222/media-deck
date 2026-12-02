@@ -55,17 +55,18 @@ between extensions (load order, joint updates). This way GNOME's own media contr
 screen and media keys see these players as well.
 
 What MPRIS lacks is added as an optional extra interface on the same object path
-(`/org/mpris/MediaPlayer2`) – *planned, not read by Media Deck yet*:
+(`/org/mpris/MediaPlayer2`). Home Bar provides it since its v8; Media Deck reads it since 0.3.0:
 
 | Interface `io.github.alexschmitz222.MediaDeck1` | Type | Meaning |
 |---|---|---|
 | `DeviceName` | `s` | Where it plays, e.g. "Wohnzimmer" – shown instead of "another device" |
 | `Remote` | `b` | `true`: does not play on this computer; skips the audio-based guess |
 
-When implementing it: read it in `gnome/mpris.js` (optional proxy, missing interface = no
-values), feed `Remote` into the player's `output` (`core/output.js`, a declared value wins
-over the guess) and show `DeviceName` in the card. `Raise` on such a player opens the source's
-own UI (Home Bar: its menu); `Volume` is the device volume, already used for remote players.
+`gnome/mpris.js` reads it with an optional proxy (missing interface = empty values);
+`declaredOutput()` in `core/output.js` lets a declared `Remote` win over the audio-based guess,
+and the card shows `DeviceName` ("Wiedergabe auf: Wohnzimmer"). `Raise` on such a player opens
+the source's own UI (Home Bar: its menu); `Volume` is the device volume for the slider.
+Test it with `FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh`.
 
 ## Releases
 

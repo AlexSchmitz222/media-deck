@@ -8,7 +8,7 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
-import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, describeOutput, volumeSliderTarget, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
+import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 
 const RAW = {
@@ -373,4 +373,18 @@ test('acceptReportedVolume ignores reported values right after a change', () => 
     assert.equal(acceptReportedVolume(10000, 10000 - 200), false);
     assert.equal(acceptReportedVolume(10000, 10000 - VOLUME_SETTLE_MS), true);
     assert.equal(acceptReportedVolume(10000, -Infinity), true);
+});
+
+// ---- players that declare where they play (MediaDeck1 interface, e.g. Home Bar) ----
+
+test('declaredOutput: Remote true/false wins, missing interface says nothing', () => {
+    assert.equal(declaredOutput({remote: true, deviceName: 'Wohnzimmer'}), OUTPUT_REMOTE);
+    assert.equal(declaredOutput({remote: false, deviceName: null}), OUTPUT_LOCAL);
+    assert.equal(declaredOutput({remote: null, deviceName: null}), null);
+    assert.equal(declaredOutput(undefined), null);
+});
+
+test('describeOutput names the other device when the player reports it', () => {
+    assert.deepEqual(describeOutput(OUTPUT_REMOTE, {}, null, 'Wohnzimmer'), {kind: KIND.REMOTE, name: 'Wohnzimmer'});
+    assert.deepEqual(describeOutput(OUTPUT_REMOTE, {}, null, ''), {kind: KIND.REMOTE, name: null});
 });

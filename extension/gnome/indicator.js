@@ -15,7 +15,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 
 import {buildLabel, sanitizeFilterList} from '../core/label.js';
 import {filterPlayers, isPlaying, nameInList, nextPlayer, pickPlayer} from '../core/selection.js';
-import {OUTPUT_LOCAL, OUTPUT_UNKNOWN, describeOutput, outputIcon, playbackOutput, showOutputInPanel} from '../core/output.js';
+import {OUTPUT_LOCAL, OUTPUT_UNKNOWN, declaredOutput, describeOutput, outputIcon, playbackOutput, showOutputInPanel} from '../core/output.js';
 import {ClickResolver, Throttle, clickAction, scrollStep} from '../core/input.js';
 import {activatePlayer, playerIcon} from './app.js';
 import {changeVolume, localAudio} from './volume.js';
@@ -215,17 +215,21 @@ class MediaDeckIndicator extends PanelMenu.Button {
     }
 
     /**
-     * Where each player's sound comes out. Playback on another device is only guessed for
-     * players listed in remote-detection-players.
+     * Where each player's sound comes out. Players that declare it (MediaDeck1 interface,
+     * e.g. Home Bar) are taken at their word; otherwise playback on another device is only
+     * guessed for players listed in remote-detection-players.
      */
     _updateOutputs() {
         const list = this._settings.get_string('remote-detection-players');
         const now = Date.now();
         for (const player of this._players) {
+            const declared = declaredOutput(player.deck);
             const audio = localAudio(player);
-            if (!audio)
+            if (!audio && !declared)
                 continue;
-            if (nameInList(list, player.identity)) {
+            if (declared) {
+                player.output = declared;
+            } else if (nameInList(list, player.identity)) {
                 player.output = playbackOutput(player.output, {
                     playing: isPlaying(player),
                     playingForMs: now - player.statusTimestamp,
@@ -234,7 +238,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
             } else {
                 player.output = audio.streams > 0 ? OUTPUT_LOCAL : OUTPUT_UNKNOWN;
             }
-            player.outputDevice = describeOutput(player.output, audio, player.outputDevice);
+            player.outputDevice = describeOutput(player.output, audio ?? {}, player.outputDevice, player.deck.deviceName);
         }
     }
 

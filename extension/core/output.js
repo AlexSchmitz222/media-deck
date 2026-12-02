@@ -83,13 +83,27 @@ export function outputKind({name = '', port = '', formFactor = ''} = {}) {
 }
 
 /**
+ * Where a player says it plays, from the optional MediaDeck1 interface ({remote, deviceName},
+ * see HACKING.md "Other sources"): OUTPUT_REMOTE / OUTPUT_LOCAL, or null when it does not say.
+ * A declared value wins over the guess from local audio.
+ */
+export function declaredOutput(deck) {
+    if (deck?.remote === true)
+        return OUTPUT_REMOTE;
+    if (deck?.remote === false)
+        return OUTPUT_LOCAL;
+    return null;
+}
+
+/**
  * Output shown for a player: {kind, name} or null when unknown.
- * `name` is the device description where it says more than the kind (Bluetooth, USB, HDMI).
+ * `name` is the device description where it says more than the kind (Bluetooth, USB, HDMI),
+ * or for another device the name the player reports (e.g. "Wohnzimmer" from Home Bar).
  * Without new evidence (no own stream, e.g. paused) the previous output is kept.
  */
-export function describeOutput(where, {streams = 0, sink = null} = {}, previous = null) {
+export function describeOutput(where, {streams = 0, sink = null} = {}, previous = null, deviceName = null) {
     if (where === OUTPUT_REMOTE)
-        return {kind: KIND.REMOTE, name: null};
+        return {kind: KIND.REMOTE, name: deviceName || null};
     if (streams === 0 || !sink)
         return where === OUTPUT_UNKNOWN && previous?.kind === KIND.REMOTE ? null : previous;
     const kind = outputKind(sink);

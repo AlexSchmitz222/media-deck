@@ -2,8 +2,10 @@
 //
 // Minimal MPRIS player for tools/devshell.sh: a playing track with art, length, position and
 // volume. It produces no audio, so as "Spotify" Media Deck treats it as playing on another device.
+// With FAKE_DEVICE set it also offers the MediaDeck1 interface like Home Bar (Remote, DeviceName).
 //
 //   gjs -m tools/fake-player.js [Identity]
+//   FAKE_DEVICE=Wohnzimmer gjs -m tools/fake-player.js Wohnzimmer
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import {programArgs} from 'system';
@@ -34,6 +36,10 @@ const XML = `
     <property name="CanPlay" type="b" access="read"/><property name="CanPause" type="b" access="read"/>
     <property name="CanGoNext" type="b" access="read"/><property name="CanGoPrevious" type="b" access="read"/>
     <property name="CanSeek" type="b" access="read"/>
+  </interface>
+  <interface name="io.github.alexschmitz222.MediaDeck1">
+    <property name="DeviceName" type="s" access="read"/>
+    <property name="Remote" type="b" access="read"/>
   </interface>
 </node>`;
 
@@ -94,6 +100,11 @@ const exportedApp = Gio.DBusExportedObject.wrapJSObject(info.interfaces[0], app)
 const exportedPlayer = Gio.DBusExportedObject.wrapJSObject(info.interfaces[1], player);
 exportedApp.export(Gio.DBus.session, '/org/mpris/MediaPlayer2');
 exportedPlayer.export(Gio.DBus.session, '/org/mpris/MediaPlayer2');
+const device = GLib.getenv('FAKE_DEVICE');
+if (device) {
+    Gio.DBusExportedObject.wrapJSObject(info.interfaces[2], {DeviceName: device, Remote: true})
+        .export(Gio.DBus.session, '/org/mpris/MediaPlayer2');
+}
 Gio.bus_own_name(Gio.BusType.SESSION, busName, Gio.BusNameOwnerFlags.NONE, null,
     () => print(`${busName} ready`), () => print(`${busName} lost`));
 

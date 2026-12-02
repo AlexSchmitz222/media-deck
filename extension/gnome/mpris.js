@@ -41,6 +41,16 @@ const PlayerProxy = Gio.DBusProxy.makeProxyWrapper(`
     </interface>
 </node>`);
 
+// Optional extra interface of players that know where they play (e.g. Home Bar),
+// see HACKING.md "Other sources". Players without it simply leave the values empty.
+const DeckProxy = Gio.DBusProxy.makeProxyWrapper(`
+<node>
+    <interface name="io.github.alexschmitz222.MediaDeck1">
+        <property name="DeviceName" type="s" access="read"/>
+        <property name="Remote" type="b" access="read"/>
+    </interface>
+</node>`);
+
 const AppProxy = Gio.DBusProxy.makeProxyWrapper(`
 <node>
     <interface name="org.mpris.MediaPlayer2">
@@ -81,6 +91,7 @@ export class MprisPlayer {
         this.output = 'unknown'; // local / remote / unknown, see core/output.js (set by the indicator)
         this.outputDevice = null;  // {kind, name} for display, see describeOutput()
         this.volumeRestore = null;
+        this.deck = {remote: null, deviceName: null};   // from the MediaDeck1 interface, if any
         this._volumeSetAt = -Infinity;
         this._onChanged = onChanged;
         this._cancellable = new Gio.Cancellable();
@@ -90,6 +101,13 @@ export class MprisPlayer {
                 return;
             this._propsId = proxy.connect('g-properties-changed', () => this._update());
             this._update();
+        }, this._cancellable);
+
+        this._deck = new DeckProxy(Gio.DBus.session, address, MPRIS_PATH, (proxy, error) => {
+            if (error || this._cancellable.is_cancelled())
+                return;
+            this._deckPropsId = proxy.connect('g-properties-changed', () => this._updateDeck());
+            this._updateDeck();
         }, this._cancellable);
 
         this._app = new AppProxy(Gio.DBus.session, address, MPRIS_PATH, (proxy, error) => {
@@ -111,6 +129,16 @@ export class MprisPlayer {
             this.playbackStatus = status;
             this.statusTimestamp = Date.now();
         }
+        this._onChanged?.(this);
+    }
+
+    _updateDeck() {
+        const remote = this._deck.Remote;
+        const deviceName = this._deck.DeviceName;
+        this.deck = {
+            remote: typeof remote === 'boolean' ? remote : null,
+            deviceName: deviceName || null,
+        };
         this._onChanged?.(this);
     }
 
@@ -227,6 +255,10 @@ export class MprisPlayer {
         if (this._propsId) {
             this._proxy.disconnect(this._propsId);
             this._propsId = 0;
+        }
+        if (this._deckPropsId) {
+            this._deck.disconnect(this._deckPropsId);
+            this._deckPropsId = 0;
         }
         this._onChanged = null;
     }

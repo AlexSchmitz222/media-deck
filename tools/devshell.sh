@@ -9,6 +9,7 @@
 #
 #   tools/devshell.sh                         shell with a fake "Spotify" (playing elsewhere)
 #   FAKE_PLAYER=Rhythmbox tools/devshell.sh   fake player that is not in the remote list
+#   FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh   like a Home Bar player
 #   MEDIA_DECK_DEBUG=open tools/devshell.sh   open the pop-up after loading (for screenshots)
 #   source ~/.cache/media-deck-devshell/env   run gsettings / gjs tools/screenshot.js against it
 #   tools/devshell.sh --reset                 delete the test state

@@ -44,7 +44,7 @@ function setEnabled(button, enabled) {
 function outputText({kind, name}) {
     switch (kind) {
     case KIND.REMOTE:
-        return _('Playing on another device');
+        return name ? _('Playing on: %s').replace('%s', () => name) : _('Playing on another device');
     case KIND.SPEAKERS:
         return _('Playing on the speakers');
     case KIND.HEADPHONES:

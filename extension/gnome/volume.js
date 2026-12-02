@@ -83,7 +83,7 @@ function changeRemoteVolume(player, step) {
     const {volume, restore} = playerVolume(current, step, player.volumeRestore);
     player.volumeRestore = restore;
     player.setVolume(volume);
-    showOsd(volume, _('%s (other device)').replace('%s', () => player.identity));
+    showOsd(volume, player.deck?.deviceName || _('%s (other device)').replace('%s', () => player.identity));
     return true;
 }
 
