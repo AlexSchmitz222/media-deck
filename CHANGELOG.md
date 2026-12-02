@@ -1,5 +1,13 @@
 # Changelog
 
+## Media Deck 0.3.0
+
+- Home Bar integration: players that offer the `io.github.alexschmitz222.MediaDeck1`
+  interface next to MPRIS (Home Bar's Music Assistant speakers) show their device name
+  ("Wiedergabe auf: Wohnzimmer") and are known to play elsewhere right away, without
+  the audio-based guess; the volume slider and OSD control that device
+- Test player can offer the interface (`FAKE_DEVICE=… tools/devshell.sh`)
+
 ## Media Deck 0.2.0
 
 - Shows where the music comes out: built-in speakers, headphone jack, Bluetooth

@@ -18,6 +18,8 @@ by Moon-0xff and contributors.
 - Seekable progress bar with elapsed and remaining time (hidden for live streams)
 - Where the music comes out: speakers, headphones, Bluetooth, HDMI, USB or another
   device (e.g. Spotify Connect to a Sonos speaker) – also as an icon in the panel
+- Speakers from [Home Bar](https://github.com/alexschmitz222/home-bar) (Music Assistant)
+  appear as players with their room or device name
 - Volume slider for exactly that output, including the other device
 - Player selection as a dropdown, shown only when more than one player is running
 - Settings shortcut (gear icon)
@@ -41,7 +43,7 @@ install it from the release ZIP in [`releases/`](releases/):
 ```bash
 git clone https://github.com/Alexschmitz222/media-deck.git
 cd media-deck
-gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.2.0.shell-extension.zip
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.3.0.shell-extension.zip
 ```
 
 Or download the ZIP from [`releases/`](releases/) on GitHub and run the same
