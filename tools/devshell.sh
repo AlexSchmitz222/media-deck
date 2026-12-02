@@ -11,6 +11,7 @@
 #   FAKE_PLAYER=Rhythmbox tools/devshell.sh   fake player that is not in the remote list
 #   FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh   like a Home Bar player
 #   MEDIA_DECK_DEBUG=open tools/devshell.sh   open the pop-up after loading (for screenshots)
+#   MEDIA_DECK_LANGUAGE=de tools/devshell.sh  extension language setting (default: system language)
 #   source ~/.cache/media-deck-devshell/env   run gsettings / gjs tools/screenshot.js against it
 #   tools/devshell.sh --reset                 delete the test state
 #
@@ -86,6 +87,7 @@ ln -sfn "$DIR/extension" "$XDG_DATA_HOME/gnome-shell/extensions/$UUID"
 gsettings set org.gnome.shell enabled-extensions "['$UUID']"
 gsettings set org.gnome.shell disable-user-extensions false
 gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
+gsettings --schemadir "$DIR/extension/schemas" set org.gnome.shell.extensions.media-deck language "${MEDIA_DECK_LANGUAGE:-}"
 
 gjs -m "$DIR/tools/fake-player.js" "${FAKE_PLAYER:-Spotify}" >"$STATE/fake-player.log" 2>&1 &
 

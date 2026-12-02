@@ -16,10 +16,13 @@ import {MprisWatcher} from './gnome/mpris.js';
 import {MediaDeckIndicator} from './gnome/indicator.js';
 import {clearAppCache} from './gnome/app.js';
 import {setIconsDir} from './gnome/icons.js';
+import {applyLanguage} from './gnome/language.js';
+import {setTranslator} from './core/i18n.js';
 
 export default class MediaDeckExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
+        applyLanguage(this, this._settings.get_string('language'));
         setIconsDir(this.dir.get_child('icons'));
         this._watcher = new MprisWatcher(() => this._indicator?.queueRefresh());
         this._indicator = new MediaDeckIndicator({
@@ -27,6 +30,11 @@ export default class MediaDeckExtension extends Extension {
             extension: this,
             watcher: this._watcher,
         });
+        // the pop-up is built on every opening and texts are produced per refresh
+        this._settings.connectObject('changed::language', () => {
+            applyLanguage(this, this._settings.get_string('language'));
+            this._indicator?.queueRefresh();
+        }, this);
 
         // development only (tools/devshell.sh): open the pop-up once the player has settled
         if (GLib.getenv('MEDIA_DECK_DEBUG') === 'open') {
@@ -39,6 +47,7 @@ export default class MediaDeckExtension extends Extension {
     }
 
     disable() {
+        this._settings?.disconnectObject(this);
         if (this._debugId) {
             GLib.Source.remove(this._debugId);
             this._debugId = 0;
@@ -50,5 +59,6 @@ export default class MediaDeckExtension extends Extension {
         this._settings = null;
         clearAppCache();
         setIconsDir(null);
+        setTranslator();
     }
 }

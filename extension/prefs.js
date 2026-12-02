@@ -9,17 +9,26 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import Gdk from 'gi://Gdk';
 
-import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+import {_} from './core/i18n.js';
+import {LANGUAGE_NAMES, applyLanguage, availableLanguages} from './gnome/language.js';
 
 export default class MediaDeckPreferences extends ExtensionPreferences {
 fillPreferencesWindow(window){
 	const settings = this.getSettings();
+	applyLanguage(this, settings.get_string('language'));
 	window.default_height = 1050;
 
 //panel page:
 	let page = addPreferencesPage(window,_('Panel'),'computer-symbolic');
 
-	let group = addGroup(page,_('Icon'));
+	let group = addGroup(page,_('Language'));
+	const languages = {[_('System language')]: ''};
+	availableLanguages(this).forEach(code => { languages[LANGUAGE_NAMES[code] ?? code] = code; });
+	addDropDown(settings,group,'language',_('Language'),languages,_('Applies to the pop-up immediately and to this window when reopened'),150);
+
+	group = addGroup(page,_('Icon'));
 	let [showIconDropDown] = addDropDown(settings,group,'show-icon',_('Show source icon'),{[_('off')]:'',[_('left')]:'left',[_('right')]:'right'},undefined);
 	addSpinButton(settings,group,'icon-padding', _('Icon padding'), 0, 50, undefined);
 	addSwitch(settings,group,'show-output-icon',_('Show audio output'),_('Icon for headphones, Bluetooth, HDMI or another device; nothing for the built-in speakers'));

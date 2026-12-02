@@ -8,10 +8,10 @@ import Gio from 'gi://Gio';
 import Gvc from 'gi://Gvc';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
-import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
 import {OUTPUT_REMOTE, playerVolume} from '../core/output.js';
+import {_} from '../core/i18n.js';
 
 /**
  * Local audio facts for core/output.js: the player's streams, whether any output device runs,

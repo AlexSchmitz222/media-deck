@@ -1,5 +1,11 @@
 # Changelog
 
+## Media Deck 0.4.0
+
+- Language selectable in the preferences (Panel → Language): system language, English or
+  German, independent of the system language; the pop-up switches immediately
+- German: "Läuft auf einem anderen Gerät" instead of the longer wording
+
 ## Media Deck 0.3.0
 
 - Home Bar integration: players that offer the `io.github.alexschmitz222.MediaDeck1`

@@ -9,7 +9,6 @@ import Pango from 'gi://Pango';
 import St from 'gi://St';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
-import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {subtitle} from '../core/metadata.js';
 import {KIND, VOLUME_OUTPUT, VOLUME_PLAYER, outputIcon, volumeSliderTarget} from '../core/output.js';
@@ -17,6 +16,7 @@ import {volumeIconName} from '../core/volume.js';
 import {outputVolume, setOutputVolume} from './volume.js';
 import {icon as namedIcon} from './icons.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
+import {_} from '../core/i18n.js';
 
 const TICK_MS = 250;            // redraw interval while the pop-up is open
 const POLLS_EVERY_TICKS = 4;    // ask the player for its real position once per second

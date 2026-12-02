@@ -85,9 +85,12 @@ would delete `extension/` in the repository. Then log out and back in (Wayland).
 
 ## Translations
 
-User-visible text is wrapped in `_('…')`, imported as `gettext` from
-`resource:///org/gnome/shell/extensions/extension.js` (shell) or
-`…/extensions/prefs.js` (preferences). `core/` contains no user-visible text.
+User-visible text is wrapped in `_('…')`, imported from `core/i18n.js` in the shell part and
+the preferences alike. `gnome/language.js` installs the translator for the `language` setting:
+`''` uses GNOME's gettext (system language), any other code reads the extension's own
+`locale/<code>/LC_MESSAGES/media-deck.mo` with `parseMo` – the language of the shell process
+itself must not be changed. Same approach as Framework Port Advisor. Test it with
+`MEDIA_DECK_LANGUAGE=de tools/devshell.sh`.
 
 ```bash
 node tools/i18n.mjs extract   # after changing texts: update po/media-deck.pot and merge into po/*.po

@@ -43,7 +43,7 @@ install it from the release ZIP in [`releases/`](releases/):
 ```bash
 git clone https://github.com/Alexschmitz222/media-deck.git
 cd media-deck
-gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.3.0.shell-extension.zip
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.4.0.shell-extension.zip
 ```
 
 Or download the ZIP from [`releases/`](releases/) on GitHub and run the same
@@ -66,10 +66,13 @@ gnome-extensions disable mprisLabel@moon-0xff.github.com
 
 ## Translations
 
-Media Deck is available in English and German. The interface follows the system language.
+Media Deck is available in English and German. By default it follows the system language;
+under Preferences → Panel → Language you can pick another one independently of the system.
+The pop-up switches immediately, the preferences window when reopened.
 
 To add a language, copy `po/media-deck.pot` to `po/<language>.po` (e.g. `po/fr.po`),
-translate it with Poedit or a text editor and run `tools/build.sh`. `npm test` checks that
+translate it with Poedit or a text editor and run `tools/build.sh`; the language then appears
+in the selection (add its native name to `LANGUAGE_NAMES` in `extension/gnome/language.js`). `npm test` checks that
 every translation is complete.
 
 ## Development

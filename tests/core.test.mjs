@@ -10,6 +10,8 @@ import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollSte
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
 import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
+import {_, catalogTranslator, parseMo, setTranslator} from '../extension/core/i18n.js';
+import {buildMo} from '../tools/i18n.mjs';
 
 const RAW = {
     'xesam:title': 'Map of the Problematique',
@@ -387,4 +389,27 @@ test('declaredOutput: Remote true/false wins, missing interface says nothing', (
 test('describeOutput names the other device when the player reports it', () => {
     assert.deepEqual(describeOutput(OUTPUT_REMOTE, {}, null, 'Wohnzimmer'), {kind: KIND.REMOTE, name: 'Wohnzimmer'});
     assert.deepEqual(describeOutput(OUTPUT_REMOTE, {}, null, ''), {kind: KIND.REMOTE, name: null});
+});
+
+// ---- language selection ----
+
+test('parseMo reads catalogs written by tools/i18n.mjs, and the translator falls back to English', () => {
+    const mo = buildMo({'': 'Content-Type: text/plain; charset=UTF-8\n', 'Volume': 'Lautstärke', 'Play': 'Abspielen'});
+    const catalog = parseMo(new Uint8Array(mo));
+    assert.equal(catalog.get('Volume'), 'Lautstärke');
+    assert.equal(catalog.has(''), false);
+    const translate = catalogTranslator(catalog);
+    assert.equal(translate('Play'), 'Abspielen');
+    assert.equal(translate('Unknown'), 'Unknown');
+});
+
+test('_() uses the installed translator and resets to English', () => {
+    setTranslator(s => `<${s}>`);
+    assert.equal(_('Play'), '<Play>');
+    setTranslator();
+    assert.equal(_('Play'), 'Play');
+});
+
+test('parseMo rejects other files', () => {
+    assert.throws(() => parseMo(new Uint8Array(32)), /not a .mo file/);
 });

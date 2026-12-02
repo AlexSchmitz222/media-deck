@@ -11,12 +11,12 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {buildLabel, sanitizeFilterList} from '../core/label.js';
 import {filterPlayers, isPlaying, nameInList, nextPlayer, pickPlayer} from '../core/selection.js';
 import {OUTPUT_LOCAL, OUTPUT_UNKNOWN, declaredOutput, describeOutput, outputIcon, playbackOutput, showOutputInPanel} from '../core/output.js';
 import {ClickResolver, Throttle, clickAction, scrollStep} from '../core/input.js';
+import {_} from '../core/i18n.js';
 import {activatePlayer, playerIcon} from './app.js';
 import {changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';

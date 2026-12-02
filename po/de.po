@@ -36,7 +36,7 @@ msgstr "Wiedergabe auf: %s"
 
 #: extension/gnome/nowPlaying.js:47
 msgid "Playing on another device"
-msgstr "Wird auf einem anderen Gerät abgespielt"
+msgstr "Läuft auf einem anderen Gerät"
 
 #: extension/gnome/nowPlaying.js:49
 msgid "Playing on the speakers"
@@ -114,155 +114,167 @@ msgstr "%s (anderes Gerät)"
 msgid "System Volume (Global)"
 msgstr "Systemlautstärke (global)"
 
-#: extension/prefs.js:20
+#: extension/prefs.js:24
 msgid "Panel"
 msgstr "Leiste"
 
-#: extension/prefs.js:22
+#: extension/prefs.js:26 extension/prefs.js:29
+msgid "Language"
+msgstr "Sprache"
+
+#: extension/prefs.js:27
+msgid "System language"
+msgstr "Systemsprache"
+
+#: extension/prefs.js:29
+msgid "Applies to the pop-up immediately and to this window when reopened"
+msgstr "Gilt sofort für das Pop-up und für dieses Fenster nach dem erneuten Öffnen"
+
+#: extension/prefs.js:31
 msgid "Icon"
 msgstr "Symbol"
 
-#: extension/prefs.js:23
+#: extension/prefs.js:32
 msgid "Show source icon"
 msgstr "Quellsymbol anzeigen"
 
-#: extension/prefs.js:23
+#: extension/prefs.js:32
 msgid "off"
 msgstr "aus"
 
-#: extension/prefs.js:23 extension/prefs.js:33
+#: extension/prefs.js:32 extension/prefs.js:42
 msgid "left"
 msgstr "links"
 
-#: extension/prefs.js:23 extension/prefs.js:33
+#: extension/prefs.js:32 extension/prefs.js:42
 msgid "right"
 msgstr "rechts"
 
-#: extension/prefs.js:24
+#: extension/prefs.js:33
 msgid "Icon padding"
 msgstr "Symbolabstand"
 
-#: extension/prefs.js:25
+#: extension/prefs.js:34
 msgid "Show audio output"
 msgstr "Audioausgang anzeigen"
 
-#: extension/prefs.js:25
+#: extension/prefs.js:34
 msgid "Icon for headphones, Bluetooth, HDMI or another device; nothing for the built-in speakers"
 msgstr "Symbol für Kopfhörer, Bluetooth, HDMI oder ein anderes Gerät; bei den eingebauten Lautsprechern keins"
 
-#: extension/prefs.js:26
+#: extension/prefs.js:35
 msgid "Use symbolic source icon"
 msgstr "Symbolisches Quellsymbol verwenden"
 
-#: extension/prefs.js:26
+#: extension/prefs.js:35
 msgid "Uses an icon that follows the shell's color scheme"
 msgstr "Verwendet ein Symbol, das dem Farbschema der Shell folgt"
 
-#: extension/prefs.js:27
+#: extension/prefs.js:36
 msgid "Use album art as icon when available"
 msgstr "Albumcover als Symbol verwenden, falls vorhanden"
 
-#: extension/prefs.js:28
+#: extension/prefs.js:37
 msgid "Icon desaturation (in %)"
 msgstr "Symbol-Entsättigung (in %)"
 
-#: extension/prefs.js:28
+#: extension/prefs.js:37
 msgid "0% full color, 100% greyscale"
 msgstr "0 % volle Farbe, 100 % Graustufen"
 
-#: extension/prefs.js:29
+#: extension/prefs.js:38
 msgid "Album art scaling (in %)"
 msgstr "Albumcover-Größe (in %)"
 
-#: extension/prefs.js:30
+#: extension/prefs.js:39
 msgid "Album art corner radius (in %)"
 msgstr "Eckenradius des Albumcovers (in %)"
 
-#: extension/prefs.js:30
+#: extension/prefs.js:39
 msgid "0% for square, ~25% for rounded corners, 100% for circle"
 msgstr "0 % eckig, ~25 % abgerundet, 100 % Kreis"
 
-#: extension/prefs.js:32
+#: extension/prefs.js:41
 msgid "Position"
 msgstr "Position"
 
-#: extension/prefs.js:33
+#: extension/prefs.js:42
 msgid "Extension place"
 msgstr "Bereich in der Leiste"
 
-#: extension/prefs.js:33
+#: extension/prefs.js:42
 msgid "center"
 msgstr "Mitte"
 
-#: extension/prefs.js:34
+#: extension/prefs.js:43
 msgid "Extension index"
 msgstr "Position im Bereich"
 
-#: extension/prefs.js:34
+#: extension/prefs.js:43
 msgid "Set widget location with respect to other adjacent widgets"
 msgstr "Position relativ zu benachbarten Elementen"
 
-#: extension/prefs.js:35
+#: extension/prefs.js:44
 msgid "Left padding"
 msgstr "Abstand links"
 
-#: extension/prefs.js:36
+#: extension/prefs.js:45
 msgid "Right padding"
 msgstr "Abstand rechts"
 
-#: extension/prefs.js:38
+#: extension/prefs.js:47
 msgid "Wrong index at loadup mitigations"
 msgstr "Falsche Position beim Start beheben"
 
-#: extension/prefs.js:39
+#: extension/prefs.js:48
 msgid "Panel reposition at startup (delay in seconds)"
 msgstr "Neu positionieren nach dem Start (Verzögerung in Sekunden)"
 
-#: extension/prefs.js:39
+#: extension/prefs.js:48
 msgid "Increase this value if extension index isn't respected at startup"
 msgstr "Erhöhen, falls die Position beim Start nicht eingehalten wird"
 
-#: extension/prefs.js:40
+#: extension/prefs.js:49
 msgid "Update panel position on every button press"
 msgstr "Position bei jedem Klick aktualisieren"
 
-#: extension/prefs.js:42
+#: extension/prefs.js:51
 msgid "Reset Panel settings"
 msgstr "Leisten-Einstellungen zurücksetzen"
 
-#: extension/prefs.js:49
+#: extension/prefs.js:58
 msgid "Label"
 msgstr "Beschriftung"
 
-#: extension/prefs.js:51 extension/prefs.js:164
+#: extension/prefs.js:60 extension/prefs.js:173
 msgid "Behaviour"
 msgstr "Verhalten"
 
-#: extension/prefs.js:52
+#: extension/prefs.js:61
 msgid "Switch to the most recent source automatically"
 msgstr "Automatisch zur zuletzt aktiven Quelle wechseln"
 
-#: extension/prefs.js:52
+#: extension/prefs.js:61
 msgid "This option can be annoying without the use of filter lists"
 msgstr "Ohne Filterlisten kann diese Option störend sein"
 
-#: extension/prefs.js:53
+#: extension/prefs.js:62
 msgid "Hide when paused"
 msgstr "Bei Pause ausblenden"
 
-#: extension/prefs.js:54
+#: extension/prefs.js:63
 msgid "Hide when paused delay (seconds)"
 msgstr "Verzögerung für das Ausblenden bei Pause (Sekunden)"
 
-#: extension/prefs.js:55
+#: extension/prefs.js:64
 msgid "Refresh rate (milliseconds)"
 msgstr "Aktualisierungsintervall (Millisekunden)"
 
-#: extension/prefs.js:56
+#: extension/prefs.js:65
 msgid "Filter segments containing"
 msgstr "Abschnitte ausfiltern, die Folgendes enthalten"
 
-#: extension/prefs.js:56
+#: extension/prefs.js:65
 msgid ""
 "Separate entries with commas, special characters will be removed.\n"
 "\n"
@@ -274,27 +286,27 @@ msgstr ""
 "Gefiltert werden Texte in runden oder eckigen Klammern\n"
 "sowie alles nach einem Bindestrich am Ende des Feldes."
 
-#: extension/prefs.js:58
+#: extension/prefs.js:67
 msgid "Appearance"
 msgstr "Darstellung"
 
-#: extension/prefs.js:59
+#: extension/prefs.js:68
 msgid "Max string length (each field)"
 msgstr "Maximale Länge (je Feld)"
 
-#: extension/prefs.js:60
+#: extension/prefs.js:69
 msgid "Label Font color"
 msgstr "Schriftfarbe"
 
-#: extension/prefs.js:60
+#: extension/prefs.js:69
 msgid "Default falls back to color defined by user theme"
 msgstr "Standard ist die Farbe des Themas"
 
-#: extension/prefs.js:61
+#: extension/prefs.js:70
 msgid "Button placeholder"
 msgstr "Platzhalter"
 
-#: extension/prefs.js:61
+#: extension/prefs.js:70
 msgid ""
 "The button placeholder is a hint for the user and can be left empty.\n"
 "\n"
@@ -304,79 +316,79 @@ msgstr ""
 "\n"
 "Er erscheint, wenn die Beschriftung leer ist und eine andere Quelle aktiv ist"
 
-#: extension/prefs.js:62
+#: extension/prefs.js:71
 msgid "Divider string (you can use spaces)"
 msgstr "Trennzeichen (Leerzeichen erlaubt)"
 
-#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:66
+#: extension/prefs.js:73 extension/prefs.js:74 extension/prefs.js:75
 msgid "artist"
 msgstr "Interpret"
 
-#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:66
+#: extension/prefs.js:73 extension/prefs.js:74 extension/prefs.js:75
 msgid "album"
 msgstr "Album"
 
-#: extension/prefs.js:64 extension/prefs.js:65 extension/prefs.js:66
+#: extension/prefs.js:73 extension/prefs.js:74 extension/prefs.js:75
 msgid "title"
 msgstr "Titel"
 
-#: extension/prefs.js:65 extension/prefs.js:66 extension/prefs.js:121 extension/prefs.js:157
+#: extension/prefs.js:74 extension/prefs.js:75 extension/prefs.js:130 extension/prefs.js:166
 msgid "none"
 msgstr "keins"
 
-#: extension/prefs.js:67
+#: extension/prefs.js:76
 msgid "Visible fields and order"
 msgstr "Angezeigte Felder und Reihenfolge"
 
-#: extension/prefs.js:69
+#: extension/prefs.js:78
 msgid "Reset Label settings"
 msgstr "Beschriftungs-Einstellungen zurücksetzen"
 
-#: extension/prefs.js:75
+#: extension/prefs.js:84
 msgid "Pop-up"
 msgstr "Pop-up"
 
-#: extension/prefs.js:77
+#: extension/prefs.js:86
 msgid "Now Playing card"
 msgstr "Karte „Aktuelle Wiedergabe“"
 
-#: extension/prefs.js:78
+#: extension/prefs.js:87
 msgid "Card width (pixels)"
 msgstr "Kartenbreite (Pixel)"
 
-#: extension/prefs.js:79
+#: extension/prefs.js:88
 msgid "Show album art"
 msgstr "Albumcover anzeigen"
 
-#: extension/prefs.js:80
+#: extension/prefs.js:89
 msgid "Volume slider"
 msgstr "Lautstärkeregler"
 
-#: extension/prefs.js:80
+#: extension/prefs.js:89
 msgid "always"
 msgstr "immer"
 
-#: extension/prefs.js:80
+#: extension/prefs.js:89
 msgid "other devices only"
 msgstr "nur bei anderem Gerät"
 
-#: extension/prefs.js:80
+#: extension/prefs.js:89
 msgid "Controls the volume where the music comes out: the output of this computer or the other device"
 msgstr "Regelt die Lautstärke dort, wo die Musik herauskommt: am Ausgang dieses Computers oder am anderen Gerät"
 
-#: extension/prefs.js:81
+#: extension/prefs.js:90
 msgid "Show progress bar"
 msgstr "Fortschrittsbalken anzeigen"
 
-#: extension/prefs.js:81
+#: extension/prefs.js:90
 msgid "Hidden automatically for live streams and players that don't report a position"
 msgstr "Wird bei Livestreams und Playern ohne Positionsangabe automatisch ausgeblendet"
 
-#: extension/prefs.js:82
+#: extension/prefs.js:91
 msgid "Hide album when identical to artist or title"
 msgstr "Album ausblenden, wenn es dem Interpreten oder Titel entspricht"
 
-#: extension/prefs.js:82
+#: extension/prefs.js:91
 msgid ""
 "Applies to the panel label and the Now Playing card.\n"
 "\n"
@@ -386,27 +398,27 @@ msgstr ""
 "\n"
 "Nützlich für YouTube und ähnliche Quellen, die oft den Kanalnamen als Album melden, und für Singles, bei denen das Album wie der Titel heißt"
 
-#: extension/prefs.js:84
+#: extension/prefs.js:93
 msgid "Player selection"
 msgstr "Player-Auswahl"
 
-#: extension/prefs.js:85
+#: extension/prefs.js:94
 msgid "Only show player selection with multiple players"
 msgstr "Player-Auswahl nur bei mehreren Playern anzeigen"
 
-#: extension/prefs.js:85
+#: extension/prefs.js:94
 msgid "Hides the player dropdown when only one player is running"
 msgstr "Blendet die Auswahl aus, wenn nur ein Player läuft"
 
-#: extension/prefs.js:87
+#: extension/prefs.js:96
 msgid "Other devices"
 msgstr "Andere Geräte"
 
-#: extension/prefs.js:88
+#: extension/prefs.js:97
 msgid "Detect playback on other devices for"
 msgstr "Wiedergabe auf anderen Geräten erkennen für"
 
-#: extension/prefs.js:88
+#: extension/prefs.js:97
 msgid ""
 "Players that can play on a phone, speaker or TV, e.g. with Spotify Connect. Media Deck then shows a hint and scrolling changes the volume of that device.\n"
 "\n"
@@ -416,167 +428,167 @@ msgstr ""
 "\n"
 "Einträge mit Kommas trennen, leer lassen zum Abschalten."
 
-#: extension/prefs.js:90
+#: extension/prefs.js:99
 msgid "Reset Pop-up settings"
 msgstr "Pop-up-Einstellungen zurücksetzen"
 
-#: extension/prefs.js:96
+#: extension/prefs.js:105
 msgid "Filters"
 msgstr "Filter"
 
-#: extension/prefs.js:98
+#: extension/prefs.js:107
 msgid "List of available MPRIS Sources"
 msgstr "Verfügbare MPRIS-Quellen"
 
-#: extension/prefs.js:99
+#: extension/prefs.js:108
 msgid "Press the button below to update"
 msgstr "Zum Aktualisieren die Schaltfläche unten drücken"
 
-#: extension/prefs.js:103
+#: extension/prefs.js:112
 msgid "Update list of available MPRIS sources"
 msgstr "Liste der MPRIS-Quellen aktualisieren"
 
-#: extension/prefs.js:108
+#: extension/prefs.js:117
 msgid "Filters for MPRIS sources"
 msgstr "Filter für MPRIS-Quellen"
 
-#: extension/prefs.js:109
+#: extension/prefs.js:118
 msgid "Ignore list"
 msgstr "Ignorierliste"
 
-#: extension/prefs.js:109 extension/prefs.js:110 extension/prefs.js:112
+#: extension/prefs.js:118 extension/prefs.js:119 extension/prefs.js:121
 msgid "Separate entries with commas"
 msgstr "Einträge mit Kommas trennen"
 
-#: extension/prefs.js:110
+#: extension/prefs.js:119
 msgid "Allow list"
 msgstr "Erlaubnisliste"
 
-#: extension/prefs.js:111
+#: extension/prefs.js:120
 msgid "Ignore all sources except allowed ones"
 msgstr "Nur erlaubte Quellen verwenden"
 
-#: extension/prefs.js:111
+#: extension/prefs.js:120
 msgid "This option is ignored if the allow list is empty"
 msgstr "Wird ignoriert, wenn die Erlaubnisliste leer ist"
 
-#: extension/prefs.js:112
+#: extension/prefs.js:121
 msgid "Players excluded from using album art"
 msgstr "Player ohne Albumcover als Symbol"
 
-#: extension/prefs.js:114
+#: extension/prefs.js:123
 msgid "Reset Filters settings"
 msgstr "Filter-Einstellungen zurücksetzen"
 
-#: extension/prefs.js:119
+#: extension/prefs.js:128
 msgid "Controls"
 msgstr "Steuerung"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "open menu"
 msgstr "Pop-up öffnen"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "play/pause"
 msgstr "Abspielen/Pause"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "next track"
 msgstr "nächster Titel"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "previous track"
 msgstr "vorheriger Titel"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "next player"
 msgstr "nächster Player"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "open app"
 msgstr "App öffnen"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "volume mute"
 msgstr "stummschalten"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "volume up"
 msgstr "lauter"
 
-#: extension/prefs.js:121
+#: extension/prefs.js:130
 msgid "volume down"
 msgstr "leiser"
 
-#: extension/prefs.js:125
+#: extension/prefs.js:134
 msgid "Custom mouse and scroll actions"
 msgstr "Eigene Maus- und Scroll-Aktionen"
 
-#: extension/prefs.js:125
+#: extension/prefs.js:134
 msgid "Off: left and right click open the pop-up, scrolling does nothing"
 msgstr "Aus: Links- und Rechtsklick öffnen das Pop-up, Scrollen bewirkt nichts"
 
-#: extension/prefs.js:128
+#: extension/prefs.js:137
 msgid "Double Click"
 msgstr "Doppelklick"
 
-#: extension/prefs.js:130
+#: extension/prefs.js:139
 msgid "Enable double clicks"
 msgstr "Doppelklicks aktivieren"
 
-#: extension/prefs.js:131
+#: extension/prefs.js:140
 msgid "Double click time (milliseconds)"
 msgstr "Doppelklick-Zeit (Millisekunden)"
 
-#: extension/prefs.js:133
+#: extension/prefs.js:142
 msgid "Mouse bindings"
 msgstr "Maustasten"
 
-#: extension/prefs.js:138
+#: extension/prefs.js:147
 msgid "Single click"
 msgstr "Einfachklick"
 
-#: extension/prefs.js:143
+#: extension/prefs.js:152
 msgid "Double click"
 msgstr "Doppelklick"
 
-#: extension/prefs.js:149
+#: extension/prefs.js:158
 msgid "Left click"
 msgstr "Linksklick"
 
-#: extension/prefs.js:150
+#: extension/prefs.js:159
 msgid "Middle click"
 msgstr "Mittelklick"
 
-#: extension/prefs.js:151
+#: extension/prefs.js:160
 msgid "Right click"
 msgstr "Rechtsklick"
 
-#: extension/prefs.js:152
+#: extension/prefs.js:161
 msgid "Thumb-tip button"
 msgstr "Daumentaste vorne"
 
-#: extension/prefs.js:153
+#: extension/prefs.js:162
 msgid "Inner-thumb button"
 msgstr "Daumentaste hinten"
 
-#: extension/prefs.js:157
+#: extension/prefs.js:166
 msgid "Scroll up/down"
 msgstr "Scrollen"
 
-#: extension/prefs.js:157
+#: extension/prefs.js:166
 msgid "volume control"
 msgstr "Lautstärke"
 
-#: extension/prefs.js:157
+#: extension/prefs.js:166
 msgid "track change"
 msgstr "Titelwechsel"
 
-#: extension/prefs.js:158
+#: extension/prefs.js:167
 msgid "Scroll Delay (milliseconds)"
 msgstr "Scroll-Verzögerung (Millisekunden)"
 
-#: extension/prefs.js:158
+#: extension/prefs.js:167
 msgid ""
 "Defines the minimum time between consecutive track changes.\n"
 "\n"
@@ -588,22 +600,22 @@ msgstr ""
 "Erhöhen, wenn ein Scrollen mehrere Titel überspringt.\n"
 "Verringern, um schneller hintereinander wechseln zu können."
 
-#: extension/prefs.js:166
+#: extension/prefs.js:175
 msgid "Volume control scheme"
 msgstr "Lautstärkeregelung"
 
-#: extension/prefs.js:166
+#: extension/prefs.js:175
 msgid "application"
 msgstr "Anwendung"
 
-#: extension/prefs.js:166
+#: extension/prefs.js:175
 msgid "global"
 msgstr "global"
 
-#: extension/prefs.js:168
+#: extension/prefs.js:177
 msgid "Reset Controls settings"
 msgstr "Steuerungs-Einstellungen zurücksetzen"
 
-#: extension/prefs.js:365 extension/prefs.js:463 extension/prefs.js:482 extension/prefs.js:519
+#: extension/prefs.js:374 extension/prefs.js:472 extension/prefs.js:491 extension/prefs.js:528
 msgid "Reset to Default"
 msgstr "Auf Standard zurücksetzen"
