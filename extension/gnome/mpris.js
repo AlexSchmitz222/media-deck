@@ -90,6 +90,7 @@ export class MprisPlayer {
         this.windowState = {};   // used by gnome/app.js to toggle the player window
         this.output = 'unknown'; // local / remote / unknown, see core/output.js (set by the indicator)
         this.outputDevice = null;  // {kind, name} for display, see describeOutput()
+        this.outputDeclared = false; // output came from the MediaDeck1 interface
         this.volumeRestore = null;
         this.deck = {remote: null, deviceName: null};   // from the MediaDeck1 interface, if any
         this._volumeSetAt = -Infinity;

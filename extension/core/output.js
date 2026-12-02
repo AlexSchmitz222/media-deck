@@ -99,13 +99,14 @@ export function declaredOutput(deck) {
  * Output shown for a player: {kind, name} or null when unknown.
  * `name` is the device description where it says more than the kind (Bluetooth, USB, HDMI),
  * or for another device the name the player reports (e.g. "Wohnzimmer" from Home Bar).
- * Without new evidence (no own stream, e.g. paused) the previous output is kept.
+ * Without new evidence (no own stream, e.g. paused) the previous output is kept, except a
+ * previous other device once the player is no longer said to play elsewhere.
  */
 export function describeOutput(where, {streams = 0, sink = null} = {}, previous = null, deviceName = null) {
     if (where === OUTPUT_REMOTE)
         return {kind: KIND.REMOTE, name: deviceName || null};
-    if (streams === 0 || !sink)
-        return where === OUTPUT_UNKNOWN && previous?.kind === KIND.REMOTE ? null : previous;
+    if (streams === 0 || !sink)    // no longer elsewhere: a previous other device is stale
+        return previous?.kind === KIND.REMOTE ? null : previous;
     const kind = outputKind(sink);
     const named = [KIND.BLUETOOTH, KIND.USB, KIND.HDMI, KIND.OTHER].includes(kind);
     return {kind, name: named ? sink.description || null : null};

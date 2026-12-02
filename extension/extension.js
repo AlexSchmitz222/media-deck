@@ -33,7 +33,7 @@ export default class MediaDeckExtension extends Extension {
         // the pop-up is built on every opening and texts are produced per refresh
         this._settings.connectObject('changed::language', () => {
             applyLanguage(this, this._settings.get_string('language'));
-            this._indicator?.queueRefresh();
+            this._indicator?.languageChanged();
         }, this);
 
         // development only (tools/devshell.sh): open the pop-up once the player has settled

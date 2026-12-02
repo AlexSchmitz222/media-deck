@@ -350,6 +350,8 @@ test('describeOutput: remote, local with name only where useful, previous kept w
     const previous = {kind: KIND.BLUETOOTH, name: 'WH-1000XM4'};
     assert.equal(describeOutput(OUTPUT_LOCAL, {streams: 0, sink: speakers}, previous), previous);
     assert.equal(describeOutput(OUTPUT_UNKNOWN, {streams: 0}, {kind: KIND.REMOTE, name: null}), null);
+    // declared local again (e.g. Home Bar Remote=false) without a stream yet: drop the other device
+    assert.equal(describeOutput(OUTPUT_LOCAL, {streams: 0}, {kind: KIND.REMOTE, name: 'Wohnzimmer'}), null);
 });
 
 test('showOutputInPanel hides the usual built-in speakers', () => {

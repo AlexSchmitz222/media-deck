@@ -43,7 +43,7 @@ install it from the release ZIP in [`releases/`](releases/):
 ```bash
 git clone https://github.com/Alexschmitz222/media-deck.git
 cd media-deck
-gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.4.0.shell-extension.zip
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.4.1.shell-extension.zip
 ```
 
 Or download the ZIP from [`releases/`](releases/) on GitHub and run the same

@@ -23,8 +23,9 @@ function catalogFile(ext, lang) {
 /** Languages that can be chosen: the source language plus every compiled translation. */
 export function availableLanguages(ext) {
     const translated = [];
+    let children = null;
     try {
-        const children = Gio.File.new_for_path(GLib.build_filenamev([ext.path, 'locale']))
+        children = Gio.File.new_for_path(GLib.build_filenamev([ext.path, 'locale']))
             .enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null);
         for (let info; (info = children.next_file(null));) {
             const lang = info.get_name();
@@ -33,6 +34,8 @@ export function availableLanguages(ext) {
         }
     } catch {
         // no locale folder: only English
+    } finally {
+        children?.close(null);
     }
     return [SOURCE_LANGUAGE, ...translated.sort()];
 }

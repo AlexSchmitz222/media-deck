@@ -26,6 +26,10 @@ fillPreferencesWindow(window){
 	let group = addGroup(page,_('Language'));
 	const languages = {[_('System language')]: ''};
 	availableLanguages(this).forEach(code => { languages[LANGUAGE_NAMES[code] ?? code] = code; });
+	// a stored language that is not shipped (any more) stays visible instead of breaking the selection
+	const storedLanguage = settings.get_string('language');
+	if (!Object.values(languages).includes(storedLanguage))
+		languages[LANGUAGE_NAMES[storedLanguage] ?? storedLanguage] = storedLanguage;
 	addDropDown(settings,group,'language',_('Language'),languages,_('Applies to the pop-up immediately and to this window when reopened'),150);
 
 	group = addGroup(page,_('Icon'));

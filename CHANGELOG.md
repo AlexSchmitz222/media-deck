@@ -1,5 +1,13 @@
 # Changelog
 
+## Media Deck 0.4.1
+
+- A player that stops playing elsewhere (Home Bar sets Remote to false or drops the
+  interface) no longer keeps showing the other device or sending volume there
+- Changing the language while the pop-up is open now rebuilds all of it, including the
+  player selector
+- Preferences: a stored language that is no longer shipped is still shown in the selection
+
 ## Media Deck 0.4.0
 
 - Language selectable in the preferences (Panel → Language): system language, English or

@@ -6,7 +6,7 @@
         "49",
         "50"
     ],
-    "version-name": "0.4.0",
+    "version-name": "0.4.1",
     "url": "https://github.com/Alexschmitz222/media-deck",
     "settings-schema": "org.gnome.shell.extensions.media-deck",
     "gettext-domain": "media-deck"

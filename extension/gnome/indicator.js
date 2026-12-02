@@ -224,6 +224,12 @@ class MediaDeckIndicator extends PanelMenu.Button {
         const now = Date.now();
         for (const player of this._players) {
             const declared = declaredOutput(player.deck);
+            if (!declared && player.outputDeclared) {
+                // the player stopped declaring its output: forget it, guess again below
+                player.output = OUTPUT_UNKNOWN;
+                player.outputDevice = null;
+            }
+            player.outputDeclared = !!declared;
             const audio = localAudio(player);
             if (!audio && !declared)
                 continue;
@@ -422,6 +428,13 @@ class MediaDeckIndicator extends PanelMenu.Button {
             changeVolume(player, 0, this._settings.get_string('volume-control-scheme'));
             break;
         }
+    }
+
+    /** Re-renders texts after a language change; an open pop-up is rebuilt in place. */
+    languageChanged() {
+        if (this.menu.isOpen)
+            this._buildMenu();
+        this.queueRefresh();
     }
 
     // ---- pop-up ----
