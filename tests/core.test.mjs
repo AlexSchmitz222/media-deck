@@ -11,7 +11,6 @@ import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume
 import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 import {_, catalogTranslator, parseMo, setTranslator} from '../extension/core/i18n.js';
-import {buildMo} from '../tools/i18n.mjs';
 
 const RAW = {
     'xesam:title': 'Map of the Problematique',
@@ -395,7 +394,25 @@ test('describeOutput names the other device when the player reports it', () => {
 
 // ---- language selection ----
 
-test('parseMo reads catalogs written by tools/i18n.mjs, and the translator falls back to English', () => {
+// Minimal GNU .mo writer (same layout as tools/i18n.py write_mo): header, key and value tables, strings
+function buildMo(messages) {
+    const pairs = Object.entries(messages).map(([k, v]) => [Buffer.from(k), Buffer.from(v)]).sort((a, b) => Buffer.compare(a[0], b[0]));
+    const n = pairs.length, keysAt = 28, valuesAt = keysAt + n * 8;
+    let offset = valuesAt + n * 8;
+    const table = [], blobs = [];
+    for (const index of [0, 1]) {
+        for (const pair of pairs) {
+            table.push(pair[index].length, offset);
+            blobs.push(pair[index], Buffer.alloc(1));
+            offset += pair[index].length + 1;
+        }
+    }
+    const head = Buffer.alloc(valuesAt + n * 8);
+    [0x950412de, 0, n, keysAt, valuesAt, 0, 0, ...table].forEach((v, i) => head.writeUInt32LE(v, i * 4));
+    return Buffer.concat([head, ...blobs]);
+}
+
+test('parseMo reads GNU .mo catalogs, and the translator falls back to English', () => {
     const mo = buildMo({'': 'Content-Type: text/plain; charset=UTF-8\n', 'Volume': 'Lautstärke', 'Play': 'Abspielen'});
     const catalog = parseMo(new Uint8Array(mo));
     assert.equal(catalog.get('Volume'), 'Lautstärke');

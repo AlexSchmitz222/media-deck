@@ -7,7 +7,8 @@
 | `extension/core/` | Label text, metadata helpers, player selection, progress/time, click & scroll handling, volume math | **No** – plain JavaScript, tested with node |
 | `extension/gnome/` | MPRIS over Gio D-Bus (`mpris.js`), panel button (`indicator.js`), pop-up card (`nowPlaying.js`), app icon & window activation (`app.js`), volume/OSD (`volume.js`) | Yes |
 | `extension/extension.js` | Wires watcher and indicator together in `enable()` / `disable()` | Yes |
-| `extension/prefs.js` | Preferences window (GTK/Adwaita) | Yes |
+| `extension/prefs.js` | Entry point of the preferences window | Yes |
+| `extension/gnome/prefsUi.js` | Content of the preferences window (`buildPreferences(window, settings, ext)`), smoke-tested by `tests/gnome/prefs_smoke.js` | Yes |
 
 Rule of thumb: if a piece of code decides *what* to show or do, it belongs in `core/`.
 If it talks to D-Bus, GSettings, St/Clutter or the window manager, it belongs in `gnome/`.
@@ -16,15 +17,15 @@ Platform services (timers, clocks) are injected into core classes, see `ClickRes
 ## Workflow
 
 ```bash
-tools/install.sh     # development: symlink extension/ into the extensions directory (see Releases)
-npm test             # core tests
+tools/build.sh       # compile schema and translations for a symlinked dev install (see README)
+tools/build.sh test  # all tests: node, lint, conventions, translations, gjs smoke test
 ```
 
 - **CSS changes** (`stylesheet.css`) apply after turning the extension off and on:
   `gnome-extensions disable media-deck@alexschmitz222.github.io && gnome-extensions enable media-deck@alexschmitz222.github.io`
 - **JavaScript changes** need a new GNOME Shell: log out and back in, or test in a
   separate shell (`dbus-run-session gnome-shell --devkit --wayland`, package `mutter-dev-bin`).
-- **Preferences** (`prefs.js`) are reloaded every time the window opens.
+- **Preferences** (`gnome/prefsUi.js`) are reloaded every time the window opens.
 
 Logs: `journalctl --user -b -o cat | grep -iA5 "media deck\|media-deck"`
 
@@ -70,35 +71,39 @@ Test it with `FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh`.
 
 ## Releases
 
-1. Raise `version-name` in `extension/metadata.json` and add a `CHANGELOG.md` entry.
-2. `tools/build.sh release` writes `releases/<uuid>-v<version>.shell-extension.zip`
-   (it refuses to overwrite an existing release).
-3. Install it instead of the development symlink and commit the ZIP:
+1. Raise `version-name` in `extension/metadata.json` (SemVer) and add a
+   `## [<version>] - <date>` section plus its link to `CHANGELOG.md`.
+2. `tools/build.sh release` runs all tests and writes
+   `releases/<uuid>-v<version>.shell-extension.zip` (it never overwrites an existing release).
+3. Commit as `Release <version>`, tag `v<version>`, then `tools/build.sh install`
+   (it removes a development symlink without following it) and log out and back in (Wayland).
 
-```bash
-rm ~/.local/share/gnome-shell/extensions/media-deck@alexschmitz222.github.io   # only if it is the dev symlink
-gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v<version>.shell-extension.zip
-```
-
-Remove the symlink with `rm` first – never let `install --force` work through it, it
-would delete `extension/` in the repository. Then log out and back in (Wayland).
+`tools/build.sh`, `tools/i18n.py`, `tools/check_conventions.py`, `eslint.config.js`,
+`.gitignore` and `tests/gnome/prefs_smoke.js` are shared with the author's other
+extensions (template: framework-port-advisor). Change them there and sync with
+`python3 ../framework-port-advisor/tools/check_conventions.py --sync .`; only the hook block
+of `build.sh`, the `EXPECTED` line of the smoke test and the license line stay per project.
+`tools/migrate-settings.sh` stays a manual one-time step, not an install hook: run on every
+install it would overwrite Media Deck's settings with the old Mpris Label values.
 
 ## Translations
 
 User-visible text is wrapped in `_('…')`, imported from `core/i18n.js` in the shell part and
 the preferences alike. `gnome/language.js` installs the translator for the `language` setting:
 `''` uses GNOME's gettext (system language), any other code reads the extension's own
-`locale/<code>/LC_MESSAGES/media-deck.mo` with `parseMo` – the language of the shell process
+`locale/<code>/LC_MESSAGES/media-deck@alexschmitz222.github.io.mo` (the gettext domain is the UUID) with `parseMo` – the language of the shell process
 itself must not be changed. Same approach as Framework Port Advisor. Test it with
 `MEDIA_DECK_LANGUAGE=de tools/devshell.sh`.
 
 ```bash
-node tools/i18n.mjs extract   # after changing texts: update po/media-deck.pot and merge into po/*.po
-node tools/i18n.mjs compile   # po/*.po -> extension/locale/ (also done by tools/build.sh)
+python3 tools/i18n.py update    # after changing texts: update the .pot and merge it into po/*.po
+python3 tools/i18n.py check     # every translation complete (part of tools/build.sh test)
+python3 tools/i18n.py compile   # po/*.po -> extension/locale/ (also done by tools/build.sh)
 ```
 
-The tool needs no GNU gettext; the files are standard PO/MO. `npm test` fails when the
-template is out of date or a translation is incomplete. `extension/locale/` is generated
+The tool needs no GNU gettext; the files are standard PO/MO. Texts must be single-quoted
+inside `_()` to be extracted. `tests/translations.test.mjs` checks that translations keep
+their `%s` placeholders. `extension/locale/` is generated
 and not committed.
 
 ## Rules

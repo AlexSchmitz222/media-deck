@@ -1,6 +1,8 @@
-node_modules/
-build/
+dist/
+*.zip
+!releases/*.zip
 extension/schemas/gschemas.compiled
 extension/locale/
-# release zips are committed (tools/build.sh release)
-!releases/*.zip
+node_modules/
+__pycache__/
+*.py[cod]

@@ -1,34 +1,34 @@
-# Media Deck translations.
-# This file is distributed under the same license as Media Deck (GPL-3.0-or-later).
-#
+# Translation template for media-deck@alexschmitz222.github.io.
+# This file is distributed under the same license as the media-deck package.
 msgid ""
 msgstr ""
-"Project-Id-Version: media-deck\n"
-"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/gnome/indicator.js:469
+#: extension/gnome/indicator.js:482
 msgid "None"
 msgstr ""
 
-#: extension/gnome/indicator.js:471
+#: extension/gnome/indicator.js:484
+#, c-format
 msgid "Automatic · %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:471
+#: extension/gnome/indicator.js:484
+#, c-format
 msgid "Player: %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:497
+#: extension/gnome/indicator.js:510
 msgid "Switch Automatically"
 msgstr ""
 
-#: extension/gnome/indicator.js:508 extension/gnome/nowPlaying.js:209
+#: extension/gnome/indicator.js:521 extension/gnome/nowPlaying.js:209
 msgid "Settings"
 msgstr ""
 
 #: extension/gnome/nowPlaying.js:47
+#, c-format
 msgid "Playing on: %s"
 msgstr ""
 
@@ -45,6 +45,7 @@ msgid "Playing on headphones"
 msgstr ""
 
 #: extension/gnome/nowPlaying.js:53
+#, c-format
 msgid "Playing on %s (Bluetooth)"
 msgstr ""
 
@@ -53,6 +54,7 @@ msgid "Playing via Bluetooth"
 msgstr ""
 
 #: extension/gnome/nowPlaying.js:55
+#, c-format
 msgid "Playing on %s"
 msgstr ""
 
@@ -104,499 +106,488 @@ msgstr ""
 msgid "Volume"
 msgstr ""
 
+#: extension/gnome/prefsUi.js:22
+msgid "Panel"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:24 extension/gnome/prefsUi.js:31
+msgid "Language"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:25
+msgid "System language"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:31
+msgid "Applies to the pop-up immediately and to this window when reopened"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:33
+msgid "Icon"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:34
+msgid "Show source icon"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:34
+msgid "off"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:34 extension/gnome/prefsUi.js:44
+msgid "left"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:34 extension/gnome/prefsUi.js:44
+msgid "right"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:35
+msgid "Icon padding"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:36
+msgid "Show audio output"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:36
+msgid "Icon for headphones, Bluetooth, HDMI or another device; nothing for the built-in speakers"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:37
+msgid "Use symbolic source icon"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:37
+msgid "Uses an icon that follows the shell's color scheme"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:38
+msgid "Use album art as icon when available"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:39
+#, c-format
+msgid "Icon desaturation (in %)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:39
+#, c-format
+msgid "0% full color, 100% greyscale"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:40
+#, c-format
+msgid "Album art scaling (in %)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:41
+#, c-format
+msgid "Album art corner radius (in %)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:41
+#, c-format
+msgid "0% for square, ~25% for rounded corners, 100% for circle"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:43
+msgid "Position"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:44
+msgid "Extension place"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:44
+msgid "center"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:45
+msgid "Extension index"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:45
+msgid "Set widget location with respect to other adjacent widgets"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:46
+msgid "Left padding"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:47
+msgid "Right padding"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:49
+msgid "Wrong index at loadup mitigations"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:50
+msgid "Panel reposition at startup (delay in seconds)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:50
+msgid "Increase this value if extension index isn't respected at startup"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:51
+msgid "Update panel position on every button press"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:53
+msgid "Reset Panel settings"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:60
+msgid "Label"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:62 extension/gnome/prefsUi.js:175
+msgid "Behaviour"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:63
+msgid "Switch to the most recent source automatically"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:63
+msgid "This option can be annoying without the use of filter lists"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:64
+msgid "Hide when paused"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:65
+msgid "Hide when paused delay (seconds)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:66
+msgid "Refresh rate (milliseconds)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:67
+msgid "Filter segments containing"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:67
+msgid "Separate entries with commas, special characters will be removed.\n\nFiltered segments are text in parentheses or square brackets,\nor everything after a hyphen at the end of the field."
+msgstr ""
+
+#: extension/gnome/prefsUi.js:69
+msgid "Appearance"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:70
+msgid "Max string length (each field)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:71
+msgid "Label Font color"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:71
+msgid "Default falls back to color defined by user theme"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:72
+msgid "Button placeholder"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:72
+msgid "The button placeholder is a hint for the user and can be left empty.\n\nIt appears when the label is empty and another available source is active"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:73
+msgid "Divider string (you can use spaces)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:75 extension/gnome/prefsUi.js:76 extension/gnome/prefsUi.js:77
+msgid "artist"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:75 extension/gnome/prefsUi.js:76 extension/gnome/prefsUi.js:77
+msgid "album"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:75 extension/gnome/prefsUi.js:76 extension/gnome/prefsUi.js:77
+msgid "title"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:76 extension/gnome/prefsUi.js:77 extension/gnome/prefsUi.js:132 extension/gnome/prefsUi.js:168
+msgid "none"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:78
+msgid "Visible fields and order"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:80
+msgid "Reset Label settings"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:86
+msgid "Pop-up"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:88
+msgid "Now Playing card"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:89
+msgid "Card width (pixels)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:90
+msgid "Show album art"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:91
+msgid "Volume slider"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:91
+msgid "always"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:91
+msgid "other devices only"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:91
+msgid "Controls the volume where the music comes out: the output of this computer or the other device"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:92
+msgid "Show progress bar"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:92
+msgid "Hidden automatically for live streams and players that don't report a position"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:93
+msgid "Hide album when identical to artist or title"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:93
+msgid "Applies to the panel label and the Now Playing card.\n\nUseful for YouTube and similar sources, which often report the channel name as the album, and for singles, where the album is named after the track"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:95
+msgid "Player selection"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:96
+msgid "Only show player selection with multiple players"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:96
+msgid "Hides the player dropdown when only one player is running"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:98
+msgid "Other devices"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:99
+msgid "Detect playback on other devices for"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:99
+msgid "Players that can play on a phone, speaker or TV, e.g. with Spotify Connect. Media Deck then shows a hint and scrolling changes the volume of that device.\n\nSeparate entries with commas, leave empty to turn off."
+msgstr ""
+
+#: extension/gnome/prefsUi.js:101
+msgid "Reset Pop-up settings"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:107
+msgid "Filters"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:109
+msgid "List of available MPRIS Sources"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:110
+msgid "Press the button below to update"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:114
+msgid "Update list of available MPRIS sources"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:119
+msgid "Filters for MPRIS sources"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:120
+msgid "Ignore list"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:120 extension/gnome/prefsUi.js:121 extension/gnome/prefsUi.js:123
+msgid "Separate entries with commas"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:121
+msgid "Allow list"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:122
+msgid "Ignore all sources except allowed ones"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:122
+msgid "This option is ignored if the allow list is empty"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:123
+msgid "Players excluded from using album art"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:125
+msgid "Reset Filters settings"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:130
+msgid "Controls"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "open menu"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "play/pause"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "next track"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "previous track"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "next player"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "open app"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "volume mute"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "volume up"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:132
+msgid "volume down"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:136
+msgid "Custom mouse and scroll actions"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:136
+msgid "Off: left and right click open the pop-up, scrolling does nothing"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:139
+msgid "Double Click"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:141
+msgid "Enable double clicks"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:142
+msgid "Double click time (milliseconds)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:144
+msgid "Mouse bindings"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:149
+msgid "Single click"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:154
+msgid "Double click"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:160
+msgid "Left click"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:161
+msgid "Middle click"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:162
+msgid "Right click"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:163
+msgid "Thumb-tip button"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:164
+msgid "Inner-thumb button"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:168
+msgid "Scroll up/down"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:168
+msgid "volume control"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:168
+msgid "track change"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:169
+msgid "Scroll Delay (milliseconds)"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:169
+msgid "Defines the minimum time between consecutive track changes.\n\nIncrease the value if scrolls are found to generate multiple skips.\nDecrease value to allow faster consecutive skips."
+msgstr ""
+
+#: extension/gnome/prefsUi.js:177
+msgid "Volume control scheme"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:177
+msgid "application"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:177
+msgid "global"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:179
+msgid "Reset Controls settings"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:376 extension/gnome/prefsUi.js:474 extension/gnome/prefsUi.js:493 extension/gnome/prefsUi.js:530
+msgid "Reset to Default"
+msgstr ""
+
 #: extension/gnome/volume.js:86
+#, c-format
 msgid "%s (other device)"
 msgstr ""
 
 #: extension/gnome/volume.js:103
 msgid "System Volume (Global)"
-msgstr ""
-
-#: extension/prefs.js:24
-msgid "Panel"
-msgstr ""
-
-#: extension/prefs.js:26 extension/prefs.js:29
-msgid "Language"
-msgstr ""
-
-#: extension/prefs.js:27
-msgid "System language"
-msgstr ""
-
-#: extension/prefs.js:29
-msgid "Applies to the pop-up immediately and to this window when reopened"
-msgstr ""
-
-#: extension/prefs.js:31
-msgid "Icon"
-msgstr ""
-
-#: extension/prefs.js:32
-msgid "Show source icon"
-msgstr ""
-
-#: extension/prefs.js:32
-msgid "off"
-msgstr ""
-
-#: extension/prefs.js:32 extension/prefs.js:42
-msgid "left"
-msgstr ""
-
-#: extension/prefs.js:32 extension/prefs.js:42
-msgid "right"
-msgstr ""
-
-#: extension/prefs.js:33
-msgid "Icon padding"
-msgstr ""
-
-#: extension/prefs.js:34
-msgid "Show audio output"
-msgstr ""
-
-#: extension/prefs.js:34
-msgid "Icon for headphones, Bluetooth, HDMI or another device; nothing for the built-in speakers"
-msgstr ""
-
-#: extension/prefs.js:35
-msgid "Use symbolic source icon"
-msgstr ""
-
-#: extension/prefs.js:35
-msgid "Uses an icon that follows the shell's color scheme"
-msgstr ""
-
-#: extension/prefs.js:36
-msgid "Use album art as icon when available"
-msgstr ""
-
-#: extension/prefs.js:37
-msgid "Icon desaturation (in %)"
-msgstr ""
-
-#: extension/prefs.js:37
-msgid "0% full color, 100% greyscale"
-msgstr ""
-
-#: extension/prefs.js:38
-msgid "Album art scaling (in %)"
-msgstr ""
-
-#: extension/prefs.js:39
-msgid "Album art corner radius (in %)"
-msgstr ""
-
-#: extension/prefs.js:39
-msgid "0% for square, ~25% for rounded corners, 100% for circle"
-msgstr ""
-
-#: extension/prefs.js:41
-msgid "Position"
-msgstr ""
-
-#: extension/prefs.js:42
-msgid "Extension place"
-msgstr ""
-
-#: extension/prefs.js:42
-msgid "center"
-msgstr ""
-
-#: extension/prefs.js:43
-msgid "Extension index"
-msgstr ""
-
-#: extension/prefs.js:43
-msgid "Set widget location with respect to other adjacent widgets"
-msgstr ""
-
-#: extension/prefs.js:44
-msgid "Left padding"
-msgstr ""
-
-#: extension/prefs.js:45
-msgid "Right padding"
-msgstr ""
-
-#: extension/prefs.js:47
-msgid "Wrong index at loadup mitigations"
-msgstr ""
-
-#: extension/prefs.js:48
-msgid "Panel reposition at startup (delay in seconds)"
-msgstr ""
-
-#: extension/prefs.js:48
-msgid "Increase this value if extension index isn't respected at startup"
-msgstr ""
-
-#: extension/prefs.js:49
-msgid "Update panel position on every button press"
-msgstr ""
-
-#: extension/prefs.js:51
-msgid "Reset Panel settings"
-msgstr ""
-
-#: extension/prefs.js:58
-msgid "Label"
-msgstr ""
-
-#: extension/prefs.js:60 extension/prefs.js:173
-msgid "Behaviour"
-msgstr ""
-
-#: extension/prefs.js:61
-msgid "Switch to the most recent source automatically"
-msgstr ""
-
-#: extension/prefs.js:61
-msgid "This option can be annoying without the use of filter lists"
-msgstr ""
-
-#: extension/prefs.js:62
-msgid "Hide when paused"
-msgstr ""
-
-#: extension/prefs.js:63
-msgid "Hide when paused delay (seconds)"
-msgstr ""
-
-#: extension/prefs.js:64
-msgid "Refresh rate (milliseconds)"
-msgstr ""
-
-#: extension/prefs.js:65
-msgid "Filter segments containing"
-msgstr ""
-
-#: extension/prefs.js:65
-msgid ""
-"Separate entries with commas, special characters will be removed.\n"
-"\n"
-"Filtered segments are text in parentheses or square brackets,\n"
-"or everything after a hyphen at the end of the field."
-msgstr ""
-
-#: extension/prefs.js:67
-msgid "Appearance"
-msgstr ""
-
-#: extension/prefs.js:68
-msgid "Max string length (each field)"
-msgstr ""
-
-#: extension/prefs.js:69
-msgid "Label Font color"
-msgstr ""
-
-#: extension/prefs.js:69
-msgid "Default falls back to color defined by user theme"
-msgstr ""
-
-#: extension/prefs.js:70
-msgid "Button placeholder"
-msgstr ""
-
-#: extension/prefs.js:70
-msgid ""
-"The button placeholder is a hint for the user and can be left empty.\n"
-"\n"
-"It appears when the label is empty and another available source is active"
-msgstr ""
-
-#: extension/prefs.js:71
-msgid "Divider string (you can use spaces)"
-msgstr ""
-
-#: extension/prefs.js:73 extension/prefs.js:74 extension/prefs.js:75
-msgid "artist"
-msgstr ""
-
-#: extension/prefs.js:73 extension/prefs.js:74 extension/prefs.js:75
-msgid "album"
-msgstr ""
-
-#: extension/prefs.js:73 extension/prefs.js:74 extension/prefs.js:75
-msgid "title"
-msgstr ""
-
-#: extension/prefs.js:74 extension/prefs.js:75 extension/prefs.js:130 extension/prefs.js:166
-msgid "none"
-msgstr ""
-
-#: extension/prefs.js:76
-msgid "Visible fields and order"
-msgstr ""
-
-#: extension/prefs.js:78
-msgid "Reset Label settings"
-msgstr ""
-
-#: extension/prefs.js:84
-msgid "Pop-up"
-msgstr ""
-
-#: extension/prefs.js:86
-msgid "Now Playing card"
-msgstr ""
-
-#: extension/prefs.js:87
-msgid "Card width (pixels)"
-msgstr ""
-
-#: extension/prefs.js:88
-msgid "Show album art"
-msgstr ""
-
-#: extension/prefs.js:89
-msgid "Volume slider"
-msgstr ""
-
-#: extension/prefs.js:89
-msgid "always"
-msgstr ""
-
-#: extension/prefs.js:89
-msgid "other devices only"
-msgstr ""
-
-#: extension/prefs.js:89
-msgid "Controls the volume where the music comes out: the output of this computer or the other device"
-msgstr ""
-
-#: extension/prefs.js:90
-msgid "Show progress bar"
-msgstr ""
-
-#: extension/prefs.js:90
-msgid "Hidden automatically for live streams and players that don't report a position"
-msgstr ""
-
-#: extension/prefs.js:91
-msgid "Hide album when identical to artist or title"
-msgstr ""
-
-#: extension/prefs.js:91
-msgid ""
-"Applies to the panel label and the Now Playing card.\n"
-"\n"
-"Useful for YouTube and similar sources, which often report the channel name as the album, and for singles, where the album is named after the track"
-msgstr ""
-
-#: extension/prefs.js:93
-msgid "Player selection"
-msgstr ""
-
-#: extension/prefs.js:94
-msgid "Only show player selection with multiple players"
-msgstr ""
-
-#: extension/prefs.js:94
-msgid "Hides the player dropdown when only one player is running"
-msgstr ""
-
-#: extension/prefs.js:96
-msgid "Other devices"
-msgstr ""
-
-#: extension/prefs.js:97
-msgid "Detect playback on other devices for"
-msgstr ""
-
-#: extension/prefs.js:97
-msgid ""
-"Players that can play on a phone, speaker or TV, e.g. with Spotify Connect. Media Deck then shows a hint and scrolling changes the volume of that device.\n"
-"\n"
-"Separate entries with commas, leave empty to turn off."
-msgstr ""
-
-#: extension/prefs.js:99
-msgid "Reset Pop-up settings"
-msgstr ""
-
-#: extension/prefs.js:105
-msgid "Filters"
-msgstr ""
-
-#: extension/prefs.js:107
-msgid "List of available MPRIS Sources"
-msgstr ""
-
-#: extension/prefs.js:108
-msgid "Press the button below to update"
-msgstr ""
-
-#: extension/prefs.js:112
-msgid "Update list of available MPRIS sources"
-msgstr ""
-
-#: extension/prefs.js:117
-msgid "Filters for MPRIS sources"
-msgstr ""
-
-#: extension/prefs.js:118
-msgid "Ignore list"
-msgstr ""
-
-#: extension/prefs.js:118 extension/prefs.js:119 extension/prefs.js:121
-msgid "Separate entries with commas"
-msgstr ""
-
-#: extension/prefs.js:119
-msgid "Allow list"
-msgstr ""
-
-#: extension/prefs.js:120
-msgid "Ignore all sources except allowed ones"
-msgstr ""
-
-#: extension/prefs.js:120
-msgid "This option is ignored if the allow list is empty"
-msgstr ""
-
-#: extension/prefs.js:121
-msgid "Players excluded from using album art"
-msgstr ""
-
-#: extension/prefs.js:123
-msgid "Reset Filters settings"
-msgstr ""
-
-#: extension/prefs.js:128
-msgid "Controls"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "open menu"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "play/pause"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "next track"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "previous track"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "next player"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "open app"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "volume mute"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "volume up"
-msgstr ""
-
-#: extension/prefs.js:130
-msgid "volume down"
-msgstr ""
-
-#: extension/prefs.js:134
-msgid "Custom mouse and scroll actions"
-msgstr ""
-
-#: extension/prefs.js:134
-msgid "Off: left and right click open the pop-up, scrolling does nothing"
-msgstr ""
-
-#: extension/prefs.js:137
-msgid "Double Click"
-msgstr ""
-
-#: extension/prefs.js:139
-msgid "Enable double clicks"
-msgstr ""
-
-#: extension/prefs.js:140
-msgid "Double click time (milliseconds)"
-msgstr ""
-
-#: extension/prefs.js:142
-msgid "Mouse bindings"
-msgstr ""
-
-#: extension/prefs.js:147
-msgid "Single click"
-msgstr ""
-
-#: extension/prefs.js:152
-msgid "Double click"
-msgstr ""
-
-#: extension/prefs.js:158
-msgid "Left click"
-msgstr ""
-
-#: extension/prefs.js:159
-msgid "Middle click"
-msgstr ""
-
-#: extension/prefs.js:160
-msgid "Right click"
-msgstr ""
-
-#: extension/prefs.js:161
-msgid "Thumb-tip button"
-msgstr ""
-
-#: extension/prefs.js:162
-msgid "Inner-thumb button"
-msgstr ""
-
-#: extension/prefs.js:166
-msgid "Scroll up/down"
-msgstr ""
-
-#: extension/prefs.js:166
-msgid "volume control"
-msgstr ""
-
-#: extension/prefs.js:166
-msgid "track change"
-msgstr ""
-
-#: extension/prefs.js:167
-msgid "Scroll Delay (milliseconds)"
-msgstr ""
-
-#: extension/prefs.js:167
-msgid ""
-"Defines the minimum time between consecutive track changes.\n"
-"\n"
-"Increase the value if scrolls are found to generate multiple skips.\n"
-"Decrease value to allow faster consecutive skips."
-msgstr ""
-
-#: extension/prefs.js:175
-msgid "Volume control scheme"
-msgstr ""
-
-#: extension/prefs.js:175
-msgid "application"
-msgstr ""
-
-#: extension/prefs.js:175
-msgid "global"
-msgstr ""
-
-#: extension/prefs.js:177
-msgid "Reset Controls settings"
-msgstr ""
-
-#: extension/prefs.js:374 extension/prefs.js:472 extension/prefs.js:491 extension/prefs.js:528
-msgid "Reset to Default"
 msgstr ""

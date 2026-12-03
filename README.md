@@ -18,7 +18,7 @@ by Moon-0xff and contributors.
 - Seekable progress bar with elapsed and remaining time (hidden for live streams)
 - Where the music comes out: speakers, headphones, Bluetooth, HDMI, USB or another
   device (e.g. Spotify Connect to a Sonos speaker) – also as an icon in the panel
-- Speakers from [Home Bar](https://github.com/alexschmitz222/home-bar) (Music Assistant)
+- Speakers from [Home Bar](https://github.com/AlexSchmitz222/home-bar) (Music Assistant)
   appear as players with their room or device name
 - Volume slider for exactly that output, including the other device
 - Player selection as a dropdown, shown only when more than one player is running
@@ -37,23 +37,32 @@ by Moon-0xff and contributors.
 
 ## Installation
 
-Requires GNOME Shell 49 or 50. Media Deck is not published on extensions.gnome.org;
-install it from the release ZIP in [`releases/`](releases/):
+Requires GNOME Shell 50. Media Deck is not published on extensions.gnome.org.
+
+### From a release ZIP
+
+Download the newest ZIP from [`releases/`](releases/) (or clone the repository) and run:
 
 ```bash
-git clone https://github.com/Alexschmitz222/media-deck.git
-cd media-deck
-gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.4.1.shell-extension.zip
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.4.2.shell-extension.zip
 ```
-
-Or download the ZIP from [`releases/`](releases/) on GitHub and run the same
-`gnome-extensions install --force <zip>` on it.
 
 Log out and back in (on Wayland GNOME Shell cannot be restarted in place), then:
 
 ```bash
 gnome-extensions enable media-deck@alexschmitz222.github.io
 ```
+
+### From source
+
+```bash
+git clone https://github.com/AlexSchmitz222/media-deck.git
+cd media-deck
+npm install            # once, for the linter used by the tests
+tools/build.sh install # test, pack into dist/ and install for this user
+```
+
+Then log out and back in and enable it as above.
 
 ### Coming from Mpris Label
 
@@ -64,36 +73,70 @@ tools/migrate-settings.sh
 gnome-extensions disable mprisLabel@moon-0xff.github.com
 ```
 
-## Translations
+## Usage
+
+- Left or right click on the label opens the Now Playing pop-up; the gear in the pop-up
+  opens the preferences.
+- With several players, choose one in the pop-up's dropdown or let Media Deck switch to
+  the most recently started one.
+- Mouse and scroll actions are off by default; turn them on under Preferences → Controls.
+- Players that can play elsewhere (Spotify Connect) are listed under Preferences → Pop-up →
+  Other devices.
+
+## Data and privacy
+
+Media Deck works only locally. It reads the MPRIS players on the session bus and the audio
+streams of this computer (to tell where the music comes out). It sends nothing over the
+network and stores nothing besides its settings.
+
+## Known limitations
+
+- Playback on another device (e.g. Spotify Connect) is guessed from the missing local audio
+  stream; the name of that device is unknown unless the player reports it (Home Bar does).
+- The volume of another device goes through the player's MPRIS volume; some receivers
+  ignore it (seen with Spotify on a TV, while Sonos speakers follow it).
+- Tested on GNOME Shell 50 only.
+
+## Translating
 
 Media Deck is available in English and German. By default it follows the system language;
 under Preferences → Panel → Language you can pick another one independently of the system.
 The pop-up switches immediately, the preferences window when reopened.
 
-To add a language, copy `po/media-deck.pot` to `po/<language>.po` (e.g. `po/fr.po`),
-translate it with Poedit or a text editor and run `tools/build.sh`; the language then appears
-in the selection (add its native name to `LANGUAGE_NAMES` in `extension/gnome/language.js`). `npm test` checks that
-every translation is complete.
+To add a language, copy `po/media-deck@alexschmitz222.github.io.pot` to `po/<language>.po`
+(e.g. `po/fr.po`), translate it with Poedit or a text editor, add its native name to
+`LANGUAGE_NAMES` in `extension/gnome/language.js` and run `tools/build.sh`; the language then
+appears in the selection. `tools/build.sh test` checks that every translation is complete.
 
 ## Development
 
 ```
 extension/
   core/      desktop-independent logic, plain ES modules (no GNOME imports)
-  gnome/     GNOME adapters: MPRIS over Gio D-Bus, panel button, pop-up, volume
-  extension.js, prefs.js, schemas/, stylesheet.css
-tests/       node tests for core/
+  gnome/     GNOME adapters: MPRIS over Gio D-Bus, panel button, pop-up, volume, preferences
+  extension.js, prefs.js, schemas/, icons/, stylesheet.css
+tests/       node tests for core/ and translations; tests/gnome/ gjs smoke test of the preferences
 po/          translations (gettext)
-tools/       build, install, translations, settings migration
+tools/       build, translations, conventions check, test shell, settings migration
 ```
 
 ```bash
-npm test               # node --test tests/
-npm run lint           # needs `npm install` once
-tools/build.sh pack    # build/<uuid>.shell-extension.zip
-tools/build.sh release # releases/<uuid>-v<version>.shell-extension.zip (bump version-name first)
-tools/install.sh       # development only: symlink extension/ instead of installing the ZIP
+tools/build.sh          # compile schema and translations in place (for a dev symlink)
+tools/build.sh test     # node tests, lint, conventions, translations, gjs smoke test
+tools/build.sh pack     # dist/<uuid>.shell-extension.zip
+tools/build.sh install  # test, pack and install for this user
+tools/build.sh release  # releases/<uuid>-v<version>.shell-extension.zip (bump version-name first)
 ```
+
+For development a symlink instead of the installed copy picks up changes at the next login:
+
+```bash
+tools/build.sh
+rm -rf ~/.local/share/gnome-shell/extensions/media-deck@alexschmitz222.github.io
+ln -s "$PWD/extension" ~/.local/share/gnome-shell/extensions/media-deck@alexschmitz222.github.io
+```
+
+`tools/build.sh install` replaces such a symlink with the packed version again.
 
 The core only works with plain data (unpacked MPRIS metadata, player objects with
 `identity`, `playbackStatus`, `statusTimestamp`) and injected timers, so another
