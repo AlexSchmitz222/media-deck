@@ -68,10 +68,9 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
      * @param {object} params
      * @param {Function} params.getPlayer       returns the current MprisPlayer (or null)
      * @param {Function} params.onActivatePlayer
-     * @param {Function} params.onOpenSettings
      * @param {Gio.Settings} params.settings
      */
-    constructor({getPlayer, onActivatePlayer, onOpenSettings, settings}) {
+    constructor({getPlayer, onActivatePlayer, settings}) {
         super({reactive: false, can_focus: false, style_class: 'media-deck-item'});
         this._getPlayer = getPlayer;
         this._settings = settings;
@@ -230,9 +229,6 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         right.add_child(this._volumeBox);
         card.add_child(right);
 
-        const [settingsButton] = iconButton('emblem-system-symbolic', 'media-deck-settings', _('Settings'), onOpenSettings);
-        settingsButton.y_align = Clutter.ActorAlign.START;
-        card.add_child(settingsButton);
 
         this.connect('destroy', () => this._onDestroy());
         this.update();

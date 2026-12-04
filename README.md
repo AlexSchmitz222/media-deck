@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="" width="96" align="right">
+
 # Media Deck
 
 A GNOME Shell extension that shows what is playing in the top bar and opens a compact
@@ -28,7 +30,7 @@ by Moon-0xff and contributors.
   there you can also put play/pause, next and previous track and the pop-up on keyboard
   shortcuts – they act on the player in the panel, also on another device
 - Player selection as a dropdown, shown only when more than one player is running
-- Settings shortcut (gear icon)
+- Header with the name and a settings button (gear), the same in all of the author's extensions
 
 **Panel label**
 - Choose which fields are shown (artist, album, title) and in which order
@@ -81,7 +83,7 @@ gnome-extensions disable mprisLabel@moon-0xff.github.com
 
 ## Usage
 
-- Left or right click on the label opens the Now Playing pop-up; the gear in the pop-up
+- Left or right click on the label opens the Now Playing pop-up; the gear in its header
   opens the preferences.
 - With several players, choose one in the pop-up's dropdown or let Media Deck switch to
   the most recently started one.
@@ -155,3 +157,5 @@ MPRIS access and UI. See [HACKING.md](HACKING.md).
 ## License
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). Based on Mpris Label, also licensed under the GPL-3.0.
+
+The logo (`docs/logo.svg`) uses the icon "music-box-multiple" from [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers, Apache-2.0.

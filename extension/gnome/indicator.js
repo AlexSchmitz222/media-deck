@@ -20,6 +20,7 @@ import {_} from '../core/i18n.js';
 import {activatePlayer, playerIcon} from './app.js';
 import {adjustRemoteVolume, changeRemoteVolume, changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';
+import {addMenuHeader, headerRow} from './settingsButton.js';
 import {icon as namedIcon} from './icons.js';
 
 export const STATUS_AREA_ROLE = 'media-deck';
@@ -90,6 +91,8 @@ class MediaDeckIndicator extends PanelMenu.Button {
         this._box.connect('button-press-event', (_actor, event) => this._onClick(event));
         this.connect('scroll-event', (_actor, event) => this._onScroll(event));
         this.menu.connect('open-state-changed', (_menu, open) => this._nowPlaying?.setActive(open));
+        // name and settings button; not a menu item, so it stays when the menu is rebuilt
+        addMenuHeader(this.menu, headerRow('media-deck', 'Media Deck', () => this._openPreferences()));
         this.connect('destroy', () => this._onDestroy());
 
         const s = this._settings;
@@ -529,12 +532,11 @@ class MediaDeckIndicator extends PanelMenu.Button {
                     if (this._player)
                         activatePlayer(this._player);
                 },
-                onOpenSettings: () => this._openPreferences(),
                 settings: s,
             });
             this.menu.addMenuItem(this._nowPlaying);
 
-            // with a single player the selector is redundant (settings live in the card's gear button)
+            // with a single player the selector is redundant (settings: the gear in the header)
             if (s.get_boolean('player-selector-only-multiple') && this._players.length < 2)
                 return;
             this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
@@ -575,14 +577,6 @@ class MediaDeckIndicator extends PanelMenu.Button {
                 auto.label.set_style('font-weight: bold;');
             auto.connect('activate', () => s.set_boolean('auto-switch-to-most-recent', !autoSwitch));
             submenu.menu.addMenuItem(auto);
-        }
-
-        // without a card there is no gear button
-        if (!this._nowPlaying) {
-            this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-            const item = new PopupMenu.PopupMenuItem(_('Settings'));
-            item.connect('activate', () => this._openPreferences());
-            this.menu.addMenuItem(item);
         }
     }
 

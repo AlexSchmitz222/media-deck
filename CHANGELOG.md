@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-04
+
+### Changed
+
+- The pop-up starts with a header: "Media Deck" on the left, the settings button (gear) on the
+  right – the same in all of the author's extensions. The gear moved there from the card;
+  the "Settings" menu entry without a player is gone, the header is always there.
+
+### Added
+
+- Logo (`docs/logo.svg`) from Material Design Icons by Pictogrammers.
+
 ## [0.7.1] - 2026-12-04
 
 ### Changed

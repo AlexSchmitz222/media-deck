@@ -99,18 +99,26 @@
 	icon-size: 28px;
 }
 
-/* settings gear */
-.media-deck-settings {
+/* header (name and settings button): the same in all of the author's extensions */
+.media-deck-header {
+	padding: 4px 6px 6px 12px;
+}
+
+.media-deck-header-title {
+	font-weight: bold;
+}
+
+.media-deck-settings-button {
 	padding: 4px;
 	border-radius: 99px;
 }
 
-.media-deck-settings:hover,
-.media-deck-settings:focus {
+.media-deck-settings-button:hover,
+.media-deck-settings-button:focus {
 	background-color: rgba(127, 127, 127, 0.2);
 }
 
-.media-deck-settings StIcon {
+.media-deck-settings-button StIcon {
 	icon-size: 14px;
 	color: rgba(127, 127, 127, 1);
 }

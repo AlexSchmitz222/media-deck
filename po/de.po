@@ -10,23 +10,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension/gnome/actions.js:21 extension/gnome/nowPlaying.js:218
+#: extension/core/actions.js:16 extension/gnome/nowPlaying.js:219
 msgid "Play or pause"
 msgstr "Abspielen oder pausieren"
 
-#: extension/gnome/actions.js:22 extension/gnome/nowPlaying.js:220
+#: extension/core/actions.js:17 extension/gnome/nowPlaying.js:221
 msgid "Next track"
 msgstr "Nächster Titel"
 
-#: extension/gnome/actions.js:23 extension/gnome/nowPlaying.js:216
+#: extension/core/actions.js:18 extension/gnome/nowPlaying.js:217
 msgid "Previous track"
 msgstr "Vorheriger Titel"
 
-#: extension/gnome/actions.js:24
+#: extension/core/actions.js:19
 msgid "Show the Media Deck pop-up"
 msgstr "Pop-up von Media Deck anzeigen"
 
-#: extension/gnome/actions.js:61
+#: extension/core/actions.js:24
 msgid "Volume where the music plays"
 msgstr "Lautstärke dort, wo die Musik läuft"
 
@@ -48,91 +48,91 @@ msgstr "Player: %s"
 msgid "Switch Automatically"
 msgstr "Automatisch wechseln"
 
-#: extension/gnome/indicator.js:583 extension/gnome/nowPlaying.js:233
+#: extension/gnome/indicator.js:583 extension/gnome/settingsButton.js:19
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: extension/gnome/nowPlaying.js:22
+#: extension/gnome/nowPlaying.js:23
 msgid "the other device"
 msgstr "das andere Gerät"
 
-#: extension/gnome/nowPlaying.js:50
+#: extension/gnome/nowPlaying.js:51
 #, c-format
 msgid "Playing on: %s"
 msgstr "Wiedergabe auf: %s"
 
-#: extension/gnome/nowPlaying.js:50
+#: extension/gnome/nowPlaying.js:51
 msgid "Playing on another device"
 msgstr "Läuft auf einem anderen Gerät"
 
-#: extension/gnome/nowPlaying.js:52
+#: extension/gnome/nowPlaying.js:53
 msgid "Playing on the speakers"
 msgstr "Über die Lautsprecher"
 
-#: extension/gnome/nowPlaying.js:54
+#: extension/gnome/nowPlaying.js:55
 msgid "Playing on headphones"
 msgstr "Über Kopfhörer"
 
-#: extension/gnome/nowPlaying.js:56
+#: extension/gnome/nowPlaying.js:57
 #, c-format
 msgid "Playing on %s (Bluetooth)"
 msgstr "Über %s (Bluetooth)"
 
-#: extension/gnome/nowPlaying.js:56
+#: extension/gnome/nowPlaying.js:57
 msgid "Playing via Bluetooth"
 msgstr "Über Bluetooth"
 
-#: extension/gnome/nowPlaying.js:58
+#: extension/gnome/nowPlaying.js:59
 #, c-format
 msgid "Playing on %s"
 msgstr "Über %s"
 
-#: extension/gnome/nowPlaying.js:58
+#: extension/gnome/nowPlaying.js:59
 msgid "Playing on this computer"
 msgstr "Auf diesem Computer"
 
-#: extension/gnome/nowPlaying.js:100 extension/gnome/nowPlaying.js:120
+#: extension/gnome/nowPlaying.js:101 extension/gnome/nowPlaying.js:121
 msgid "Open player"
 msgstr "Player öffnen"
 
-#: extension/gnome/nowPlaying.js:145
+#: extension/gnome/nowPlaying.js:146
 msgid "Playback position"
 msgstr "Wiedergabeposition"
 
-#: extension/gnome/nowPlaying.js:257
+#: extension/gnome/nowPlaying.js:256
 msgid "Pause"
 msgstr "Pausieren"
 
-#: extension/gnome/nowPlaying.js:257
+#: extension/gnome/nowPlaying.js:256
 msgid "Play"
 msgstr "Abspielen"
 
-#: extension/gnome/nowPlaying.js:266
+#: extension/gnome/nowPlaying.js:265
 msgid "Nothing playing"
 msgstr "Keine Wiedergabe"
 
-#: extension/gnome/nowPlaying.js:274
+#: extension/gnome/nowPlaying.js:273
 msgid "Unknown track"
 msgstr "Unbekannter Titel"
 
-#: extension/gnome/nowPlaying.js:294
+#: extension/gnome/nowPlaying.js:293
 msgid "Volume of the other device"
 msgstr "Lautstärke des anderen Geräts"
 
-#: extension/gnome/nowPlaying.js:294
+#: extension/gnome/nowPlaying.js:293
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: extension/gnome/nowPlaying.js:312
+#: extension/gnome/nowPlaying.js:311
 msgid "Volume keys control this computer"
 msgstr "Lautstärketasten steuern diesen Computer"
 
-#: extension/gnome/nowPlaying.js:314
+#: extension/gnome/nowPlaying.js:313
 #, c-format
 msgid "Volume keys control %s"
 msgstr "Lautstärketasten steuern %s"
 
-#: extension/gnome/nowPlaying.js:316
+#: extension/gnome/nowPlaying.js:315
 #, c-format
 msgid "Volume keys control %s while it plays"
 msgstr "Lautstärketasten steuern %s, solange dort Musik läuft"
