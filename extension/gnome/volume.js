@@ -75,12 +75,22 @@ function showOsd(ratio, name) {
     Main.osdWindowManager.showOne(global.display.get_current_monitor(), icon, name, ratio);
 }
 
-/** Volume of a player that plays elsewhere, through MPRIS. False when the player has none. */
-function changeRemoteVolume(player, step) {
+/** Confirms where the volume keys go: `deviceName`, or this computer when null. */
+export function showVolumeKeysTarget(deviceName) {
+    const icon = Gio.Icon.new_for_string('input-keyboard-symbolic');
+    const text = deviceName ? _('Volume keys: %s').replace('%s', () => deviceName) : _('Volume keys: this computer');
+    Main.osdWindowManager.showOne(global.display.get_current_monitor(), icon, text, null);
+}
+
+/**
+ * Volume of a player that plays elsewhere, through MPRIS, with an OSD naming the device.
+ * `steps`: key presses from silent to full (see keySteps()). False when the player has none.
+ */
+export function changeRemoteVolume(player, step, steps = undefined) {
     const current = player.volume;
     if (current === null)
         return false;
-    const {volume, restore} = playerVolume(current, step, player.volumeRestore);
+    const {volume, restore} = playerVolume(current, step, player.volumeRestore, steps);
     player.volumeRestore = restore;
     player.setVolume(volume);
     showOsd(volume, player.deck?.deviceName || _('%s (other device)').replace('%s', () => player.identity));

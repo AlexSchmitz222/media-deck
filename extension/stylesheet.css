@@ -150,3 +150,23 @@
 	icon-size: 14px;
 	color: rgba(127, 127, 127, 1);
 }
+
+/* volume keys go to the other device (checked) or stay with this computer */
+.media-deck-keys-button {
+	padding: 3px;
+	border-radius: 99px;
+}
+
+.media-deck-keys-button:hover,
+.media-deck-keys-button:focus {
+	background-color: rgba(127, 127, 127, 0.2);
+}
+
+.media-deck-keys-button StIcon {
+	icon-size: 14px;
+	color: rgba(127, 127, 127, 1);
+}
+
+.media-deck-keys-button:checked StIcon {
+	color: -st-accent-color;
+}

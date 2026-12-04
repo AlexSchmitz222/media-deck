@@ -21,6 +21,8 @@ by Moon-0xff and contributors.
 - Speakers from [Home Bar](https://github.com/AlexSchmitz222/home-bar) (Music Assistant)
   appear as players with their room or device name
 - Volume slider for exactly that output, including the other device
+- While the music plays on another device, the keyboard's volume keys control that device;
+  the keyboard button next to the volume slider switches them back to this computer
 - Player selection as a dropdown, shown only when more than one player is running
 - Settings shortcut (gear icon)
 
@@ -44,7 +46,7 @@ Requires GNOME Shell 50. Media Deck is not published on extensions.gnome.org.
 Download the newest ZIP from [`releases/`](releases/) (or clone the repository) and run:
 
 ```bash
-gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.4.2.shell-extension.zip
+gnome-extensions install --force releases/media-deck@alexschmitz222.github.io-v0.5.0.shell-extension.zip
 ```
 
 Log out and back in (on Wayland GNOME Shell cannot be restarted in place), then:
@@ -95,6 +97,9 @@ network and stores nothing besides its settings.
   stream; the name of that device is unknown unless the player reports it (Home Bar does).
 - The volume of another device goes through the player's MPRIS volume; some receivers
   ignore it (seen with Spotify on a TV, while Sonos speakers follow it).
+- The volume keys reach the other device by taking them before GNOME's settings daemon gets
+  them (GNOME Shell offers no official way); touchpad gestures of other extensions still change
+  this computer's volume.
 - Tested on GNOME Shell 50 only.
 
 ## Translating

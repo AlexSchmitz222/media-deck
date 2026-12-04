@@ -8,7 +8,7 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
-import {KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
+import {KEYSYM, KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, volumeKeyPlayer, volumeKeyStep, keySteps, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 import {_, catalogTranslator, parseMo, setTranslator} from '../extension/core/i18n.js';
 
@@ -431,4 +431,32 @@ test('_() uses the installed translator and resets to English', () => {
 
 test('parseMo rejects other files', () => {
     assert.throws(() => parseMo(new Uint8Array(32)), /not a .mo file/);
+});
+
+// ---- volume keys ----
+
+test('volumeKeyStep maps the volume keys and ignores others', () => {
+    assert.equal(volumeKeyStep(KEYSYM.AUDIO_RAISE_VOLUME), 1);
+    assert.equal(volumeKeyStep(KEYSYM.AUDIO_LOWER_VOLUME), -1);
+    assert.equal(volumeKeyStep(KEYSYM.AUDIO_MUTE), 0);
+    assert.equal(volumeKeyStep(0x61), null);
+});
+
+test('volumeKeyPlayer: only a player playing elsewhere with a volume, selected first, and only when enabled', () => {
+    const remote = {output: OUTPUT_REMOTE, playbackStatus: 'Playing', volume: 0.4};
+    const remote2 = {...remote, volume: 0.7};
+    const paused = {...remote, playbackStatus: 'Paused'};
+    const noVolume = {...remote, volume: null};
+    const local = {output: OUTPUT_LOCAL, playbackStatus: 'Playing', volume: 1};
+    assert.equal(volumeKeyPlayer([local, remote], local, true), remote);
+    assert.equal(volumeKeyPlayer([remote, remote2], remote2, true), remote2);
+    assert.equal(volumeKeyPlayer([paused, noVolume, local], null, true), null);
+    assert.equal(volumeKeyPlayer([remote], remote, false), null);
+});
+
+test('keySteps follows GNOME\'s volume step, Shift is 1 %', () => {
+    assert.equal(keySteps(5, false), 20);
+    assert.equal(keySteps(6, true), 100);
+    assert.equal(keySteps(0, false), 100 / 6);
+    assert.equal(playerVolume(0.5, 1, null, keySteps(5, false)).volume, 0.55);
 });

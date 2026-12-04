@@ -5,7 +5,7 @@
 | Path | What lives there | May import GNOME (`gi://`, `resource://`)? |
 |---|---|---|
 | `extension/core/` | Label text, metadata helpers, player selection, progress/time, click & scroll handling, volume math | **No** – plain JavaScript, tested with node |
-| `extension/gnome/` | MPRIS over Gio D-Bus (`mpris.js`), panel button (`indicator.js`), pop-up card (`nowPlaying.js`), app icon & window activation (`app.js`), volume/OSD (`volume.js`) | Yes |
+| `extension/gnome/` | MPRIS over Gio D-Bus (`mpris.js`), panel button (`indicator.js`), pop-up card (`nowPlaying.js`), app icon & window activation (`app.js`), volume/OSD (`volume.js`), volume keys (`volumeKeys.js`) | Yes |
 | `extension/extension.js` | Wires watcher and indicator together in `enable()` / `disable()` | Yes |
 | `extension/prefs.js` | Entry point of the preferences window | Yes |
 | `extension/gnome/prefsUi.js` | Content of the preferences window (`buildPreferences(window, settings, ext)`), smoke-tested by `tests/gnome/prefs_smoke.js` | Yes |
@@ -45,7 +45,21 @@ tools/devshell.sh --reset                          # delete the test state
 
 Stop it by closing its window. When scripting, only match the test processes
 (`pkill -f '^gnome-shell --devkit'`), never plain `gnome-shell`.
-`MEDIA_DECK_DEBUG=open` is the only development hook in the extension (`extension.js`).
+`MEDIA_DECK_DEBUG=open` and `MEDIA_DECK_DEBUG=keys` are the only development hooks in the
+extension (`extension.js`). `keys` also presses volume up three times through a virtual
+keyboard; `tools/fake-media-keys.js` stands in for gnome-settings-daemon and logs every volume
+key that reaches it to `~/.cache/media-deck-devshell/fake-media-keys.log`.
+
+## Volume keys
+
+gnome-settings-daemon grabs the volume keys through GNOME Shell's D-Bus service
+(`GrabAccelerators`); the shell forwards each press in `Main.shellDBusService._emitAcceleratorActivated()`.
+`gnome/volumeKeys.js` wraps that method (and restores it on disable): it reads the key from
+`Clutter.get_current_event()` and asks the indicator, which uses `volumeKeyPlayer()` from
+`core/output.js`. A taken key changes the player's MPRIS volume (step from GNOME's
+`volume-step`, Shift 1 %) and never reaches the daemon. Other keys, local players and
+`volume-keys-remote = false` pass through unchanged. This is a private shell method; if it
+disappears, Media Deck logs a warning and the keys stay with this computer.
 
 ## Other sources (e.g. Home Bar)
 

@@ -9,6 +9,7 @@
 // Media Deck is a fork of gnome-mpris-label by Moon-0xff and contributors (GPL-3.0):
 // https://github.com/Moon-0xff/gnome-mpris-label
 
+import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -17,6 +18,7 @@ import {MediaDeckIndicator} from './gnome/indicator.js';
 import {clearAppCache} from './gnome/app.js';
 import {setIconsDir} from './gnome/icons.js';
 import {applyLanguage} from './gnome/language.js';
+import {VolumeKeys} from './gnome/volumeKeys.js';
 import {setTranslator} from './core/i18n.js';
 
 export default class MediaDeckExtension extends Extension {
@@ -36,10 +38,16 @@ export default class MediaDeckExtension extends Extension {
             this._indicator?.languageChanged();
         }, this);
 
-        // development only (tools/devshell.sh): open the pop-up once the player has settled
-        if (GLib.getenv('MEDIA_DECK_DEBUG') === 'open') {
+        this._volumeKeys = new VolumeKeys((step, steps) => this._indicator?.handleVolumeKey(step, steps) ?? false);
+
+        // development only (tools/devshell.sh): open the pop-up once the player has settled,
+        // or press the volume-up key three times through a virtual keyboard
+        const debug = GLib.getenv('MEDIA_DECK_DEBUG');
+        if (debug === 'open' || debug === 'keys') {
             this._debugId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 7, () => {
                 this._debugId = 0;
+                if (debug === 'keys')
+                    pressVolumeUp(3);
                 this._indicator?.openPopup();
                 return GLib.SOURCE_REMOVE;
             });
@@ -52,6 +60,8 @@ export default class MediaDeckExtension extends Extension {
             GLib.Source.remove(this._debugId);
             this._debugId = 0;
         }
+        this._volumeKeys?.destroy();
+        this._volumeKeys = null;
         this._indicator?.destroy();
         this._indicator = null;
         this._watcher?.destroy();
@@ -60,5 +70,16 @@ export default class MediaDeckExtension extends Extension {
         clearAppCache();
         setIconsDir(null);
         setTranslator();
+    }
+}
+
+/** Development only (MEDIA_DECK_DEBUG=keys): presses volume up like a real keyboard would. */
+function pressVolumeUp(times) {
+    const keyboard = Clutter.get_default_backend().get_default_seat()
+        .create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
+    for (let i = 0; i < times; i++) {
+        const time = GLib.get_monotonic_time();
+        keyboard.notify_keyval(time, Clutter.KEY_AudioRaiseVolume, Clutter.KeyState.PRESSED);
+        keyboard.notify_keyval(time + 1000, Clutter.KEY_AudioRaiseVolume, Clutter.KeyState.RELEASED);
     }
 }

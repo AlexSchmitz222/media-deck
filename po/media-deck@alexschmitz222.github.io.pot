@@ -5,105 +5,118 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/gnome/indicator.js:482
+#: extension/gnome/indicator.js:494
 msgid "None"
 msgstr ""
 
-#: extension/gnome/indicator.js:484
+#: extension/gnome/indicator.js:496
 #, c-format
 msgid "Automatic · %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:484
+#: extension/gnome/indicator.js:496
 #, c-format
 msgid "Player: %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:510
+#: extension/gnome/indicator.js:522
 msgid "Switch Automatically"
 msgstr ""
 
-#: extension/gnome/indicator.js:521 extension/gnome/nowPlaying.js:209
+#: extension/gnome/indicator.js:533 extension/gnome/nowPlaying.js:228
 msgid "Settings"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:47
+#: extension/gnome/nowPlaying.js:22
+msgid "the other device"
+msgstr ""
+
+#: extension/gnome/nowPlaying.js:50
 #, c-format
 msgid "Playing on: %s"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:47
+#: extension/gnome/nowPlaying.js:50
 msgid "Playing on another device"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:49
+#: extension/gnome/nowPlaying.js:52
 msgid "Playing on the speakers"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:51
+#: extension/gnome/nowPlaying.js:54
 msgid "Playing on headphones"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:53
+#: extension/gnome/nowPlaying.js:56
 #, c-format
 msgid "Playing on %s (Bluetooth)"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:53
+#: extension/gnome/nowPlaying.js:56
 msgid "Playing via Bluetooth"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:55
+#: extension/gnome/nowPlaying.js:58
 #, c-format
 msgid "Playing on %s"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:55
+#: extension/gnome/nowPlaying.js:58
 msgid "Playing on this computer"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:97 extension/gnome/nowPlaying.js:117
+#: extension/gnome/nowPlaying.js:100 extension/gnome/nowPlaying.js:120
 msgid "Open player"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:142
+#: extension/gnome/nowPlaying.js:145
 msgid "Playback position"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:192
+#: extension/gnome/nowPlaying.js:211
 msgid "Previous track"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:194
+#: extension/gnome/nowPlaying.js:213
 msgid "Play or pause"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:196
+#: extension/gnome/nowPlaying.js:215
 msgid "Next track"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:233
+#: extension/gnome/nowPlaying.js:252
 msgid "Pause"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:233
+#: extension/gnome/nowPlaying.js:252
 msgid "Play"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:242
+#: extension/gnome/nowPlaying.js:261
 msgid "Nothing playing"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:250
+#: extension/gnome/nowPlaying.js:269
 msgid "Unknown track"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:270
+#: extension/gnome/nowPlaying.js:289
 msgid "Volume of the other device"
 msgstr ""
 
-#: extension/gnome/nowPlaying.js:270
+#: extension/gnome/nowPlaying.js:289
 msgid "Volume"
+msgstr ""
+
+#: extension/gnome/nowPlaying.js:306
+#, c-format
+msgid "Volume keys control %s"
+msgstr ""
+
+#: extension/gnome/nowPlaying.js:307
+msgid "Volume keys control this computer"
 msgstr ""
 
 #: extension/gnome/prefsUi.js:22
@@ -243,7 +256,7 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:62 extension/gnome/prefsUi.js:175
+#: extension/gnome/prefsUi.js:62 extension/gnome/prefsUi.js:177
 msgid "Behaviour"
 msgstr ""
 
@@ -315,7 +328,7 @@ msgstr ""
 msgid "title"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:76 extension/gnome/prefsUi.js:77 extension/gnome/prefsUi.js:132 extension/gnome/prefsUi.js:168
+#: extension/gnome/prefsUi.js:76 extension/gnome/prefsUi.js:77 extension/gnome/prefsUi.js:134 extension/gnome/prefsUi.js:170
 msgid "none"
 msgstr ""
 
@@ -400,194 +413,211 @@ msgid "Players that can play on a phone, speaker or TV, e.g. with Spotify Connec
 msgstr ""
 
 #: extension/gnome/prefsUi.js:101
+msgid "Volume keys control the other device"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:101
+msgid "While the music plays on another device, the volume keys change its volume instead of this computer's. Can also be switched with the keyboard button next to the volume slider in the pop-up."
+msgstr ""
+
+#: extension/gnome/prefsUi.js:103
 msgid "Reset Pop-up settings"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:107
+#: extension/gnome/prefsUi.js:109
 msgid "Filters"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:109
+#: extension/gnome/prefsUi.js:111
 msgid "List of available MPRIS Sources"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:110
+#: extension/gnome/prefsUi.js:112
 msgid "Press the button below to update"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:114
+#: extension/gnome/prefsUi.js:116
 msgid "Update list of available MPRIS sources"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:119
+#: extension/gnome/prefsUi.js:121
 msgid "Filters for MPRIS sources"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:120
+#: extension/gnome/prefsUi.js:122
 msgid "Ignore list"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:120 extension/gnome/prefsUi.js:121 extension/gnome/prefsUi.js:123
+#: extension/gnome/prefsUi.js:122 extension/gnome/prefsUi.js:123 extension/gnome/prefsUi.js:125
 msgid "Separate entries with commas"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:121
+#: extension/gnome/prefsUi.js:123
 msgid "Allow list"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:122
+#: extension/gnome/prefsUi.js:124
 msgid "Ignore all sources except allowed ones"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:122
+#: extension/gnome/prefsUi.js:124
 msgid "This option is ignored if the allow list is empty"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:123
+#: extension/gnome/prefsUi.js:125
 msgid "Players excluded from using album art"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:125
+#: extension/gnome/prefsUi.js:127
 msgid "Reset Filters settings"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:130
+#: extension/gnome/prefsUi.js:132
 msgid "Controls"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "open menu"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "play/pause"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "next track"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "previous track"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "next player"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "open app"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "volume mute"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "volume up"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:134
 msgid "volume down"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:136
+#: extension/gnome/prefsUi.js:138
 msgid "Custom mouse and scroll actions"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:136
+#: extension/gnome/prefsUi.js:138
 msgid "Off: left and right click open the pop-up, scrolling does nothing"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:139
+#: extension/gnome/prefsUi.js:141
 msgid "Double Click"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:141
+#: extension/gnome/prefsUi.js:143
 msgid "Enable double clicks"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:142
+#: extension/gnome/prefsUi.js:144
 msgid "Double click time (milliseconds)"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:144
+#: extension/gnome/prefsUi.js:146
 msgid "Mouse bindings"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:149
+#: extension/gnome/prefsUi.js:151
 msgid "Single click"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:154
+#: extension/gnome/prefsUi.js:156
 msgid "Double click"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:160
+#: extension/gnome/prefsUi.js:162
 msgid "Left click"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:161
+#: extension/gnome/prefsUi.js:163
 msgid "Middle click"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:162
+#: extension/gnome/prefsUi.js:164
 msgid "Right click"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:163
+#: extension/gnome/prefsUi.js:165
 msgid "Thumb-tip button"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:164
+#: extension/gnome/prefsUi.js:166
 msgid "Inner-thumb button"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:168
+#: extension/gnome/prefsUi.js:170
 msgid "Scroll up/down"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:168
+#: extension/gnome/prefsUi.js:170
 msgid "volume control"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:168
+#: extension/gnome/prefsUi.js:170
 msgid "track change"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:169
+#: extension/gnome/prefsUi.js:171
 msgid "Scroll Delay (milliseconds)"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:169
+#: extension/gnome/prefsUi.js:171
 msgid "Defines the minimum time between consecutive track changes.\n\nIncrease the value if scrolls are found to generate multiple skips.\nDecrease value to allow faster consecutive skips."
 msgstr ""
 
-#: extension/gnome/prefsUi.js:177
+#: extension/gnome/prefsUi.js:179
 msgid "Volume control scheme"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:177
+#: extension/gnome/prefsUi.js:179
 msgid "application"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:177
+#: extension/gnome/prefsUi.js:179
 msgid "global"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:179
+#: extension/gnome/prefsUi.js:181
 msgid "Reset Controls settings"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:376 extension/gnome/prefsUi.js:474 extension/gnome/prefsUi.js:493 extension/gnome/prefsUi.js:530
+#: extension/gnome/prefsUi.js:378 extension/gnome/prefsUi.js:476 extension/gnome/prefsUi.js:495 extension/gnome/prefsUi.js:532
 msgid "Reset to Default"
 msgstr ""
 
-#: extension/gnome/volume.js:86
+#: extension/gnome/volume.js:81
+#, c-format
+msgid "Volume keys: %s"
+msgstr ""
+
+#: extension/gnome/volume.js:81
+msgid "Volume keys: this computer"
+msgstr ""
+
+#: extension/gnome/volume.js:96
 #, c-format
 msgid "%s (other device)"
 msgstr ""
 
-#: extension/gnome/volume.js:103
+#: extension/gnome/volume.js:113
 msgid "System Volume (Global)"
 msgstr ""

@@ -208,6 +208,11 @@
       <summary>When the Now Playing card shows a volume slider</summary>
       <description>always: volume where the music comes out (local output or other device); remote: only when playing on another device.</description>
     </key>
+    <key name="volume-keys-remote" type="b">
+      <default>true</default>
+      <summary>Volume keys control the other device</summary>
+      <description>While a player plays on another device (Spotify Connect, Home Bar), the volume keys change that device's volume instead of this computer's.</description>
+    </key>
 
     <key name="player-selector-only-multiple" type="b">
       <default>true</default>

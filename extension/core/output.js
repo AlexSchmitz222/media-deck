@@ -151,3 +151,42 @@ export function playerVolume(current, step, restore = null, steps = 30) {
     const next = Math.round(Math.min(Math.max(volume + step / steps, 0), 1) * 100) / 100;
     return {volume: next, restore};
 }
+
+// ---- volume keys ----
+
+/** X keysyms of the volume keys (the same on every desktop). */
+export const KEYSYM = Object.freeze({
+    AUDIO_LOWER_VOLUME: 0x1008ff11,
+    AUDIO_MUTE: 0x1008ff12,
+    AUDIO_RAISE_VOLUME: 0x1008ff13,
+});
+
+/** Step of a volume key for playerVolume(): +1 louder, -1 quieter, 0 mute; null for other keys. */
+export function volumeKeyStep(keysym) {
+    switch (keysym) {
+    case KEYSYM.AUDIO_RAISE_VOLUME:
+        return 1;
+    case KEYSYM.AUDIO_LOWER_VOLUME:
+        return -1;
+    case KEYSYM.AUDIO_MUTE:
+        return 0;
+    default:
+        return null;
+    }
+}
+
+/**
+ * Player whose own volume the volume keys control instead of this computer: one that plays on
+ * another device right now and reports a volume, the selected player first. null = the keys
+ * stay with this computer (also when turned off: setting volume-keys-remote).
+ */
+export function volumeKeyPlayer(players, selected, enabled) {
+    if (!enabled)
+        return null;
+    const candidates = [selected, ...players].filter(p => p?.output === OUTPUT_REMOTE &&
+        p.playbackStatus === 'Playing' && typeof p.volume === 'number');
+    return candidates[0] ?? null;
+}
+
+/** Number of key presses from silent to full for a step in percent (GNOME: volume-step, Shift: 1). */
+export const keySteps = (stepPercent, precise) => 100 / (precise ? 1 : Math.min(Math.max(stepPercent || 6, 1), 100));

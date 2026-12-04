@@ -14,11 +14,11 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {buildLabel, sanitizeFilterList} from '../core/label.js';
 import {filterPlayers, isPlaying, nameInList, nextPlayer, pickPlayer} from '../core/selection.js';
-import {OUTPUT_LOCAL, OUTPUT_UNKNOWN, declaredOutput, describeOutput, outputIcon, playbackOutput, showOutputInPanel} from '../core/output.js';
+import {OUTPUT_LOCAL, OUTPUT_UNKNOWN, declaredOutput, volumeKeyPlayer, describeOutput, outputIcon, playbackOutput, showOutputInPanel} from '../core/output.js';
 import {ClickResolver, Throttle, clickAction, scrollStep} from '../core/input.js';
 import {_} from '../core/i18n.js';
 import {activatePlayer, playerIcon} from './app.js';
-import {changeVolume, localAudio} from './volume.js';
+import {changeRemoteVolume, changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';
 import {icon as namedIcon} from './icons.js';
 
@@ -428,6 +428,18 @@ class MediaDeckIndicator extends PanelMenu.Button {
             changeVolume(player, 0, this._settings.get_string('volume-control-scheme'));
             break;
         }
+    }
+
+    /**
+     * Volume key (see gnome/volumeKeys.js): taken for a player that plays on another device,
+     * unless turned off (setting volume-keys-remote); otherwise left to this computer.
+     */
+    handleVolumeKey(step, steps) {
+        const player = volumeKeyPlayer(this._players, this._player, this._settings.get_boolean('volume-keys-remote'));
+        if (!player || !changeRemoteVolume(player, step, steps))
+            return false;
+        this.queueRefresh();
+        return true;
     }
 
     /** Re-renders texts after a language change; an open pop-up is rebuilt in place. */

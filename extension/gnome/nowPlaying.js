@@ -13,10 +13,13 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {subtitle} from '../core/metadata.js';
 import {KIND, VOLUME_OUTPUT, VOLUME_PLAYER, outputIcon, volumeSliderTarget} from '../core/output.js';
 import {volumeIconName} from '../core/volume.js';
-import {outputVolume, setOutputVolume} from './volume.js';
+import {outputVolume, setOutputVolume, showVolumeKeysTarget} from './volume.js';
 import {icon as namedIcon} from './icons.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
 import {_} from '../core/i18n.js';
+
+/** Name of the device a player plays on, for texts about the volume keys. */
+const remoteName = player => player?.deck?.deviceName || _('the other device');
 
 const TICK_MS = 250;            // redraw interval while the pop-up is open
 const POLLS_EVERY_TICKS = 4;    // ask the player for its real position once per second
@@ -152,8 +155,24 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._volumeSlider.x_expand = true;
         this._volumeSlider.y_align = Clutter.ActorAlign.CENTER;
         this._volumeTarget = null;
+        // which device the volume keys control while the music plays elsewhere (volume-keys-remote)
+        this._keysButton = new St.Button({
+            style_class: 'media-deck-keys-button',
+            toggle_mode: true,
+            can_focus: true,
+            y_align: Clutter.ActorAlign.CENTER,
+            child: new St.Icon({icon_name: 'input-keyboard-symbolic'}),
+            visible: false,
+        });
+        this._keysButton.connect('clicked', () => {
+            const remote = this._keysButton.checked;
+            this._settings.set_boolean('volume-keys-remote', remote);
+            showVolumeKeysTarget(remote ? remoteName(this._getPlayer()) : null);
+            this._renderKeysButton(this._getPlayer());
+        });
         this._volumeBox.add_child(this._volumeIcon);
         this._volumeBox.add_child(this._volumeSlider);
+        this._volumeBox.add_child(this._keysButton);
         this._settingVolume = false;
         this._volumeDragging = false;
         this._volumeSlider.connect('drag-begin', () => {
@@ -268,12 +287,24 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         if (!this._volumeBox.visible)
             return;
         this._volumeSlider.accessible_name = target === VOLUME_PLAYER ? _('Volume of the other device') : _('Volume');
+        this._renderKeysButton(player);
         if (this._volumeDragging)
             return;
         this._settingVolume = true;
         this._volumeSlider.value = volume;
         this._settingVolume = false;
         this._volumeIcon.icon_name = volumeIconName(volume);
+    }
+
+    _renderKeysButton(player) {
+        this._keysButton.visible = this._volumeTarget === VOLUME_PLAYER;
+        if (!this._keysButton.visible)
+            return;
+        const remote = this._settings.get_boolean('volume-keys-remote');
+        this._keysButton.checked = remote;
+        this._keysButton.accessible_name = remote
+            ? _('Volume keys control %s').replace('%s', () => remoteName(player))
+            : _('Volume keys control this computer');
     }
 
     _showOutput(output) {

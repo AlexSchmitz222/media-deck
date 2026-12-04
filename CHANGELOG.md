@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-04
+
+### Added
+
+- While a player plays on another device (Spotify Connect, Home Bar), the keyboard's volume
+  keys control that device's volume, with an OSD naming it; Shift changes it by 1 %.
+- Keyboard button next to the volume slider in the pop-up, and a switch under Pop-up →
+  Other devices, to keep the volume keys on this computer instead.
+- Test shell: stand-in for gnome-settings-daemon's media keys (`tools/fake-media-keys.js`)
+  and `MEDIA_DECK_DEBUG=keys`.
+
 ## [0.4.2] - 2026-12-03
 
 ### Changed
@@ -216,6 +227,7 @@ GNOME 47, but introduced as a bug in GNOME 45/46.
 # Version 41
 - Adds support for GNOME 49
 
+[0.5.0]: https://github.com/AlexSchmitz222/media-deck/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/AlexSchmitz222/media-deck/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/AlexSchmitz222/media-deck/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/AlexSchmitz222/media-deck/compare/v0.3.0...v0.4.0
