@@ -9,6 +9,7 @@ import {PositionTracker, formatRemaining, formatTime, progressFraction} from '..
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
 import {KEYSYM, KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, restoreAfter, describeOutput, volumeSliderTarget, volumeKeyPlayer, volumeKeyStep, keySteps, adjustedVolume, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
+import {deckActions, isDeckActivate} from '../extension/core/actions.js';
 import {nameInList} from '../extension/core/selection.js';
 import {_, catalogTranslator, parseMo, setTranslator} from '../extension/core/i18n.js';
 
@@ -485,4 +486,12 @@ test('adjustedVolume: continuous changes stay within 0..1 in 1 % steps', () => {
     assert.equal(adjustedVolume(0.95, 0.2), 1);
     assert.equal(adjustedVolume(0.05, -0.2), 0);
     assert.equal(adjustedVolume(null, 0.3), 0.3);
+});
+
+test('deckActions: volume to adjust, player controls and the pop-up to activate', () => {
+    assert.deepEqual(deckActions().map(([id, kind]) => `${kind} ${id}`), [
+        'adjust volume', 'activate play-pause', 'activate next', 'activate previous', 'activate open-popup']);
+    assert.equal(isDeckActivate('next'), true);
+    assert.equal(isDeckActivate('volume'), false);
+    assert.equal(isDeckActivate('toString'), false);
 });

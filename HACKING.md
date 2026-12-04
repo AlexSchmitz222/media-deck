@@ -85,7 +85,8 @@ Test it with `FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh`.
 
 ## Actions for other extensions
 
-`gnome/actions.js` offers the D-Bus interface `io.github.alexschmitz222.Actions1` under the
+`core/actions.js` lists the actions; `gnome/actions.js` (a generic provider, the same file in
+all of the author's extensions) offers the D-Bus interface `io.github.alexschmitz222.Actions1` under the
 bus name `io.github.alexschmitz222.Actions.MediaDeck` on the object path
 `/io/github/alexschmitz222/Actions/MediaDeck` (contract: Quick Actions, HACKING.md
 "Actions1"). All extensions share GNOME Shell's bus connection, so every provider needs its

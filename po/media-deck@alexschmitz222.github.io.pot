@@ -5,23 +5,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/gnome/actions.js:21 extension/gnome/nowPlaying.js:218
+#: extension/core/actions.js:16 extension/gnome/nowPlaying.js:218
 msgid "Play or pause"
 msgstr ""
 
-#: extension/gnome/actions.js:22 extension/gnome/nowPlaying.js:220
+#: extension/core/actions.js:17 extension/gnome/nowPlaying.js:220
 msgid "Next track"
 msgstr ""
 
-#: extension/gnome/actions.js:23 extension/gnome/nowPlaying.js:216
+#: extension/core/actions.js:18 extension/gnome/nowPlaying.js:216
 msgid "Previous track"
 msgstr ""
 
-#: extension/gnome/actions.js:24
+#: extension/core/actions.js:19
 msgid "Show the Media Deck pop-up"
 msgstr ""
 
-#: extension/gnome/actions.js:61
+#: extension/core/actions.js:24
 msgid "Volume where the music plays"
 msgstr ""
 

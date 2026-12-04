@@ -1,28 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Media Deck – actions for other extensions over D-Bus (GNOME adapter).
+// Actions for other extensions over D-Bus (GNOME adapter), e.g. keyboard shortcuts and
+// swipes in Quick Actions.
 //
 // Offers io.github.alexschmitz222.Actions1 under the bus name
-// io.github.alexschmitz222.Actions.MediaDeck on /io/github/alexschmitz222/Actions/MediaDeck
-// (contract: HACKING.md "Actions for other extensions"; consumer: Quick Actions). All
-// extensions share GNOME Shell's bus connection, so each provider has its own object path.
-// Actions: the well-known `volume` (the volume of the device the music plays on, when that is
-// another device) and play/pause, next, previous and the pop-up for the player in the panel.
+// io.github.alexschmitz222.Actions.<Name> on the object path
+// /io/github/alexschmitz222/Actions/<Name> (contract: Quick Actions, HACKING.md "Actions1").
+// All extensions share GNOME Shell's bus connection, so each provider has its own path.
+// The same file is used by the author's other extensions; only the handlers differ.
 
 import Gio from 'gi://Gio';
 
-import {_} from '../core/i18n.js';
-
-const BUS_NAME = 'io.github.alexschmitz222.Actions.MediaDeck';
-const OBJECT_PATH = '/io/github/alexschmitz222/Actions/MediaDeck';
-
-/** Actions that run once (e.g. from a keyboard shortcut): id → label. */
-const ACTIVATE = {
-    'play-pause': () => _('Play or pause'),
-    'next': () => _('Next track'),
-    'previous': () => _('Previous track'),
-    'open-popup': () => _('Show the Media Deck pop-up'),
-};
 const INTERFACE_XML = `
 <node>
   <interface name="io.github.alexschmitz222.Actions1">
@@ -44,34 +32,45 @@ const INTERFACE_XML = `
 
 export class ActionsService {
     /**
-     * @param {(delta: number) => boolean} adjustVolume  see MediaDeckIndicator.adjustVolume()
-     * @param {(id: string) => boolean} activate          see MediaDeckIndicator.activateAction()
+     * @param {string} name  provider name (letters, digits, _), e.g. 'HomeBar'
+     * @param {object} handlers
+     * @param {() => Array<[string, string, string]>} handlers.list  [id, 'adjust'|'activate', label]
+     * @param {(id: string, delta: number) => boolean} [handlers.adjust]  delta 0 only asks
+     * @param {(id: string) => boolean} [handlers.activate]
+     * Throws when the object cannot be exported; callers should go on without it.
      */
-    constructor(adjustVolume, activate) {
-        this._adjustVolume = adjustVolume;
-        this._activate = activate;
+    constructor(name, handlers) {
+        this._name = name;
+        this._handlers = handlers;
         this._dbus = Gio.DBusExportedObject.wrapJSObject(INTERFACE_XML, this);
-        this._dbus.export(Gio.DBus.session, OBJECT_PATH);
-        this._nameId = Gio.bus_own_name_on_connection(Gio.DBus.session, BUS_NAME,
-            Gio.BusNameOwnerFlags.NONE, null, null);
+        this._dbus.export(Gio.DBus.session, `/io/github/alexschmitz222/Actions/${name}`);
+        this._nameId = Gio.bus_own_name_on_connection(Gio.DBus.session,
+            `io.github.alexschmitz222.Actions.${name}`, Gio.BusNameOwnerFlags.NONE, null, null);
+    }
+
+    _safe(what, fn, fallback) {
+        try {
+            return fn();
+        } catch (e) {
+            console.warn(`[${this._name}] Actions1 ${what}: ${e.message}`);
+            return fallback;
+        }
     }
 
     ListActions() {
-        return [
-            ['volume', 'adjust', _('Volume where the music plays')],
-            ...Object.entries(ACTIVATE).map(([id, label]) => [id, 'activate', label()]),
-        ];
+        return this._safe('ListActions', () => this._handlers.list(), []);
     }
 
     Adjust(id, delta) {
-        return id === 'volume' && Number.isFinite(delta) && this._adjustVolume(delta);
+        return Number.isFinite(delta) &&
+            Boolean(this._safe(`Adjust(${id})`, () => this._handlers.adjust?.(id, delta), false));
     }
 
     Activate(id) {
-        return Object.hasOwn(ACTIVATE, id) && this._activate(id);
+        return Boolean(this._safe(`Activate(${id})`, () => this._handlers.activate?.(id), false));
     }
 
-    /** Tells consumers to read the action list again (e.g. after a language change). */
+    /** Tells consumers to read the action list again (new data, language change). */
     changed() {
         this._dbus?.emit_signal('ActionsChanged', null);
     }
@@ -82,7 +81,6 @@ export class ActionsService {
         this._nameId = 0;
         this._dbus?.unexport();
         this._dbus = null;
-        this._adjustVolume = () => false;
-        this._activate = () => false;
+        this._handlers = {list: () => []};
     }
 }

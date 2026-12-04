@@ -20,6 +20,7 @@ import {setIconsDir} from './gnome/icons.js';
 import {applyLanguage} from './gnome/language.js';
 import {VolumeKeys} from './gnome/volumeKeys.js';
 import {ActionsService} from './gnome/actions.js';
+import {PROVIDER, VOLUME, deckActions, isDeckActivate} from './core/actions.js';
 import {setTranslator} from './core/i18n.js';
 
 export default class MediaDeckExtension extends Extension {
@@ -43,8 +44,11 @@ export default class MediaDeckExtension extends Extension {
         this._volumeKeys = new VolumeKeys((step, steps) => this._indicator?.handleVolumeKey(step, steps) ?? false);
         // optional: Media Deck works without it (e.g. when the bus refuses the export)
         try {
-            this._actions = new ActionsService(delta => this._indicator?.adjustVolume(delta) ?? false,
-                id => this._indicator?.activateAction(id) ?? false);
+            this._actions = new ActionsService(PROVIDER, {
+                list: () => deckActions(),
+                adjust: (id, delta) => id === VOLUME && (this._indicator?.adjustVolume(delta) ?? false),
+                activate: id => isDeckActivate(id) && (this._indicator?.activateAction(id) ?? false),
+            });
         } catch (e) {
             console.warn(`Media Deck: actions for other extensions are not available: ${e.message}`);
             this._actions = null;
