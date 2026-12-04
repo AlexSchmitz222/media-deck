@@ -11,7 +11,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 import {subtitle} from '../core/metadata.js';
-import {KIND, VOLUME_OUTPUT, VOLUME_PLAYER, outputIcon, volumeSliderTarget} from '../core/output.js';
+import {KIND, VOLUME_OUTPUT, VOLUME_PLAYER, outputIcon, takesVolumeKeys, volumeSliderTarget} from '../core/output.js';
 import {volumeIconName} from '../core/volume.js';
 import {outputVolume, setOutputVolume, showVolumeKeysTarget} from './volume.js';
 import {icon as namedIcon} from './icons.js';
@@ -170,6 +170,11 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
             showVolumeKeysTarget(remote ? remoteName(this._getPlayer()) : null);
             this._renderKeysButton(this._getPlayer());
         });
+        // the switch can also change in the preferences while the pop-up is open
+        this._settings.connectObject('changed::volume-keys-remote', () => {
+            if (this._volumeTarget === VOLUME_PLAYER)
+                this._renderKeysButton(this._getPlayer());
+        }, this);
         this._volumeBox.add_child(this._volumeIcon);
         this._volumeBox.add_child(this._volumeSlider);
         this._volumeBox.add_child(this._keysButton);
@@ -300,11 +305,15 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._keysButton.visible = this._volumeTarget === VOLUME_PLAYER;
         if (!this._keysButton.visible)
             return;
+        // checked: the setting; the keys only go to the other device while it plays there
         const remote = this._settings.get_boolean('volume-keys-remote');
         this._keysButton.checked = remote;
-        this._keysButton.accessible_name = remote
-            ? _('Volume keys control %s').replace('%s', () => remoteName(player))
-            : _('Volume keys control this computer');
+        if (!remote)
+            this._keysButton.accessible_name = _('Volume keys control this computer');
+        else if (takesVolumeKeys(player))
+            this._keysButton.accessible_name = _('Volume keys control %s').replace('%s', () => remoteName(player));
+        else
+            this._keysButton.accessible_name = _('Volume keys control %s while it plays').replace('%s', () => remoteName(player));
     }
 
     _showOutput(output) {
@@ -413,6 +422,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
 
     _onDestroy() {
         this.setActive(false);
+        this._settings.disconnectObject(this);
         if (!this._artFallback.get_parent())   // detached while art is shown
             this._artFallback.destroy();
     }

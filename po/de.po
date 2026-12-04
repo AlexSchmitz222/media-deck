@@ -10,29 +10,45 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension/gnome/actions.js:46
+#: extension/gnome/actions.js:21 extension/gnome/nowPlaying.js:218
+msgid "Play or pause"
+msgstr "Abspielen oder pausieren"
+
+#: extension/gnome/actions.js:22 extension/gnome/nowPlaying.js:220
+msgid "Next track"
+msgstr "Nächster Titel"
+
+#: extension/gnome/actions.js:23 extension/gnome/nowPlaying.js:216
+msgid "Previous track"
+msgstr "Vorheriger Titel"
+
+#: extension/gnome/actions.js:24
+msgid "Show the Media Deck pop-up"
+msgstr "Pop-up von Media Deck anzeigen"
+
+#: extension/gnome/actions.js:61
 msgid "Volume where the music plays"
 msgstr "Lautstärke dort, wo die Musik läuft"
 
-#: extension/gnome/indicator.js:511
+#: extension/gnome/indicator.js:544
 msgid "None"
 msgstr "Keiner"
 
-#: extension/gnome/indicator.js:513
+#: extension/gnome/indicator.js:546
 #, c-format
 msgid "Automatic · %s"
 msgstr "Automatisch · %s"
 
-#: extension/gnome/indicator.js:513
+#: extension/gnome/indicator.js:546
 #, c-format
 msgid "Player: %s"
 msgstr "Player: %s"
 
-#: extension/gnome/indicator.js:539
+#: extension/gnome/indicator.js:572
 msgid "Switch Automatically"
 msgstr "Automatisch wechseln"
 
-#: extension/gnome/indicator.js:550 extension/gnome/nowPlaying.js:228
+#: extension/gnome/indicator.js:583 extension/gnome/nowPlaying.js:233
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -83,50 +99,43 @@ msgstr "Player öffnen"
 msgid "Playback position"
 msgstr "Wiedergabeposition"
 
-#: extension/gnome/nowPlaying.js:211
-msgid "Previous track"
-msgstr "Vorheriger Titel"
-
-#: extension/gnome/nowPlaying.js:213
-msgid "Play or pause"
-msgstr "Abspielen oder pausieren"
-
-#: extension/gnome/nowPlaying.js:215
-msgid "Next track"
-msgstr "Nächster Titel"
-
-#: extension/gnome/nowPlaying.js:252
+#: extension/gnome/nowPlaying.js:257
 msgid "Pause"
 msgstr "Pausieren"
 
-#: extension/gnome/nowPlaying.js:252
+#: extension/gnome/nowPlaying.js:257
 msgid "Play"
 msgstr "Abspielen"
 
-#: extension/gnome/nowPlaying.js:261
+#: extension/gnome/nowPlaying.js:266
 msgid "Nothing playing"
 msgstr "Keine Wiedergabe"
 
-#: extension/gnome/nowPlaying.js:269
+#: extension/gnome/nowPlaying.js:274
 msgid "Unknown track"
 msgstr "Unbekannter Titel"
 
-#: extension/gnome/nowPlaying.js:289
+#: extension/gnome/nowPlaying.js:294
 msgid "Volume of the other device"
 msgstr "Lautstärke des anderen Geräts"
 
-#: extension/gnome/nowPlaying.js:289
+#: extension/gnome/nowPlaying.js:294
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: extension/gnome/nowPlaying.js:306
+#: extension/gnome/nowPlaying.js:312
+msgid "Volume keys control this computer"
+msgstr "Lautstärketasten steuern diesen Computer"
+
+#: extension/gnome/nowPlaying.js:314
 #, c-format
 msgid "Volume keys control %s"
 msgstr "Lautstärketasten steuern %s"
 
-#: extension/gnome/nowPlaying.js:307
-msgid "Volume keys control this computer"
-msgstr "Lautstärketasten steuern diesen Computer"
+#: extension/gnome/nowPlaying.js:316
+#, c-format
+msgid "Volume keys control %s while it plays"
+msgstr "Lautstärketasten steuern %s, solange dort Musik läuft"
 
 #: extension/gnome/prefsUi.js:22
 msgid "Panel"
@@ -622,11 +631,11 @@ msgstr "Lautstärketasten: %s"
 msgid "Volume keys: this computer"
 msgstr "Lautstärketasten: dieser Computer"
 
-#: extension/gnome/volume.js:96 extension/gnome/volume.js:106
+#: extension/gnome/volume.js:96 extension/gnome/volume.js:107
 #, c-format
 msgid "%s (other device)"
 msgstr "%s (anderes Gerät)"
 
-#: extension/gnome/volume.js:123
+#: extension/gnome/volume.js:124
 msgid "System Volume (Global)"
 msgstr "Systemlautstärke (global)"

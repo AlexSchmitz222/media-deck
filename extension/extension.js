@@ -41,7 +41,14 @@ export default class MediaDeckExtension extends Extension {
         }, this);
 
         this._volumeKeys = new VolumeKeys((step, steps) => this._indicator?.handleVolumeKey(step, steps) ?? false);
-        this._actions = new ActionsService(delta => this._indicator?.adjustVolume(delta) ?? false);
+        // optional: Media Deck works without it (e.g. when the bus refuses the export)
+        try {
+            this._actions = new ActionsService(delta => this._indicator?.adjustVolume(delta) ?? false,
+                id => this._indicator?.activateAction(id) ?? false);
+        } catch (e) {
+            console.warn(`Media Deck: actions for other extensions are not available: ${e.message}`);
+            this._actions = null;
+        }
 
         // development only (tools/devshell.sh): open the pop-up once the player has settled,
         // or press the volume-up key three times through a virtual keyboard

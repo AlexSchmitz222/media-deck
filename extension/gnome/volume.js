@@ -10,7 +10,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 
 import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
-import {OUTPUT_REMOTE, adjustedVolume, playerVolume} from '../core/output.js';
+import {OUTPUT_REMOTE, adjustedVolume, playerVolume, restoreAfter} from '../core/output.js';
 import {_} from '../core/i18n.js';
 
 /**
@@ -102,6 +102,7 @@ export function adjustRemoteVolume(player, delta) {
     if (player.volume === null)
         return false;
     const volume = adjustedVolume(player.volume, delta);
+    player.volumeRestore = restoreAfter(volume, player.volumeRestore);
     player.setVolume(volume);
     showOsd(volume, player.deck?.deviceName || _('%s (other device)').replace('%s', () => player.identity));
     return true;

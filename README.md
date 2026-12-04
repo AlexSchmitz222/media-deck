@@ -22,8 +22,11 @@ by Moon-0xff and contributors.
   appear as players with their room or device name
 - Volume slider for exactly that output, including the other device
 - While the music plays on another device, the keyboard's volume keys control that device;
-  the keyboard button next to the volume slider switches them back to this computer
-- The same for the volume swipe of [Quick Actions](https://github.com/AlexSchmitz222/quick-actions)
+  the keyboard button next to the volume slider switches them back to this computer. They
+  stay with this computer while something plays here and the panel shows another player
+- The same for the volume swipe of [Quick Actions](https://github.com/AlexSchmitz222/quick-actions);
+  there you can also put play/pause, next and previous track and the pop-up on keyboard
+  shortcuts – they act on the player in the panel, also on another device
 - Player selection as a dropdown, shown only when more than one player is running
 - Settings shortcut (gear icon)
 

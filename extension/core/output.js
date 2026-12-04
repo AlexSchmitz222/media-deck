@@ -137,6 +137,12 @@ export function volumeSliderTarget(output, reportedVolume, mode) {
 }
 
 /**
+ * Level to unmute to after a change by hand (key step or swipe) to `volume`: a level set
+ * above 0 replaces the one saved by muting; at 0 the saved one stays.
+ */
+export const restoreAfter = (volume, restore) => (volume > 0 ? null : restore);
+
+/**
  * Volume (0..1) for players that set it themselves (MPRIS Volume), e.g. a remote device.
  * step: +1 louder, -1 quieter (may be fractional), 0 toggles mute.
  * Returns {volume, restore}: `restore` is the volume to return to after unmuting.
@@ -149,8 +155,9 @@ export function playerVolume(current, step, restore = null, steps = 30) {
         return {volume: restore > 0 ? restore : 0.5, restore: null};
     }
     const next = Math.round(Math.min(Math.max(volume + step / steps, 0), 1) * 100) / 100;
-    return {volume: next, restore};
+    return {volume: next, restore: restoreAfter(next, restore)};
 }
+
 
 // ---- volume keys ----
 
@@ -175,17 +182,26 @@ export function volumeKeyStep(keysym) {
     }
 }
 
+/** Whether the volume keys could control this player: it plays on another device and reports a volume. */
+export const takesVolumeKeys = player => player?.output === OUTPUT_REMOTE &&
+    player.playbackStatus === 'Playing' && typeof player.volume === 'number';
+
 /**
- * Player whose own volume the volume keys control instead of this computer: one that plays on
- * another device right now and reports a volume, the selected player first. null = the keys
+ * Player whose own volume the volume keys control instead of this computer, or null: the keys
  * stay with this computer (also when turned off: setting volume-keys-remote).
+ * The selected player (the one in the panel) when it plays on another device. Otherwise
+ * another player that plays elsewhere – but only while neither the selected player nor any
+ * other player plays on this computer, so the keys never leave sound that is heard here.
  */
 export function volumeKeyPlayer(players, selected, enabled) {
     if (!enabled)
         return null;
-    const candidates = [selected, ...players].filter(p => p?.output === OUTPUT_REMOTE &&
-        p.playbackStatus === 'Playing' && typeof p.volume === 'number');
-    return candidates[0] ?? null;
+    if (takesVolumeKeys(selected))
+        return selected;
+    const playsHere = p => p?.playbackStatus === 'Playing' && p.output !== OUTPUT_REMOTE;
+    if (playsHere(selected) || players.some(playsHere))
+        return null;
+    return players.find(takesVolumeKeys) ?? null;
 }
 
 /** Volume (0..1) after a continuous change, e.g. a touchpad swipe; rounded to 1 %. */

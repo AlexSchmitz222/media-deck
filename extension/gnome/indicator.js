@@ -459,6 +459,39 @@ class MediaDeckIndicator extends PanelMenu.Button {
         return true;
     }
 
+    /**
+     * Action from another extension (gnome/actions.js), e.g. a keyboard shortcut of Quick
+     * Actions: play-pause, next, previous or open-popup for the player in the panel.
+     * False = nothing to act on (no player, or it cannot do that now).
+     */
+    activateAction(id) {
+        const player = this._player;
+        if (!player)
+            return false;
+        switch (id) {
+        case 'play-pause':
+            player.playPause();
+            return true;
+        case 'next':
+            if (!player.canGoNext)
+                return false;
+            player.next();
+            return true;
+        case 'previous':
+            if (!player.canGoPrevious)
+                return false;
+            player.previous();
+            return true;
+        case 'open-popup':
+            if (this.menu.isOpen)
+                this.menu.close();
+            else
+                this.openPopup();
+            return true;
+        }
+        return false;
+    }
+
     /** Re-renders texts after a language change; an open pop-up is rebuilt in place. */
     languageChanged() {
         if (this.menu.isOpen)

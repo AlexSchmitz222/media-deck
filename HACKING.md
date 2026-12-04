@@ -86,17 +86,30 @@ Test it with `FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh`.
 ## Actions for other extensions
 
 `gnome/actions.js` offers the D-Bus interface `io.github.alexschmitz222.Actions1` under the
-bus name `io.github.alexschmitz222.Actions.MediaDeck` (contract: Quick Actions,
-HACKING.md "Actions1"). Its only action is the well-known `volume` (kind `adjust`):
-`Adjust('volume', delta)` changes the volume of a player that plays on another device – the
-same player and setting (`volume-keys-remote`) as the volume keys – and returns false
-otherwise, so the caller changes this computer's volume. `Adjust('volume', 0)` only asks.
+bus name `io.github.alexschmitz222.Actions.MediaDeck` on the object path
+`/io/github/alexschmitz222/Actions/MediaDeck` (contract: Quick Actions, HACKING.md
+"Actions1"). All extensions share GNOME Shell's bus connection, so every provider needs its
+own path. If the export fails, Media Deck runs on without it.
+
+- `volume` (kind `adjust`): `Adjust('volume', delta)` changes the volume of a player that
+  plays on another device – the same player and setting (`volume-keys-remote`) as the volume
+  keys – and returns false otherwise, so the caller changes this computer's volume.
+  `Adjust('volume', 0)` only asks.
+- `play-pause`, `next`, `previous`, `open-popup` (kind `activate`): act on the player in the
+  panel (also one that plays on another device); false when there is none or it cannot skip.
+
+Which player the volume keys and `volume` control (`volumeKeyPlayer()` in `core/output.js`):
+the player in the panel when it plays elsewhere; otherwise another player playing elsewhere,
+but only while nothing plays on this computer.
+
 Try it in the test shell:
 
 ```bash
 source ~/.cache/media-deck-devshell/env
-gdbus call --session -d io.github.alexschmitz222.Actions.MediaDeck -o /io/github/alexschmitz222/Actions \
+gdbus call --session -d io.github.alexschmitz222.Actions.MediaDeck -o /io/github/alexschmitz222/Actions/MediaDeck \
     -m io.github.alexschmitz222.Actions1.Adjust volume 0.1
+gdbus call --session -d io.github.alexschmitz222.Actions.MediaDeck -o /io/github/alexschmitz222/Actions/MediaDeck \
+    -m io.github.alexschmitz222.Actions1.Activate play-pause
 ```
 
 ## Releases

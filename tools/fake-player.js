@@ -50,6 +50,7 @@ const app = {Raise() {}, Identity: identity, DesktopEntry: '', CanRaise: false};
 const player = {
     PlayPause() {
         state.status = state.status === 'Playing' ? 'Paused' : 'Playing';
+        print(`PlayPause → ${state.status}`);
     },
     Play() {
         state.status = 'Playing';
@@ -60,8 +61,12 @@ const player = {
     Stop() {
         state.status = 'Stopped';
     },
-    Next() {},
-    Previous() {},
+    Next() {
+        print('Next');
+    },
+    Previous() {
+        print('Previous');
+    },
     Seek() {},
     SetPosition() {},
     get PlaybackStatus() {

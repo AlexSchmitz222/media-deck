@@ -24,7 +24,7 @@ export class VolumeKeys {
     constructor(handler) {
         this._handler = handler;
         this._mediaKeys = mediaKeysSettings();
-        this._taken = new Set();   // actions whose press was taken: their release is taken too
+        this._taken = new Set();   // actions whose last press was taken: their release is taken too
         this._service = Main.shellDBusService;
         const emitActivated = this._service?._emitAcceleratorActivated;
         const emitDeactivated = this._service?._emitAcceleratorDeactivated;
@@ -35,8 +35,13 @@ export class VolumeKeys {
         }
         const self = this;
         this._activated = function (action, ...args) {
-            if (self._take(action))
+            // per press: a repeat that passes through (e.g. the remote player paused while
+            // the key is held) must give the release back to the settings daemon as well
+            if (self._take()) {
+                self._taken.add(action);
                 return;
+            }
+            self._taken.delete(action);
             emitActivated.call(this, action, ...args);
         };
         this._deactivated = function (action, ...args) {
@@ -55,7 +60,7 @@ export class VolumeKeys {
     }
 
     /** The key event behind the accelerator decides; without one the key passes through. */
-    _take(action) {
+    _take() {
         const event = Clutter.get_current_event();
         if (!event || event.type() !== Clutter.EventType.KEY_PRESS)
             return false;
@@ -69,8 +74,6 @@ export class VolumeKeys {
         } catch (e) {
             console.error(`Media Deck: volume key: ${e}`);
         }
-        if (taken)
-            this._taken.add(action);
         return taken;
     }
 

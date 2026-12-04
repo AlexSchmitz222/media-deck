@@ -4,6 +4,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-04
+
+### Added
+
+- Actions for keyboard shortcuts in Quick Actions: play or pause, next and previous track,
+  and showing the pop-up, for the player in the panel.
+
+### Changed
+
+- The actions for other extensions moved to their own D-Bus object path
+  (`/io/github/alexschmitz222/Actions/MediaDeck`), so several extensions can offer actions at
+  the same time. Needs Quick Actions 0.3.0 or newer.
+- The volume keys and the volume swipe stay with this computer while something plays here,
+  unless the panel shows the player on the other device.
+- A volume level set with a key or swipe replaces the level saved by muting.
+
+### Fixed
+
+- Media Deck still starts when the actions for other extensions cannot be offered, instead
+  of failing half-enabled with the volume keys still taken.
+- The keyboard button in the pop-up says when the keys only reach the other device while it
+  plays, and follows the setting when it changes in the preferences.
+- Holding a volume key while the other device stops no longer leaves the settings daemon
+  with a key press but no release.
+
 ## [0.6.1] - 2026-12-04
 
 ### Changed
@@ -245,6 +270,7 @@ GNOME 47, but introduced as a bug in GNOME 45/46.
 # Version 41
 - Adds support for GNOME 49
 
+[0.7.0]: https://github.com/AlexSchmitz222/media-deck/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/AlexSchmitz222/media-deck/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/AlexSchmitz222/media-deck/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AlexSchmitz222/media-deck/compare/v0.4.2...v0.5.0

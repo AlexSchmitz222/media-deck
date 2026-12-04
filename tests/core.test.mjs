@@ -8,7 +8,7 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
-import {KEYSYM, KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, volumeKeyPlayer, volumeKeyStep, keySteps, adjustedVolume, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
+import {KEYSYM, KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, restoreAfter, describeOutput, volumeSliderTarget, volumeKeyPlayer, volumeKeyStep, keySteps, adjustedVolume, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 import {_, catalogTranslator, parseMo, setTranslator} from '../extension/core/i18n.js';
 
@@ -293,6 +293,11 @@ test('playerVolume steps, clamps and toggles mute with restore', () => {
     assert.deepEqual(muted, {volume: 0, restore: 0.4});
     assert.deepEqual(playerVolume(0, 0, muted.restore), {volume: 0.4, restore: null});
     assert.deepEqual(playerVolume(0, 0, null), {volume: 0.5, restore: null});
+    // steps after muting: at 0 the saved level stays, a level above 0 replaces it
+    assert.deepEqual(playerVolume(0, -1, 0.4), {volume: 0, restore: 0.4});
+    assert.deepEqual(playerVolume(0, 3, 0.4), {volume: 0.1, restore: null});
+    assert.equal(restoreAfter(0.3, 0.4), null);
+    assert.equal(restoreAfter(0, 0.4), 0.4);
 });
 
 test('nameInList ignores case and spaces', () => {
@@ -448,10 +453,24 @@ test('volumeKeyPlayer: only a player playing elsewhere with a volume, selected f
     const paused = {...remote, playbackStatus: 'Paused'};
     const noVolume = {...remote, volume: null};
     const local = {output: OUTPUT_LOCAL, playbackStatus: 'Playing', volume: 1};
-    assert.equal(volumeKeyPlayer([local, remote], local, true), remote);
+    const localPaused = {...local, playbackStatus: 'Paused'};
     assert.equal(volumeKeyPlayer([remote, remote2], remote2, true), remote2);
-    assert.equal(volumeKeyPlayer([paused, noVolume, local], null, true), null);
+    assert.equal(volumeKeyPlayer([localPaused, remote], localPaused, true), remote);
+    assert.equal(volumeKeyPlayer([remote], null, true), remote);
+    assert.equal(volumeKeyPlayer([paused, noVolume, localPaused], null, true), null);
     assert.equal(volumeKeyPlayer([remote], remote, false), null);
+});
+
+test('volumeKeyPlayer: sound heard on this computer keeps the keys here', () => {
+    const remote = {output: OUTPUT_REMOTE, playbackStatus: 'Playing', volume: 0.4};
+    const local = {output: OUTPUT_LOCAL, playbackStatus: 'Playing', volume: 1};
+    const unknown = {output: OUTPUT_UNKNOWN, playbackStatus: 'Playing', volume: 1};
+    // someone else plays on the speaker while a video plays here
+    assert.equal(volumeKeyPlayer([local, remote], local, true), null);
+    assert.equal(volumeKeyPlayer([remote, local], null, true), null);
+    assert.equal(volumeKeyPlayer([remote, unknown], null, true), null);
+    // the panel shows the remote player: it is what the user listens to
+    assert.equal(volumeKeyPlayer([local, remote], remote, true), remote);
 });
 
 test('keySteps follows GNOME\'s volume step, Shift is 1 %', () => {
