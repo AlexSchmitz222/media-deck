@@ -5,25 +5,29 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/gnome/indicator.js:494
+#: extension/gnome/actions.js:46
+msgid "Volume where the music plays"
+msgstr ""
+
+#: extension/gnome/indicator.js:511
 msgid "None"
 msgstr ""
 
-#: extension/gnome/indicator.js:496
+#: extension/gnome/indicator.js:513
 #, c-format
 msgid "Automatic · %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:496
+#: extension/gnome/indicator.js:513
 #, c-format
 msgid "Player: %s"
 msgstr ""
 
-#: extension/gnome/indicator.js:522
+#: extension/gnome/indicator.js:539
 msgid "Switch Automatically"
 msgstr ""
 
-#: extension/gnome/indicator.js:533 extension/gnome/nowPlaying.js:228
+#: extension/gnome/indicator.js:550 extension/gnome/nowPlaying.js:228
 msgid "Settings"
 msgstr ""
 
@@ -413,11 +417,11 @@ msgid "Players that can play on a phone, speaker or TV, e.g. with Spotify Connec
 msgstr ""
 
 #: extension/gnome/prefsUi.js:101
-msgid "Volume keys control the other device"
+msgid "Volume keys and gestures control the other device"
 msgstr ""
 
 #: extension/gnome/prefsUi.js:101
-msgid "While the music plays on another device, the volume keys change its volume instead of this computer's. Can also be switched with the keyboard button next to the volume slider in the pop-up."
+msgid "While the music plays on another device, the volume keys and the volume swipe of Trackpad Gestures change its volume instead of this computer's. Can also be switched with the keyboard button next to the volume slider in the pop-up."
 msgstr ""
 
 #: extension/gnome/prefsUi.js:103
@@ -613,11 +617,11 @@ msgstr ""
 msgid "Volume keys: this computer"
 msgstr ""
 
-#: extension/gnome/volume.js:96
+#: extension/gnome/volume.js:96 extension/gnome/volume.js:106
 #, c-format
 msgid "%s (other device)"
 msgstr ""
 
-#: extension/gnome/volume.js:113
+#: extension/gnome/volume.js:123
 msgid "System Volume (Global)"
 msgstr ""

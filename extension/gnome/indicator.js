@@ -18,7 +18,7 @@ import {OUTPUT_LOCAL, OUTPUT_UNKNOWN, declaredOutput, volumeKeyPlayer, describeO
 import {ClickResolver, Throttle, clickAction, scrollStep} from '../core/input.js';
 import {_} from '../core/i18n.js';
 import {activatePlayer, playerIcon} from './app.js';
-import {changeRemoteVolume, changeVolume, localAudio} from './volume.js';
+import {adjustRemoteVolume, changeRemoteVolume, changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';
 import {icon as namedIcon} from './icons.js';
 
@@ -437,6 +437,23 @@ class MediaDeckIndicator extends PanelMenu.Button {
     handleVolumeKey(step, steps) {
         const player = volumeKeyPlayer(this._players, this._player, this._settings.get_boolean('volume-keys-remote'));
         if (!player || !changeRemoteVolume(player, step, steps))
+            return false;
+        this.queueRefresh();
+        return true;
+    }
+
+    /**
+     * Volume swipe from Trackpad Gestures (gnome/actions.js): changes the volume of a player
+     * that plays on another device, like the volume keys. A delta of 0 only asks whether
+     * there is one. False = the gesture should change this computer's volume.
+     */
+    adjustVolume(delta) {
+        const player = volumeKeyPlayer(this._players, this._player, this._settings.get_boolean('volume-keys-remote'));
+        if (!player)
+            return false;
+        if (delta === 0)
+            return true;
+        if (!adjustRemoteVolume(player, delta))
             return false;
         this.queueRefresh();
         return true;

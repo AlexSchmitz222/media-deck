@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-04
+
+### Added
+
+- Actions for other extensions over D-Bus (`io.github.alexschmitz222.Actions1`): the volume
+  swipe of Trackpad Gestures changes the volume of the device the music plays on, like the
+  volume keys.
+
+### Changed
+
+- The switch under Pop-up → Other devices now covers volume keys and gestures.
+
 ## [0.5.0] - 2026-12-04
 
 ### Added
@@ -227,6 +239,7 @@ GNOME 47, but introduced as a bug in GNOME 45/46.
 # Version 41
 - Adds support for GNOME 49
 
+[0.6.0]: https://github.com/AlexSchmitz222/media-deck/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AlexSchmitz222/media-deck/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/AlexSchmitz222/media-deck/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/AlexSchmitz222/media-deck/compare/v0.4.0...v0.4.1

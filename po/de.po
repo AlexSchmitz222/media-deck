@@ -10,25 +10,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension/gnome/indicator.js:494
+#: extension/gnome/actions.js:46
+msgid "Volume where the music plays"
+msgstr "Lautstärke dort, wo die Musik läuft"
+
+#: extension/gnome/indicator.js:511
 msgid "None"
 msgstr "Keiner"
 
-#: extension/gnome/indicator.js:496
+#: extension/gnome/indicator.js:513
 #, c-format
 msgid "Automatic · %s"
 msgstr "Automatisch · %s"
 
-#: extension/gnome/indicator.js:496
+#: extension/gnome/indicator.js:513
 #, c-format
 msgid "Player: %s"
 msgstr "Player: %s"
 
-#: extension/gnome/indicator.js:522
+#: extension/gnome/indicator.js:539
 msgid "Switch Automatically"
 msgstr "Automatisch wechseln"
 
-#: extension/gnome/indicator.js:533 extension/gnome/nowPlaying.js:228
+#: extension/gnome/indicator.js:550 extension/gnome/nowPlaying.js:228
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -418,12 +422,12 @@ msgid "Players that can play on a phone, speaker or TV, e.g. with Spotify Connec
 msgstr "Player, die auf Handy, Lautsprecher oder Fernseher abspielen können, z. B. mit Spotify Connect. Media Deck zeigt dann einen Hinweis, und Scrollen ändert die Lautstärke dieses Geräts.\n\nEinträge mit Kommas trennen, leer lassen zum Abschalten."
 
 #: extension/gnome/prefsUi.js:101
-msgid "Volume keys control the other device"
-msgstr "Lautstärketasten steuern das andere Gerät"
+msgid "Volume keys and gestures control the other device"
+msgstr "Lautstärketasten und -gesten steuern das andere Gerät"
 
 #: extension/gnome/prefsUi.js:101
-msgid "While the music plays on another device, the volume keys change its volume instead of this computer's. Can also be switched with the keyboard button next to the volume slider in the pop-up."
-msgstr "Während die Musik auf einem anderen Gerät läuft, ändern die Lautstärketasten dessen Lautstärke statt der dieses Computers. Lässt sich auch mit dem Tastatur-Knopf neben dem Lautstärkeregler im Pop-up umschalten."
+msgid "While the music plays on another device, the volume keys and the volume swipe of Trackpad Gestures change its volume instead of this computer's. Can also be switched with the keyboard button next to the volume slider in the pop-up."
+msgstr "Während die Musik auf einem anderen Gerät läuft, ändern die Lautstärketasten und die Lautstärke-Geste von Trackpad Gestures dessen Lautstärke statt der dieses Computers. Lässt sich auch mit dem Tastatur-Knopf neben dem Lautstärkeregler im Pop-up umschalten."
 
 #: extension/gnome/prefsUi.js:103
 msgid "Reset Pop-up settings"
@@ -618,11 +622,11 @@ msgstr "Lautstärketasten: %s"
 msgid "Volume keys: this computer"
 msgstr "Lautstärketasten: dieser Computer"
 
-#: extension/gnome/volume.js:96
+#: extension/gnome/volume.js:96 extension/gnome/volume.js:106
 #, c-format
 msgid "%s (other device)"
 msgstr "%s (anderes Gerät)"
 
-#: extension/gnome/volume.js:113
+#: extension/gnome/volume.js:123
 msgid "System Volume (Global)"
 msgstr "Systemlautstärke (global)"

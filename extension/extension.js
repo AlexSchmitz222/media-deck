@@ -19,6 +19,7 @@ import {clearAppCache} from './gnome/app.js';
 import {setIconsDir} from './gnome/icons.js';
 import {applyLanguage} from './gnome/language.js';
 import {VolumeKeys} from './gnome/volumeKeys.js';
+import {ActionsService} from './gnome/actions.js';
 import {setTranslator} from './core/i18n.js';
 
 export default class MediaDeckExtension extends Extension {
@@ -36,9 +37,11 @@ export default class MediaDeckExtension extends Extension {
         this._settings.connectObject('changed::language', () => {
             applyLanguage(this, this._settings.get_string('language'));
             this._indicator?.languageChanged();
+            this._actions?.changed();
         }, this);
 
         this._volumeKeys = new VolumeKeys((step, steps) => this._indicator?.handleVolumeKey(step, steps) ?? false);
+        this._actions = new ActionsService(delta => this._indicator?.adjustVolume(delta) ?? false);
 
         // development only (tools/devshell.sh): open the pop-up once the player has settled,
         // or press the volume-up key three times through a virtual keyboard
@@ -62,6 +65,8 @@ export default class MediaDeckExtension extends Extension {
         }
         this._volumeKeys?.destroy();
         this._volumeKeys = null;
+        this._actions?.destroy();
+        this._actions = null;
         this._indicator?.destroy();
         this._indicator = null;
         this._watcher?.destroy();

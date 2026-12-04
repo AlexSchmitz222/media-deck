@@ -10,7 +10,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 
 import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
-import {OUTPUT_REMOTE, playerVolume} from '../core/output.js';
+import {OUTPUT_REMOTE, adjustedVolume, playerVolume} from '../core/output.js';
 import {_} from '../core/i18n.js';
 
 /**
@@ -92,6 +92,16 @@ export function changeRemoteVolume(player, step, steps = undefined) {
         return false;
     const {volume, restore} = playerVolume(current, step, player.volumeRestore, steps);
     player.volumeRestore = restore;
+    player.setVolume(volume);
+    showOsd(volume, player.deck?.deviceName || _('%s (other device)').replace('%s', () => player.identity));
+    return true;
+}
+
+/** Continuous change (e.g. a touchpad swipe) of a player that plays elsewhere, with OSD. */
+export function adjustRemoteVolume(player, delta) {
+    if (player.volume === null)
+        return false;
+    const volume = adjustedVolume(player.volume, delta);
     player.setVolume(volume);
     showOsd(volume, player.deck?.deviceName || _('%s (other device)').replace('%s', () => player.identity));
     return true;

@@ -8,7 +8,7 @@ import {filterPlayers, nextPlayer, pickPlayer} from '../extension/core/selection
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../extension/core/progress.js';
 import {BUTTON, ClickResolver, Throttle, clickAction, clickSettingKey, scrollStep} from '../extension/core/input.js';
 import {matchStreams, nextVolume, volumeIconName} from '../extension/core/volume.js';
-import {KEYSYM, KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, volumeKeyPlayer, volumeKeyStep, keySteps, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
+import {KEYSYM, KIND, OUTPUT_LOCAL, OUTPUT_REMOTE, OUTPUT_UNKNOWN, VOLUME_OUTPUT, VOLUME_PLAYER, VOLUME_SETTLE_MS, acceptReportedVolume, declaredOutput, describeOutput, volumeSliderTarget, volumeKeyPlayer, volumeKeyStep, keySteps, adjustedVolume, outputIcon, outputKind, playbackOutput, playerVolume, showOutputInPanel} from '../extension/core/output.js';
 import {nameInList} from '../extension/core/selection.js';
 import {_, catalogTranslator, parseMo, setTranslator} from '../extension/core/i18n.js';
 
@@ -459,4 +459,11 @@ test('keySteps follows GNOME\'s volume step, Shift is 1 %', () => {
     assert.equal(keySteps(6, true), 100);
     assert.equal(keySteps(0, false), 100 / 6);
     assert.equal(playerVolume(0.5, 1, null, keySteps(5, false)).volume, 0.55);
+});
+
+test('adjustedVolume: continuous changes stay within 0..1 in 1 % steps', () => {
+    assert.equal(adjustedVolume(0.5, 0.123), 0.62);
+    assert.equal(adjustedVolume(0.95, 0.2), 1);
+    assert.equal(adjustedVolume(0.05, -0.2), 0);
+    assert.equal(adjustedVolume(null, 0.3), 0.3);
 });

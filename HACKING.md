@@ -5,7 +5,7 @@
 | Path | What lives there | May import GNOME (`gi://`, `resource://`)? |
 |---|---|---|
 | `extension/core/` | Label text, metadata helpers, player selection, progress/time, click & scroll handling, volume math | **No** – plain JavaScript, tested with node |
-| `extension/gnome/` | MPRIS over Gio D-Bus (`mpris.js`), panel button (`indicator.js`), pop-up card (`nowPlaying.js`), app icon & window activation (`app.js`), volume/OSD (`volume.js`), volume keys (`volumeKeys.js`) | Yes |
+| `extension/gnome/` | MPRIS over Gio D-Bus (`mpris.js`), panel button (`indicator.js`), pop-up card (`nowPlaying.js`), app icon & window activation (`app.js`), volume/OSD (`volume.js`), volume keys (`volumeKeys.js`), actions for other extensions (`actions.js`) | Yes |
 | `extension/extension.js` | Wires watcher and indicator together in `enable()` / `disable()` | Yes |
 | `extension/prefs.js` | Entry point of the preferences window | Yes |
 | `extension/gnome/prefsUi.js` | Content of the preferences window (`buildPreferences(window, settings, ext)`), smoke-tested by `tests/gnome/prefs_smoke.js` | Yes |
@@ -82,6 +82,22 @@ What MPRIS lacks is added as an optional extra interface on the same object path
 and the card shows `DeviceName` ("Wiedergabe auf: Wohnzimmer"). `Raise` on such a player opens
 the source's own UI (Home Bar: its menu); `Volume` is the device volume for the slider.
 Test it with `FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh`.
+
+## Actions for other extensions
+
+`gnome/actions.js` offers the D-Bus interface `io.github.alexschmitz222.Actions1` under the
+bus name `io.github.alexschmitz222.Actions.MediaDeck` (contract: Trackpad Gestures,
+HACKING.md "Actions1"). Its only action is the well-known `volume` (kind `adjust`):
+`Adjust('volume', delta)` changes the volume of a player that plays on another device – the
+same player and setting (`volume-keys-remote`) as the volume keys – and returns false
+otherwise, so the caller changes this computer's volume. `Adjust('volume', 0)` only asks.
+Try it in the test shell:
+
+```bash
+source ~/.cache/media-deck-devshell/env
+gdbus call --session -d io.github.alexschmitz222.Actions.MediaDeck -o /io/github/alexschmitz222/Actions \
+    -m io.github.alexschmitz222.Actions1.Adjust volume 0.1
+```
 
 ## Releases
 

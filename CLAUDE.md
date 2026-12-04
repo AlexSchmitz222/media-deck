@@ -12,3 +12,5 @@ CLAUDE.md; this file only adds what is specific to Media Deck. Development notes
 - The `v16` … `v43` tags come from upstream and are not pushed to `origin`.
 - Integration with Home Bar only via MPRIS plus `io.github.alexschmitz222.MediaDeck1`
   (see HACKING.md "Other sources").
+- Offers its actions to other extensions (Trackpad Gestures) only through the shared D-Bus
+  interface `io.github.alexschmitz222.Actions1` (`gnome/actions.js`, HACKING.md).

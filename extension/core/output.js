@@ -188,5 +188,9 @@ export function volumeKeyPlayer(players, selected, enabled) {
     return candidates[0] ?? null;
 }
 
+/** Volume (0..1) after a continuous change, e.g. a touchpad swipe; rounded to 1 %. */
+export const adjustedVolume = (current, delta) =>
+    Math.round(Math.min(Math.max((current ?? 0) + delta, 0), 1) * 100) / 100;
+
 /** Number of key presses from silent to full for a step in percent (GNOME: volume-step, Shift: 1). */
 export const keySteps = (stepPercent, precise) => 100 / (precise ? 1 : Math.min(Math.max(stepPercent || 6, 1), 100));

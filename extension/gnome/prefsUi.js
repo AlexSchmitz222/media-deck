@@ -98,7 +98,7 @@ export function buildPreferences(window, settings, ext) {
     group = addGroup(page,_('Other devices'));
     addEntry(settings,group,'remote-detection-players',_('Detect playback on other devices for'),_('Players that can play on a phone, speaker or TV, e.g. with Spotify Connect. Media Deck then shows a hint and scrolling changes the volume of that device.\n\nSeparate entries with commas, leave empty to turn off.'));
 
-    addSwitch(settings,group,'volume-keys-remote',_('Volume keys control the other device'),_('While the music plays on another device, the volume keys change its volume instead of this computer\'s. Can also be switched with the keyboard button next to the volume slider in the pop-up.'));
+    addSwitch(settings,group,'volume-keys-remote',_('Volume keys and gestures control the other device'),_('While the music plays on another device, the volume keys and the volume swipe of Trackpad Gestures change its volume instead of this computer\'s. Can also be switched with the keyboard button next to the volume slider in the pop-up.'));
 
     addResetButton(settings,group,_('Reset Pop-up settings'),[
         'card-width','card-show-art','card-show-progress','card-volume','hide-album-if-artist','player-selector-only-multiple','remote-detection-players','volume-keys-remote'],
