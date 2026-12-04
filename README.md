@@ -23,7 +23,7 @@ by Moon-0xff and contributors.
 - Volume slider for exactly that output, including the other device
 - While the music plays on another device, the keyboard's volume keys control that device;
   the keyboard button next to the volume slider switches them back to this computer
-- The same for the volume swipe of [Trackpad Gestures](https://github.com/AlexSchmitz222/trackpad-gestures)
+- The same for the volume swipe of [Quick Actions](https://github.com/AlexSchmitz222/quick-actions)
 - Player selection as a dropdown, shown only when more than one player is running
 - Settings shortcut (gear icon)
 
@@ -100,7 +100,7 @@ network and stores nothing besides its settings.
   ignore it (seen with Spotify on a TV, while Sonos speakers follow it).
 - The volume keys reach the other device by taking them before GNOME's settings daemon gets
   them (GNOME Shell offers no official way). Touchpad gestures reach it only through
-  Trackpad Gestures; other gesture extensions still change this computer's volume.
+  Quick Actions; other gesture extensions still change this computer's volume.
 - Tested on GNOME Shell 50 only.
 
 ## Translating

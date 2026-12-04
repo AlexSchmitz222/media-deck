@@ -426,8 +426,8 @@ msgid "Volume keys and gestures control the other device"
 msgstr "Lautstärketasten und -gesten steuern das andere Gerät"
 
 #: extension/gnome/prefsUi.js:101
-msgid "While the music plays on another device, the volume keys and the volume swipe of Trackpad Gestures change its volume instead of this computer's. Can also be switched with the keyboard button next to the volume slider in the pop-up."
-msgstr "Während die Musik auf einem anderen Gerät läuft, ändern die Lautstärketasten und die Lautstärke-Geste von Trackpad Gestures dessen Lautstärke statt der dieses Computers. Lässt sich auch mit dem Tastatur-Knopf neben dem Lautstärkeregler im Pop-up umschalten."
+msgid "While the music plays on another device, the volume keys and the volume swipe of Quick Actions change its volume instead of this computer's. Can also be switched with the keyboard button next to the volume slider in the pop-up."
+msgstr "Während die Musik auf einem anderen Gerät läuft, ändern die Lautstärketasten und die Lautstärke-Geste von Quick Actions dessen Lautstärke statt der dieses Computers. Lässt sich auch mit dem Tastatur-Knopf neben dem Lautstärkeregler im Pop-up umschalten."
 
 #: extension/gnome/prefsUi.js:103
 msgid "Reset Pop-up settings"

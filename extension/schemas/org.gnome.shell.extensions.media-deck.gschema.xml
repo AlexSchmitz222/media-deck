@@ -211,7 +211,7 @@
     <key name="volume-keys-remote" type="b">
       <default>true</default>
       <summary>Volume keys and gestures control the other device</summary>
-      <description>While a player plays on another device (Spotify Connect, Home Bar), the volume keys and the volume swipe of Trackpad Gestures (Actions1 interface) change that device's volume instead of this computer's.</description>
+      <description>While a player plays on another device (Spotify Connect, Home Bar), the volume keys and the volume swipe of Quick Actions (Actions1 interface) change that device's volume instead of this computer's.</description>
     </key>
 
     <key name="player-selector-only-multiple" type="b">

@@ -443,7 +443,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
     }
 
     /**
-     * Volume swipe from Trackpad Gestures (gnome/actions.js): changes the volume of a player
+     * Volume swipe from Quick Actions (gnome/actions.js): changes the volume of a player
      * that plays on another device, like the volume keys. A delta of 0 only asks whether
      * there is one. False = the gesture should change this computer's volume.
      */

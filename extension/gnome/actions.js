@@ -4,7 +4,7 @@
 //
 // Offers io.github.alexschmitz222.Actions1 under the bus name
 // io.github.alexschmitz222.Actions.MediaDeck (contract: HACKING.md "Actions for other
-// extensions"; consumer: Trackpad Gestures). The only action is the well-known `volume`:
+// extensions"; consumer: Quick Actions). The only action is the well-known `volume`:
 // the volume of the device the music plays on, when that is another device.
 
 import Gio from 'gi://Gio';

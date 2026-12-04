@@ -86,7 +86,7 @@ Test it with `FAKE_PLAYER=Wohnzimmer FAKE_DEVICE=Wohnzimmer tools/devshell.sh`.
 ## Actions for other extensions
 
 `gnome/actions.js` offers the D-Bus interface `io.github.alexschmitz222.Actions1` under the
-bus name `io.github.alexschmitz222.Actions.MediaDeck` (contract: Trackpad Gestures,
+bus name `io.github.alexschmitz222.Actions.MediaDeck` (contract: Quick Actions,
 HACKING.md "Actions1"). Its only action is the well-known `volume` (kind `adjust`):
 `Adjust('volume', delta)` changes the volume of a player that plays on another device – the
 same player and setting (`volume-keys-remote`) as the volume keys – and returns false
