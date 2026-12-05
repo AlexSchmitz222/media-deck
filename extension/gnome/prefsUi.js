@@ -450,7 +450,7 @@ function buildInfoButton(labeltooltip){
 function buildResetButton(settings,setting){
     const thisResetButton = new Gtk.Button({
         valign: Gtk.Align.CENTER,
-        icon_name: 'edit-clear-symbolic-rtl',
+        icon_name: iconName('edit-clear-symbolic'),
         visible: false,
     });
 
@@ -469,7 +469,7 @@ function buildResetButton(settings,setting){
 function buildColorResetButton(settings,setting) {
     const thisResetButton = new Gtk.Button({
         valign: Gtk.Align.CENTER,
-        icon_name: 'edit-clear-symbolic-rtl',
+        icon_name: iconName('edit-clear-symbolic'),
         visible: false,
     });
 
@@ -504,7 +504,7 @@ function buildDropDown(settings,setting,options,width){
 function buildDropDownResetButton(settings,setting,dropDown,options){
     const thisResetButton = new Gtk.Button({
         valign: Gtk.Align.CENTER,
-        icon_name: 'edit-clear-symbolic-rtl',
+        icon_name: iconName('edit-clear-symbolic'),
         visible: false,
     });
 

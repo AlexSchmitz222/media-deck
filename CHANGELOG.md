@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.1] - 2026-12-05
+
+### Fixed
+
+- The reset buttons in the preferences use the bundled icon too (they still used the theme's
+  mirrored "clear" icon).
+- Shared preferences frame: the icons folder is added to GTK's icon theme only once per
+  preferences process, the language choice disconnects from the settings when the window
+  closes, and a stored language that is not bundled stays visible instead of being reset.
+- Icons that are not bundled fall back to the theme's generic icons again.
+
 ## [0.9.0] - 2026-12-05
 
 ### Changed
