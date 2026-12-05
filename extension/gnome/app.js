@@ -9,6 +9,8 @@ import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
+import {icon as namedIcon} from './icons.js';
+
 const appCache = new Map();   // "identity|desktopEntry" -> desktop file id | null
 
 /** Desktop file id of the app behind a player, preferring a running app. */
@@ -41,7 +43,7 @@ export function clearAppCache() {
 
 /** St.Icon of the player's app, or a generic audio icon. */
 export function playerIcon(player) {
-    const icon = new St.Icon({style_class: 'system-status-icon', fallback_icon_name: 'audio-volume-high'});
+    const icon = new St.Icon({style_class: 'system-status-icon', fallback_gicon: namedIcon('audio-volume-high-symbolic')});
     const id = desktopAppId(player);
     const info = id ? GioUnix.DesktopAppInfo.new(id) : null;
     if (info)

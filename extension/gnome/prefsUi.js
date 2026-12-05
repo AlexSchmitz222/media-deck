@@ -11,25 +11,19 @@ import Gtk from 'gi://Gtk';
 import Gdk from 'gi://Gdk';
 
 import {_} from '../core/i18n.js';
-import {LANGUAGE_NAMES, applyLanguage, availableLanguages} from './language.js';
+import {applyLanguage} from './language.js';
+import {iconName} from './icons.js';
+import {addLanguageGroup, addPage, preparePreferences} from './prefsCommon.js';
 
 /** Fills the preferences window; `ext` is the ExtensionPreferences object (path, metadata, gettext). */
 export function buildPreferences(window, settings, ext) {
     applyLanguage(ext, settings.get_string('language'));
-    window.default_height = 1050;
+    preparePreferences(window, ext, 'media-deck');
 
-    //panel page:
-    let page = addPreferencesPage(window,_('Panel'),'computer-symbolic');
+    //general page (panel settings), language last:
+    let page = addPage(window, ext, _('General'), 'preferences-system-symbolic');
 
-    let group = addGroup(page,_('Language'));
-    const languages = {[_('System language')]: ''};
-    availableLanguages(ext).forEach(code => { languages[LANGUAGE_NAMES[code] ?? code] = code; });
-    // a stored language that is not shipped (any more) stays visible instead of breaking the selection
-    const storedLanguage = settings.get_string('language');
-    if (!Object.values(languages).includes(storedLanguage))
-        languages[LANGUAGE_NAMES[storedLanguage] ?? storedLanguage] = storedLanguage;
-    addDropDown(settings,group,'language',_('Language'),languages,_('Applies to the pop-up immediately and to this window when reopened'),150);
-
+    let group;
     group = addGroup(page,_('Icon'));
     const [showIconDropDown] = addDropDown(settings,group,'show-icon',_('Show source icon'),{[_('off')]:'',[_('left')]:'left',[_('right')]:'right'},undefined);
     addSpinButton(settings,group,'icon-padding', _('Icon padding'), 0, 50, undefined);
@@ -56,8 +50,10 @@ export function buildPreferences(window, settings, ext) {
     [showIconDropDown,extensionPlaceDropDown],
     );
 
+    addLanguageGroup(page, settings, ext);
+
     //label page:
-    page = addPreferencesPage(window,_('Label'),'document-edit-symbolic');
+    page = addPage(window, ext, _('Label'),'document-edit-symbolic');
 
     group = addGroup(page,_('Behaviour'));
     addSwitch(settings,group,'auto-switch-to-most-recent',_('Switch to the most recent source automatically'),_('This option can be annoying without the use of filter lists'));
@@ -83,7 +79,7 @@ export function buildPreferences(window, settings, ext) {
     );
 
     //pop-up page:
-    page = addPreferencesPage(window,_('Pop-up'),'media-playback-start-symbolic');
+    page = addPage(window, ext, _('Pop-up'),'media-playback-start-symbolic');
 
     group = addGroup(page,_('Now Playing card'));
     addSpinButton(settings,group,'card-width',_('Card width (pixels)'),360,700,undefined);
@@ -106,7 +102,7 @@ export function buildPreferences(window, settings, ext) {
     );
 
     //filters page:
-    page = addPreferencesPage(window,_('Filters'),'dialog-error-symbolic');
+    page = addPage(window, ext, _('Filters'),'dialog-error-symbolic');
 
     group = addGroup(page,_('List of available MPRIS Sources'));
     const sourcesListEntry = addWideEntry(settings,group,undefined,'',_('Press the button below to update'));
@@ -129,7 +125,7 @@ export function buildPreferences(window, settings, ext) {
     );
 
     //controls page:
-    page = addPreferencesPage(window,_('Controls'),'input-mouse-symbolic');
+    page = addPage(window, ext, _('Controls'),'input-mouse-symbolic');
 
     const buttonActions = {[_('open menu')]:'open-menu',[_('play/pause')]:'play-pause',[_('next track')]:'next-track',[_('previous track')]:'prev-track',[_('next player')]:'next-player',[_('open app')]:'activate-player',[_('volume mute')]:'volume-mute',[_('volume up')]:'volume-up',[_('volume down')]:'volume-down',[_('none')]:'none',
     };
@@ -192,16 +188,6 @@ export function buildPreferences(window, settings, ext) {
 }
 
 // Adwaita "design" and "structure" functions
-
-function addPreferencesPage(window,name,icon){
-    const thisPage = new Adw.PreferencesPage({
-        name: name,
-        title: name,
-        icon_name: icon,
-    });
-    window.add(thisPage);
-    return thisPage;
-}
 
 function addGroup(page,title){
     const thisGroup = new Adw.PreferencesGroup({title: title});
@@ -389,13 +375,13 @@ function addWideEntry(settings,group,setting,placeholder,labeltooltip){
 
         thisEntry.connect('changed',() => {
             if (settings.get_string(setting)) //default for WideEntry is to be empty
-                thisEntry.set_icon_from_icon_name(1,'edit-clear-symbolic');
+                thisEntry.set_icon_from_icon_name(1,iconName('edit-clear-symbolic'));
             else
                 thisEntry.set_icon_from_icon_name(1,'');
         });
 
         if (settings.get_string(setting))
-            thisEntry.set_icon_from_icon_name(1,'edit-clear-symbolic');
+            thisEntry.set_icon_from_icon_name(1,iconName('edit-clear-symbolic'));
     }
 
     thisEntry.set_placeholder_text(placeholder);
@@ -446,7 +432,7 @@ function buildActionRow(labelstring,labeltooltip){
 function buildInfoButton(labeltooltip){
     const thisInfoButton = new Gtk.MenuButton({
         valign: Gtk.Align.CENTER,
-        icon_name: 'dialog-information-symbolic',
+        icon_name: iconName('dialog-information-symbolic'),
         visible: true,
     });
     thisInfoButton.add_css_class('flat');

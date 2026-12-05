@@ -25,7 +25,7 @@ const TICK_MS = 250;            // redraw interval while the pop-up is open
 const POLLS_EVERY_TICKS = 4;    // ask the player for its real position once per second
 
 function iconButton(iconName, styleClass, accessibleName, onClick) {
-    const icon = new St.Icon({icon_name: iconName});
+    const icon = new St.Icon({gicon: namedIcon(iconName)});
     const button = new St.Button({
         style_class: styleClass,
         can_focus: true,
@@ -90,7 +90,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this.add_child(card);
 
         this._art = new St.Bin({style_class: 'media-deck-art'});
-        this._artFallback = new St.Icon({icon_name: 'audio-x-generic-symbolic', style_class: 'media-deck-art-fallback'});
+        this._artFallback = new St.Icon({gicon: namedIcon('audio-x-generic-symbolic'), style_class: 'media-deck-art-fallback'});
         this._art.set_child(this._artFallback);
         const artButton = new St.Button({
             style_class: 'media-deck-art-button',
@@ -160,7 +160,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
             toggle_mode: true,
             can_focus: true,
             y_align: Clutter.ActorAlign.CENTER,
-            child: new St.Icon({icon_name: 'input-keyboard-symbolic'}),
+            child: new St.Icon({gicon: namedIcon('input-keyboard-symbolic')}),
             visible: false,
         });
         this._keysButton.connect('clicked', () => {
@@ -193,7 +193,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
                 this._getPlayer()?.setVolume(value);
             else if (this._volumeTarget === VOLUME_OUTPUT)
                 setOutputVolume(value);
-            this._volumeIcon.icon_name = volumeIconName(value);
+            this._volumeIcon.gicon = namedIcon(volumeIconName(value));
         });
 
         this._slider.connect('drag-begin', () => {
@@ -249,7 +249,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
     update() {
         const player = this._getPlayer();
         const playing = player?.playbackStatus === 'Playing';
-        this._playPauseIcon.icon_name = playing ? 'media-playback-pause-symbolic' : 'media-playback-start-symbolic';
+        this._playPauseIcon.gicon = namedIcon(playing ? 'media-playback-pause-symbolic' : 'media-playback-start-symbolic');
         this._playPause.accessible_name = playing ? _('Pause') : _('Play');
         setEnabled(this._prev, !!player?.canGoPrevious);
         setEnabled(this._next, !!player?.canGoNext);
@@ -294,7 +294,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._settingVolume = true;
         this._volumeSlider.value = volume;
         this._settingVolume = false;
-        this._volumeIcon.icon_name = volumeIconName(volume);
+        this._volumeIcon.gicon = namedIcon(volumeIconName(volume));
     }
 
     _renderKeysButton(player) {

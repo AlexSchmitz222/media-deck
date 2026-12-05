@@ -10,7 +10,7 @@ import GLib from 'gi://GLib';
 import {buildPreferences} from '../../extension/gnome/prefsUi.js';
 
 // The only project-specific line: titles of pages and groups, in English
-const EXPECTED = 'Panel|Language|Icon|Position|Wrong index at loadup mitigations|Label|Behaviour|Appearance|Pop-up|Now Playing card|Player selection|Other devices|Filters|List of available MPRIS Sources|Filters for MPRIS sources|Controls|Double Click|Mouse bindings|Behaviour';
+const EXPECTED = 'General|Icon|Position|Wrong index at loadup mitigations|Language|Label|Behaviour|Appearance|Pop-up|Now Playing card|Player selection|Other devices|Filters|List of available MPRIS Sources|Filters for MPRIS sources|Controls|Double Click|Mouse bindings|Behaviour';
 
 const path = GLib.build_filenamev([GLib.get_current_dir(), 'extension']);
 const [, bytes] = GLib.file_get_contents(GLib.build_filenamev([path, 'metadata.json']));

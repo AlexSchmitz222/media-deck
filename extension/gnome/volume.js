@@ -4,7 +4,6 @@
 //
 // Based on extension.js of gnome-mpris-label by Moon-0xff and contributors (GPL-3.0).
 
-import Gio from 'gi://Gio';
 import Gvc from 'gi://Gvc';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
@@ -12,6 +11,7 @@ import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 import {matchStreams, nextVolume, volumeIconName} from '../core/volume.js';
 import {OUTPUT_REMOTE, adjustedVolume, playerVolume, restoreAfter} from '../core/output.js';
 import {_} from '../core/i18n.js';
+import {icon as namedIcon} from './icons.js';
 
 /**
  * Local audio facts for core/output.js: the player's streams, whether any output device runs,
@@ -71,13 +71,13 @@ export function setOutputVolume(ratio) {
 }
 
 function showOsd(ratio, name) {
-    const icon = Gio.Icon.new_for_string(volumeIconName(ratio));
+    const icon = namedIcon(volumeIconName(ratio));
     Main.osdWindowManager.showOne(global.display.get_current_monitor(), icon, name, ratio);
 }
 
 /** Confirms where the volume keys go: `deviceName`, or this computer when null. */
 export function showVolumeKeysTarget(deviceName) {
-    const icon = Gio.Icon.new_for_string('input-keyboard-symbolic');
+    const icon = namedIcon('input-keyboard-symbolic');
     const text = deviceName ? _('Volume keys: %s').replace('%s', () => deviceName) : _('Volume keys: this computer');
     Main.osdWindowManager.showOne(global.display.get_current_monitor(), icon, text, null);
 }

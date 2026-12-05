@@ -27,7 +27,7 @@ export default class MediaDeckExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         applyLanguage(this, this._settings.get_string('language'));
-        setIconsDir(this.dir.get_child('icons'));
+        setIconsDir(this.dir.get_child('icons'), 'media-deck');
         this._watcher = new MprisWatcher(() => this._indicator?.queueRefresh());
         this._indicator = new MediaDeckIndicator({
             settings: this._settings,

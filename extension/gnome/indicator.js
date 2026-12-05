@@ -546,7 +546,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
             const current = this._player?.identity || _('None');
             const submenu = new PopupMenu.PopupSubMenuMenuItem(
                 (autoSwitch ? _('Automatic · %s') : _('Player: %s')).replace('%s', () => current), true);
-            submenu.icon.icon_name = 'multimedia-player-symbolic';
+            submenu.icon.gicon = namedIcon('multimedia-player-symbolic');
             this.menu.addMenuItem(submenu);
 
             for (const player of this._players) {

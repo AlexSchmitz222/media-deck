@@ -158,4 +158,4 @@ MPRIS access and UI. See [HACKING.md](HACKING.md).
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). Based on Mpris Label, also licensed under the GPL-3.0.
 
-The logo (`docs/logo.svg`) uses the icon "music-box-multiple", the "playing on another device" icon (`extension/icons/media-deck-cast-symbolic.svg`) the icon "cast" from [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers, Apache-2.0.
+The logo (`docs/logo.svg`) uses the icon "music-box-multiple", the "playing on another device" icon (`extension/icons/media-deck-cast-symbolic.svg`) the icon "cast" from [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers, Apache-2.0. The other icons in `extension/icons/` (gear, playback, volume, …) are Material Design Icons as well; each SVG names its source.
