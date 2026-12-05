@@ -4,6 +4,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.3] - 2026-12-05
+
+### Fixed
+
+- Album art is checked and fetched asynchronously (plain files only, at most 8 MiB, remote
+  pictures are copied to a cache folder first) instead of being loaded by the shell while
+  it draws: a remote art URL or a slow file no longer freezes the desktop, and a player
+  can no longer point at a FIFO or a device file.
+- The pop-up is also built when another panel menu hands over to it (pointer moves over the
+  button while that menu is open).
+- Clicking the button with "reposition on button press" no longer adds signal handlers on
+  every click.
+- The colour settings use `Gtk.ColorDialogButton` (`ColorButton` is deprecated) and
+  disconnect their handler when the window closes.
+
 ## [0.9.2] - 2026-12-05
 
 ### Fixed

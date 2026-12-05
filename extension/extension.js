@@ -16,6 +16,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {MprisWatcher} from './gnome/mpris.js';
 import {MediaDeckIndicator} from './gnome/indicator.js';
 import {clearAppCache} from './gnome/app.js';
+import {clearArt} from './gnome/art.js';
 import {setIconsDir} from './gnome/icons.js';
 import {applyLanguage} from './gnome/language.js';
 import {VolumeKeys} from './gnome/volumeKeys.js';
@@ -26,6 +27,7 @@ import {setTranslator} from './core/i18n.js';
 export default class MediaDeckExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
+        clearArt();   // leftovers of a crashed session
         applyLanguage(this, this._settings.get_string('language'));
         setIconsDir(this.dir.get_child('icons'), 'media-deck');
         this._watcher = new MprisWatcher(() => this._indicator?.queueRefresh());
@@ -84,6 +86,7 @@ export default class MediaDeckExtension extends Extension {
         this._watcher = null;
         this._settings = null;
         clearAppCache();
+        clearArt();
         setIconsDir(null);
         setTranslator();
     }

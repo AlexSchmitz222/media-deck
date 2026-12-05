@@ -14,6 +14,7 @@ import {subtitle} from '../core/metadata.js';
 import {KIND, VOLUME_OUTPUT, VOLUME_PLAYER, outputIcon, takesVolumeKeys, volumeSliderTarget} from '../core/output.js';
 import {volumeIconName} from '../core/volume.js';
 import {outputVolume, setOutputVolume, showVolumeKeysTarget} from './volume.js';
+import {localArtUri} from './art.js';
 import {icon as namedIcon} from './icons.js';
 import {PositionTracker, formatRemaining, formatTime, progressFraction} from '../core/progress.js';
 import {_} from '../core/i18n.js';
@@ -329,7 +330,11 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
         this._artUrl = url;
         if (url) {
             this._art.set_child(null);
-            this._art.set_style(`background-image: url('${cssUrl(url)}');`);
+            this._art.set_style(null);
+            localArtUri(url).then(uri => {
+                if (uri && url === this._artUrl && !this._destroyedFlag)
+                    this._art.set_style(`background-image: url('${cssUrl(uri)}');`);
+            });
         } else {
             this._art.set_style(null);
             this._art.set_child(this._artFallback);
@@ -417,6 +422,7 @@ class NowPlayingItem extends PopupMenu.PopupBaseMenuItem {
     }
 
     _onDestroy() {
+        this._destroyedFlag = true;
         this.setActive(false);
         this._settings.disconnectObject(this);
         if (!this._artFallback.get_parent())   // detached while art is shown

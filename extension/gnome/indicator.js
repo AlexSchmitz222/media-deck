@@ -21,6 +21,7 @@ import {activatePlayer, playerIcon} from './app.js';
 import {adjustRemoteVolume, changeRemoteVolume, changeVolume, localAudio} from './volume.js';
 import {NowPlayingItem} from './nowPlaying.js';
 import {addMenuHeader, headerRow} from './settingsButton.js';
+import {localArtUri} from './art.js';
 import {icon as namedIcon} from './icons.js';
 
 export const STATUS_AREA_ROLE = 'media-deck';
@@ -90,7 +91,15 @@ class MediaDeckIndicator extends PanelMenu.Button {
 
         this._box.connect('button-press-event', (_actor, event) => this._onClick(event));
         this.connect('scroll-event', (_actor, event) => this._onScroll(event));
-        this.menu.connect('open-state-changed', (_menu, open) => this._nowPlaying?.setActive(open));
+        this.menu.connect('open-state-changed', (_menu, open) => {
+            // PopupMenuManager can open the menu directly (pointer moves over the button while
+            // another panel menu is open), which skips openPopup() and the click handler
+            if (open && !this._menuBuilt)
+                this._buildMenu();
+            if (!open)
+                this._menuBuilt = false;
+            this._nowPlaying?.setActive(open);
+        });
         // name and settings button; not a menu item, so it stays when the menu is rebuilt
         addMenuHeader(this.menu, headerRow('media-deck', 'Media Deck', () => this._openPreferences()));
         this.connect('destroy', () => this._onIndicatorDestroy());
@@ -157,10 +166,12 @@ class MediaDeckIndicator extends PanelMenu.Button {
         const parent = this.container.get_parent();
         if (!parent)
             return;
+        // Move the actor only: addToStatusArea() again would connect its signal handlers
+        // once more on every click
+        const boxes = {left: Main.panel._leftBox, center: Main.panel._centerBox, right: Main.panel._rightBox};
+        const box = boxes[this._settings.get_string('extension-place')] ?? Main.panel._rightBox;
         parent.remove_child(this.container);
-        delete Main.panel.statusArea[STATUS_AREA_ROLE];
-        Main.panel.addToStatusArea(STATUS_AREA_ROLE, this,
-            this._settings.get_int('extension-index'), this._settings.get_string('extension-place'));
+        box.insert_child_at_index(this.container, this._settings.get_int('extension-index'));
     }
 
     // ---- refresh ----
@@ -312,12 +323,13 @@ class MediaDeckIndicator extends PanelMenu.Button {
         if (artUrl) {
             const size = Math.floor(Main.panel.height * s.get_int('album-size') / 100);
             const radius = Math.floor(size * s.get_int('album-radius') / 200);
-            this._icon = new St.Bin({
-                y_align: Clutter.ActorAlign.CENTER,
-                child: new St.Bin({
-                    style: `border-radius: ${radius}px; width: ${size}px; height: ${size}px; ` +
-                        `background-image: url('${cssUrl(artUrl)}'); background-size: cover; background-position: center;`,
-                }),
+            const base = `border-radius: ${radius}px; width: ${size}px; height: ${size}px; `;
+            const art = new St.Bin({style: base});
+            this._icon = new St.Bin({y_align: Clutter.ActorAlign.CENTER, child: art});
+            localArtUri(artUrl).then(uri => {
+                // the player or the settings may have changed while it loaded
+                if (uri && !this._destroyed && this._icon?.child === art)
+                    art.set_style(`${base}background-image: url('${cssUrl(uri)}'); background-size: cover; background-position: center;`);
             });
         } else {
             this._icon = playerIcon(this._player);
@@ -525,6 +537,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
         const s = this._settings;
         const autoSwitch = s.get_boolean('auto-switch-to-most-recent');
 
+        this._menuBuilt = true;
         this._nowPlaying = null;
         this.menu.removeAll();
 

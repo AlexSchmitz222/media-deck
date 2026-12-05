@@ -317,7 +317,8 @@ function addEntry(settings,group,setting,labelstring,labeltooltip){
 function addColorPicker(settings, group, setting, labelstring, labeltooltip) {
     const row = buildActionRow(labelstring, labeltooltip);
 
-    const thisColorButton = new Gtk.ColorButton({
+    const thisColorButton = new Gtk.ColorDialogButton({
+        dialog: new Gtk.ColorDialog(),
         valign: Gtk.Align.CENTER,
         halign: Gtk.Align.END,
         // #width_request: 200,
@@ -328,10 +329,13 @@ function addColorPicker(settings, group, setting, labelstring, labeltooltip) {
     row.add_suffix(thisResetButton);
 
     // bind/connect setting change to trigger update in button color
-    settings.connect('changed::'+setting, () => {
+    let syncing = false;
+    const changedId = settings.connect('changed::'+setting, () => {
         const rgba = new Gdk.RGBA();
         rgba.parse(settings.get_string(setting));
+        syncing = true;
         thisColorButton.set_rgba(rgba);
+        syncing = false;
 
         if (settings.get_string(setting) === settings.get_default_value(setting).print(true).replaceAll('\'', ''))
             thisResetButton.set_visible(false);
@@ -341,6 +345,7 @@ function addColorPicker(settings, group, setting, labelstring, labeltooltip) {
 
 
     row.add_suffix(thisColorButton);
+    row.connect('destroy', () => settings.disconnect(changedId));
 
     // link items required to be able to reset using reset button
     thisColorButton._resetButton = thisResetButton;
@@ -349,9 +354,9 @@ function addColorPicker(settings, group, setting, labelstring, labeltooltip) {
     rgba.parse(settings.get_string(setting));
     thisColorButton.set_rgba(rgba);
 
-    thisColorButton.connect('color-set', () => { //save selected colour as string
-        const colorRGB = thisColorButton.get_rgba().to_string();
-        settings.set_string(setting, colorRGB);
+    thisColorButton.connect('notify::rgba', () => { //save selected colour as string
+        if (!syncing)
+            settings.set_string(setting, thisColorButton.get_rgba().to_string());
     });
 
     group.add(row);
