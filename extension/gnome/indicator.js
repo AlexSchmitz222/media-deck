@@ -93,7 +93,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
         this.menu.connect('open-state-changed', (_menu, open) => this._nowPlaying?.setActive(open));
         // name and settings button; not a menu item, so it stays when the menu is rebuilt
         addMenuHeader(this.menu, headerRow('media-deck', 'Media Deck', () => this._openPreferences()));
-        this.connect('destroy', () => this._onDestroy());
+        this.connect('destroy', () => this._onIndicatorDestroy());
 
         const s = this._settings;
         s.connectObject(
@@ -176,7 +176,7 @@ class MediaDeckIndicator extends PanelMenu.Button {
 
     /** Coalesces bursts of player changes into one refresh. */
     queueRefresh() {
-        if (this._idleId)
+        if (this._destroyed || this._idleId)
             return;
         this._idleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
             this._idleId = 0;
@@ -186,6 +186,8 @@ class MediaDeckIndicator extends PanelMenu.Button {
     }
 
     _refresh() {
+        if (this._destroyed)
+            return;
         const s = this._settings;
         const autoSwitch = s.get_boolean('auto-switch-to-most-recent');
 
@@ -497,8 +499,10 @@ class MediaDeckIndicator extends PanelMenu.Button {
 
     /** Re-renders texts after a language change; an open pop-up is rebuilt in place. */
     languageChanged() {
-        if (this.menu.isOpen)
+        if (this.menu.isOpen) {
             this._buildMenu();
+            this._nowPlaying?.setActive(true);   // the new item missed 'open-state-changed'
+        }
         this.queueRefresh();
     }
 
@@ -582,7 +586,10 @@ class MediaDeckIndicator extends PanelMenu.Button {
 
     // ---- cleanup ----
 
-    _onDestroy() {
+    // Not named _onDestroy: that would replace PanelMenu.Button's own handler, which then
+    // never frees the menu, its pointer and the panel entry.
+    _onIndicatorDestroy() {
+        this._destroyed = true;
         this._settings.disconnectObject(this);
         this._clicks.cancel();
         for (const id of [this._refreshId, this._idleId, this._repositionId]) {

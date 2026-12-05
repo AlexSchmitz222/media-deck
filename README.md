@@ -95,7 +95,8 @@ gnome-extensions disable mprisLabel@moon-0xff.github.com
 
 Media Deck works only locally. It reads the MPRIS players on the session bus and the audio
 streams of this computer (to tell where the music comes out). It sends nothing over the
-network and stores nothing besides its settings.
+network (the shell itself loads the album art from the URL a player names, which may be
+remote) and stores nothing besides its settings.
 
 ## Known limitations
 

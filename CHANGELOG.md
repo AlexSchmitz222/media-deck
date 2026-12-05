@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.2] - 2026-12-05
+
+### Fixed
+
+- The panel button now frees its menu, pointer and panel entry when it is destroyed (its
+  destroy handler replaced the one of `PanelMenu.Button`). This also stops the refresh from
+  touching a disposed menu at shutdown ("BoxPointer disposed").
+- Changing the language while the pop-up is open no longer freezes the progress bar.
+- Volume scrolling in "application" mode changes only the player's playback streams, not
+  its recording streams (microphone during a call).
+- README: the privacy section mentions remote album art.
+
 ## [0.9.1] - 2026-12-05
 
 ### Fixed

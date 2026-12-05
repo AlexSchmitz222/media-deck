@@ -124,7 +124,7 @@ export function changeVolume(player, step, scheme) {
     let name = _('System Volume (Global)');
 
     if (scheme === 'application' && player?.identity) {
-        const all = control.get_streams();
+        const all = control.get_sink_inputs();   // playback only, not recording streams
         const matched = matchStreams(all.map(s => s.get_name()), player.identity).map(i => all[i]);
         if (matched.length > 0) {
             streams = matched;
